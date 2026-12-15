@@ -1,0 +1,22 @@
+name: asset_audit
+description: Prem Motors - Asset Verification (QR scan + monthly audit) app.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.2
+  mobile_scanner: ^5.2.3
+  image_picker: ^1.1.2
+  google_mlkit_text_recognition: ^0.13.0
+  intl: ^0.19.0
+
+dev_dependencies:
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true

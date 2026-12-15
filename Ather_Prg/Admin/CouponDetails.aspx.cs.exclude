@@ -1,0 +1,179 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Data;
+using System.IO;
+using RMG;
+
+public partial class Admin_CouponDetails : System.Web.UI.Page
+{
+    DB db = new DB();
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        if (!(Page.IsPostBack))
+        {
+            FillLocation();
+            FillCouponCategory();
+            FillGrid();
+        }
+    }
+
+    public void FillLocation()
+    {
+        DrpLocation.Items.Clear();
+
+        DrpLocation.DataSource = db.GetDataTest("select * from Location where AppType = 'Insurance'  order by LocationName");
+        DrpLocation.DataTextField = "LocationName";
+        DrpLocation.DataValueField = "LocationId";
+        DrpLocation.DataBind();
+        DrpLocation.Items.Insert(0, "Select Location");
+    }
+
+    public void FillUserName()
+    {
+        DrpUserName.Items.Clear();
+
+        DrpUserName.DataSource = db.GetDataTest("select * from UserLogins where LocationId = "+ DrpLocation.SelectedValue+ " and UserType = 'Insurance User'  order by UserName");
+        DrpUserName.DataTextField = "UserName";
+        DrpUserName.DataValueField = "RLoginId";
+        DrpUserName.DataBind();
+        DrpUserName.Items.Insert(0, "Select User");
+    }
+
+    public void FillCouponCategory()
+    {
+        DrpCoupon.Items.Clear();
+        DrpCoupon.DataSource = db.GetDataTest("select * from INSU_CouponMaster order by CouponName");
+        DrpCoupon.DataTextField = "CouponName";
+        DrpCoupon.DataValueField = "CouponId";
+        DrpCoupon.DataBind();
+        DrpCoupon.Items.Insert(0, "Select Coupon");
+    }
+
+    protected void btnsearch_Click(object sender, EventArgs e)
+    {
+        FillGrid();
+    }
+
+    public void FillGrid()
+    {
+        string str = "SELECT * FROM INSU_CouponIssueDtl inner join INSU_CouponMaster on INSU_CouponIssueDtl.CouponId = INSU_CouponMaster.CouponId inner join Location on INSU_CouponIssueDtl.LocationId = Location.LocationId inner join UserLogins on INSU_CouponIssueDtl.UserId = UserLogins.RLoginId where ";
+
+        if (DrpLocation.SelectedIndex > 0)
+        {
+            str += "INSU_CouponIssueDtl.LocationId = '" + DrpLocation.SelectedValue + "' and ";
+        }
+        if (DrpUserName.SelectedIndex > 0)
+        {
+            str += "UserName = '" + DrpUserName.SelectedItem.Text + "' and ";
+        }
+        if (DrpCoupon.SelectedIndex > 0)
+        {
+            str += "INSU_CouponIssueDtl.CouponId = " + DrpCoupon.SelectedValue + " and ";
+        }
+        if (txtVehRegNo.Text != "")
+        {
+            str += "RegNumber like '%" + txtVehRegNo.Text + "%' and ";
+        }
+        if (txtFromDate.Text != "")
+        {
+            str += "INSU_CouponIssueDtl.IssueDate >= '" + txtFromDate.Text + "' and ";
+        }
+        if (txtToDate.Text != "")
+        {
+            str += "INSU_CouponIssueDtl.IssueDate <= '" + txtToDate.Text + "' and ";
+        }
+        str += "INSU_CouponIssueDtl.IssueId != '' order by INSU_CouponIssueDtl.IssueDate desc";
+        DataSet ds = db.GetDataTest(str);
+        Grd.DataSource = ds;
+        Grd.DataBind();
+
+        lblTotal.Text = ds.Tables[0].Rows.Count.ToString();
+    }
+
+    protected void Grd_PageIndexChanging(object sender, GridViewPageEventArgs e)
+    {
+        Grd.PageIndex = e.NewPageIndex;
+        FillGrid();
+    }
+
+   
+
+    protected void btnExporttoExcel_Click(object sender, EventArgs e)
+    {
+        Response.Clear();
+        Response.Buffer = true;
+        Response.AddHeader("content-disposition", "attachment;filename=GridViewExport.xls");
+        Response.Charset = "";
+        Response.ContentType = "application/vnd.ms-excel";
+        using (StringWriter sw = new StringWriter())
+        {
+            HtmlTextWriter hw = new HtmlTextWriter(sw);
+
+            //To Export all pages
+            Grd.AllowPaging = false;
+            FillGrid();
+
+            //Grd.HeaderRow.BackColor = Color.White;
+            foreach (TableCell cell in Grd.HeaderRow.Cells)
+            {
+                cell.BackColor = Grd.HeaderStyle.BackColor;
+            }
+            foreach (GridViewRow row in Grd.Rows)
+            {
+                //row.BackColor = Color.White;
+                foreach (TableCell cell in row.Cells)
+                {
+                    if (row.RowIndex % 2 == 0)
+                    {
+                        cell.BackColor = Grd.AlternatingRowStyle.BackColor;
+                    }
+                    else
+                    {
+                        cell.BackColor = Grd.RowStyle.BackColor;
+                    }
+                    cell.CssClass = "textmode";
+                }
+            }
+
+            Grd.RenderControl(hw);
+
+            //style to format numbers to string
+            string style = @"<style> .textmode { } </style>";
+            Response.Write(style);
+            Response.Output.Write(sw.ToString());
+            Response.Flush();
+            Response.End();
+        }
+    }
+
+    public override void VerifyRenderingInServerForm(Control control)
+    {
+        // Confirms that an HtmlForm control is rendered for the
+        //specified ASP.NET server control at run time.
+    }
+
+    protected void DrpRegion_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        //FillLocation();
+    }
+
+    protected void DrpLocation_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        if (DrpLocation.SelectedIndex > 0)
+        { 
+            FillUserName();
+        }
+    }
+
+    protected void Grd_RowCommand(object sender, GridViewCommandEventArgs e)
+    {
+        if (e.CommandName == "Ed")
+        {
+            Response.Redirect("Coupon_Edit.aspx?id=" + e.CommandArgument.ToString() + "");
+        }
+    }
+}

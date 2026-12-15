@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Asset Verification â€” Admin | Prem Motors</title>
+<style>
+  :root { --brand:#0b5ed7; --ok:#198754; --issue:#dc3545; --warn:#b9770e; --bg:#f3f5f9; --card:#fff; --line:#e3e8ef; --txt:#1f2733; --muted:#6b7685; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--txt); }
+  header { background:var(--brand); color:#fff; padding:16px 24px; }
+  header h1 { margin:0; font-size:19px; }
+  .wrap { max-width:1080px; margin:0 auto; padding:22px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  @media (max-width:760px){ .grid { grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; box-shadow:0 1px 2px rgba(16,24,40,.04); }
+  .card h2 { margin:0 0 14px; font-size:16px; }
+  label { display:block; font-size:13px; color:var(--muted); margin:0 0 5px; font-weight:600; }
+  input,select { width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:9px; font-size:15px; background:#fff; }
+  button { padding:11px 16px; border:0; border-radius:9px; font-weight:600; color:#fff; background:var(--brand); cursor:pointer; font-size:15px; }
+  button.secondary { background:#fff; color:var(--brand); border:1px solid var(--brand); }
+  .row { display:flex; gap:12px; flex-wrap:wrap; }
+  .row > div { flex:1; min-width:120px; }
+  .banner { padding:10px 13px; border-radius:9px; font-size:14px; margin-top:12px; }
+  .banner.good { background:#e8f6ee; color:#10663a; border:1px solid #b6e3c8; }
+  .banner.err  { background:#fdecea; color:#a3261b; border:1px solid #f5c2bd; }
+  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:18px; }
+  @media (max-width:760px){ .kpis { grid-template-columns:repeat(2,1fr); } }
+  .kpi { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; text-align:center; }
+  .kpi .n { font-size:26px; font-weight:700; }
+  .kpi .l { font-size:12px; color:var(--muted); margin-top:2px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th,td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.03em; }
+  .bar { height:8px; background:#eef1f6; border-radius:6px; overflow:hidden; min-width:90px; }
+  .bar > i { display:block; height:100%; background:var(--ok); }
+  .tag { display:inline-block; padding:2px 9px; border-radius:999px; font-size:12px; font-weight:700; }
+  .tag.issue { background:#fdecea; color:var(--issue); }
+  .tag.zero { background:#eef1f6; color:var(--muted); }
+  .section-title { margin:26px 0 10px; font-size:16px; }
+  a { color:var(--brand); }
+
+  /* ---------- phone ---------- */
+  @media (max-width:720px){
+    header { padding:12px 14px; }
+    header h1 { font-size:16px; }
+    .wrap { padding:12px; }
+    .card { padding:15px; border-radius:12px; }
+    .kpis { grid-template-columns:repeat(2,1fr); gap:10px; }
+    .kpi .n { font-size:22px; }
+    /* 16px stops iOS auto-zooming on focus */
+    input,select { font-size:16px; padding:12px; }
+    button { width:100%; padding:13px 16px; }
+    .row { flex-direction:column; gap:10px; }
+    .row > div { width:100%; min-width:0; }
+
+    /* tables -> stacked cards, headings from data-label */
+    table,thead,tbody,tr,th,td { display:block; }
+    thead { position:absolute; left:-9999px; }
+    tbody tr { border:1px solid var(--line); border-radius:11px; margin-bottom:10px; padding:6px 2px; background:#fff; }
+    tbody td { border:0; padding:7px 12px; display:flex; justify-content:space-between; align-items:center; gap:12px; text-align:right; }
+    tbody td::before { content:attr(data-label); font-size:11px; text-transform:uppercase; letter-spacing:.03em;
+                       color:var(--muted); font-weight:600; text-align:left; flex:0 0 42%; }
+    tbody td[colspan] { display:block; text-align:center; }
+    tbody td[colspan]::before { content:""; }
+    tbody td button { width:auto; padding:8px 12px; font-size:13px; }
+    .bar { flex:1; min-width:0; }
+  }
+</style>
+</head>
+<body>
+<header style="display:flex;justify-content:space-between;align-items:center"><h1 style="display:flex;align-items:center"><img src="img/logo-icon.png" alt="" style="height:26px;width:auto;background:#fff;border-radius:6px;padding:3px;margin-right:10px;vertical-align:middle" />Asset Verification â€” Admin</h1><span><a href="users.html" style="color:#fff;font-size:13px;margin-right:14px">User Management</a><a href="assets.html" style="color:#fff;font-size:13px">Asset Console</a></span></header>
+<div class="wrap">
+
+  <div class="grid">
+    <!-- SET WINDOW -->
+    <div class="card">
+      <h2>Set verification window</h2>
+      <div class="row">
+        <div>
+          <label>Month</label>
+          <select id="month"></select>
+        </div>
+        <div>
+          <label>Year</label>
+          <input id="year" type="number" />
+        </div>
+      </div>
+      <div style="height:12px"></div>
+      <div class="row">
+        <div>
+          <label>Start date</label>
+          <input id="startDate" type="date" />
+        </div>
+        <div>
+          <label>End date</label>
+          <input id="endDate" type="date" />
+        </div>
+      </div>
+      <div style="height:16px"></div>
+      <button id="saveCycle">Save window</button>
+      <button class="secondary" id="default13" type="button">Default 1stâ€“3rd</button>
+      <div id="cycleMsg"></div>
+    </div>
+
+    <!-- PICK CYCLE -->
+    <div class="card">
+      <h2>View compliance</h2>
+      <label>Cycle</label>
+      <select id="cyclePick"></select>
+      <div style="height:14px"></div>
+      <button id="loadCompliance">Load dashboard</button>
+      <div id="cycleInfo" class="banner" style="display:none"></div>
+    </div>
+  </div>
+
+
+  <h2 class="section-title">Verified assets â€” monthly trend</h2>
+  <div class="card">
+    <div class="row" style="align-items:end;margin-bottom:14px">
+      <div style="max-width:160px"><label>Months</label>
+        <select id="trendMonths"><option value="6">Last 6</option><option value="12" selected>Last 12</option><option value="24">Last 24</option></select>
+      </div>
+      <div><button id="trendBtn">Refresh</button></div>
+      <div style="flex:1;text-align:right;color:var(--muted);font-size:13px" id="trendTotal"></div>
+    </div>
+    <div id="trendChart" style="display:flex;align-items:flex-end;gap:10px;height:200px;padding:6px 0 0;overflow-x:auto"></div>
+    <div style="overflow-x:auto;margin-top:16px">
+      <table>
+        <thead><tr><th>Month</th><th>Verified</th><th>Pending</th><th>Issues</th><th>Verification %</th></tr></thead>
+        <tbody id="trendBody"><tr><td colspan="5" style="color:var(--muted)">Loadingâ€¦</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2 class="section-title">Compliance dashboard</h2>
+  <div class="kpis" id="kpis">
+    <div class="kpi"><div class="n" id="kTotal">â€“</div><div class="l">Total assets</div></div>
+    <div class="kpi"><div class="n" id="kVerified" style="color:var(--ok)">â€“</div><div class="l">Verified</div></div>
+    <div class="kpi"><div class="n" id="kPending" style="color:var(--warn)">â€“</div><div class="l" id="kPendingLbl">Pending</div></div>
+    <div class="kpi"><div class="n" id="kIssues" style="color:var(--issue)">â€“</div><div class="l">Issues found</div></div>
+  </div>
+
+  <div class="card">
+    <table>
+      <thead><tr><th>Location</th><th>Total</th><th>Verified</th><th id="thPending">Pending</th><th>Issues</th><th style="width:160px">Progress</th></tr></thead>
+      <tbody id="locBody"><tr><td colspan="6" style="color:var(--muted)">Load a cycle to see per-location compliance.</td></tr></tbody>
+    </table>
+  </div>
+
+
+  <h2 class="section-title">Assets â€” completed / pending this cycle</h2>
+  <div class="card">
+    <div class="row" style="margin-bottom:12px">
+      <div><button id="tabDone">Completed</button>
+           <button class="secondary" id="tabPending">Pending</button></div>
+      <div style="flex:1;text-align:right"><button class="secondary" id="listXlsx">Export Excel</button></div>
+    </div>
+    <div id="listMsg" style="margin-bottom:8px;color:var(--muted);font-size:13px"></div>
+    <div style="overflow-x:auto;max-height:420px">
+      <table>
+        <thead><tr><th>Asset Code</th><th>Description</th><th>Location</th><th>Status</th><th>By</th><th>When</th></tr></thead>
+        <tbody id="listBody"><tr><td colspan="6" style="color:var(--muted)">Load a cycle first.</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2 class="section-title">Issues reported this cycle</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th>Asset</th><th>Description</th><th>Location</th><th>Remark</th><th>By</th><th>When</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody id="issueBody"><tr><td colspan="8" style="color:var(--muted)">â€”</td></tr></tbody>
+    </table>
+  </div>
+
+</div>
+
+<script>
+const API = (() => {
+  // Same-origin + path prefix: works served directly by Node (:4000) AND
+  // behind a reverse proxy (e.g. https://premerp.in/assetaudit/...).
+  const dir = location.pathname.replace(/\/[^/]*$/, "");
+  if (location.port === "4000") return location.origin + dir;
+  if (["localhost","127.0.0.1"].includes(location.hostname) && location.protocol !== "https:")
+    return `http://${location.hostname}:4000`;   // local dev via Live Server etc.
+  return location.origin + dir;
+})();
+// Location code -> friendly name map (loaded once; falls back to the code).
+let LOCMAP = {};
+const locName = (c) => (c && LOCMAP[String(c).trim()]) || c || "\u2014";
+async function loadLocMap(){ try{ const d = await (await fetch(API+"/api/assets/locmap")).json(); if(d.success) LOCMAP = d.map || {}; }catch(_){} }
+
+// Location scoping: use the signed-in user's allowed locations everywhere.
+function auUser(){ try{ return JSON.parse(sessionStorage.getItem("au_user")||"null"); }catch(_){ return null; } }
+function allowedLocs(){ const u=auUser(); return (u && Array.isArray(u.allowedLocs)) ? u.allowedLocs : []; }
+function empQS(){ const u=auUser(); return u && u.empCode ? "&emp="+encodeURIComponent(u.empCode) : ""; }
+// Always send emp= so the SERVER applies UserLocationAccess. locCode is only a
+// narrowing hint; the server intersects it with the user's real rights.
+function locQS(){ const a=allowedLocs(); return (a.length ? "&locCode="+encodeURIComponent(a.join(",")) : "") + empQS(); }
+(function requireLogin(){
+  if (!auUser()) {
+    document.body.innerHTML =
+      '<div style="max-width:420px;margin:16vh auto;font-family:system-ui,Segoe UI,Arial;text-align:center">'
+      + '<img src="img/logo-full.png" style="height:52px"><br><br>'
+      + '<div style="background:#fff;border:1px solid #e3e8ef;border-radius:14px;padding:22px">'
+      + '<b>Please sign in first</b><div style="color:#6b7685;font-size:14px;margin:8px 0 14px">'
+      + 'Open the Asset Console and sign in, then return to this dashboard.</div>'
+      + '<a href="assets.html" style="background:#0b5ed7;color:#fff;text-decoration:none;padding:10px 18px;border-radius:9px;display:inline-block">Go to sign in</a>'
+      + '</div></div>';
+    throw new Error("not signed in");
+  }
+})();
+
+const $ = (id) => document.getElementById(id);
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+(function init(){
+  const now = new Date();
+  MONTHS.forEach((m,i)=>{ const o=document.createElement("option"); o.value=i+1; o.textContent=m; $("month").appendChild(o); });
+  $("month").value = now.getMonth()+1;
+  $("year").value = now.getFullYear();
+  const _t=new Date();
+  const _eom=new Date(_t.getFullYear(), _t.getMonth()+1, 0);   // last day of current month
+  const _iso=`${_eom.getFullYear()}-${String(_eom.getMonth()+1).padStart(2,"0")}-${String(_eom.getDate()).padStart(2,"0")}`;
+  $("startDate").max=_iso; $("endDate").max=_iso;
+  setDefault13();
+  loadCycles();
+})();
+
+function setDefault13(){
+  const y=+$("year").value, m=+$("month").value;
+  const pad=(n)=>String(n).padStart(2,"0");
+  $("startDate").value = `${y}-${pad(m)}-01`;
+  $("endDate").value   = `${y}-${pad(m)}-03`;
+}
+$("default13").onclick = setDefault13;
+$("month").onchange = setDefault13;
+$("year").onchange = setDefault13;
+
+$("saveCycle").onclick = async () => {
+  const body = { month:+$("month").value, year:+$("year").value, startDate:$("startDate").value, endDate:$("endDate").value, createdBy:"admin" };
+  $("cycleMsg").innerHTML="";
+  const _n=new Date(); const _eomG=new Date(_n.getFullYear(), _n.getMonth()+1, 0, 23,59,59,999);
+  if (new Date(body.startDate) > _eomG || new Date(body.endDate) > _eomG) {
+    $("cycleMsg").innerHTML='<div class="banner err">Dates cannot go beyond the current month.</div>'; return; }
+  try {
+    const d = await (await fetch(API+"/api/admin/cycle",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})).json();
+    if(!d.success) throw new Error(d.error||"Failed");
+    $("cycleMsg").innerHTML = `<div class="banner good">Saved window for <b>${d.cycleName}</b>.</div>`;
+    loadCycles();
+  } catch(e){ $("cycleMsg").innerHTML = `<div class="banner err">${e.message}</div>`; }
+};
+
+async function loadCycles(){ await loadLocMap();
+  try {
+    const d = await (await fetch(API+"/api/admin/cycles")).json();
+    const sel = $("cyclePick"); sel.innerHTML="";
+    (d.cycles||[]).forEach(c=>{ const o=document.createElement("option"); o.value=c.CycleId; o.textContent=`${c.CycleName}  (${c.StartDate?.slice(0,10)} â†’ ${c.EndDate?.slice(0,10)})`; sel.appendChild(o); });
+  } catch(e){}
+}
+
+$("loadCompliance").onclick = loadCompliance;
+async function loadCompliance(){
+  const cycleId = $("cyclePick").value;
+  if(!cycleId) return;
+  try {
+    const d = await (await fetch(API+"/api/admin/compliance?cycleId="+cycleId+locQS())).json();
+    if(!d.success) throw new Error(d.error||"Failed");
+    const closed = d.cycle.IsClosed;
+    $("cycleInfo").style.display="block";
+    $("cycleInfo").className = "banner " + (closed?"err":"good");
+    $("cycleInfo").innerHTML = `<b>${d.cycle.CycleName}</b> Â· ${d.cycle.StartDate?.slice(0,10)} â†’ ${d.cycle.EndDate?.slice(0,10)} Â· ${closed?"window CLOSED":"window open / upcoming"}`;
+    $("kTotal").textContent=d.totals.totalAssets;
+    $("kVerified").textContent=d.totals.verified;
+    $("kPending").textContent=d.totals.pending;
+    $("kIssues").textContent=d.totals.issuesFound;
+    $("kPendingLbl").textContent = closed?"Overdue":"Pending";
+    $("thPending").textContent = closed?"Overdue":"Pending";
+
+    const tb=$("locBody"); tb.innerHTML="";
+    if(!d.byLocation.length){ tb.innerHTML='<tr><td colspan="6" style="color:var(--muted)">No assets found.</td></tr>'; }
+    d.byLocation.forEach(r=>{
+      const pct = r.TotalAssets? Math.round(100*r.Verified/r.TotalAssets):0;
+      const issueTag = r.IssuesFound>0?`<span class="tag issue">${r.IssuesFound}</span>`:`<span class="tag zero">0</span>`;
+      tb.insertAdjacentHTML("beforeend",
+        `<tr><td data-label="Location">${locName(r.LocCode)}</td><td data-label="Total">${r.TotalAssets}</td><td data-label="Verified">${r.Verified}</td><td data-label="Pending">${r.Pending}</td><td data-label="Issues">${issueTag}</td>
+         <td data-label="Progress"><div class="bar"><i style="width:${pct}%;background:${pct===100?'var(--ok)':closed?'var(--issue)':'var(--brand)'}"></i></div><span style="font-size:12px;color:var(--muted)">${pct}%</span></td></tr>`);
+    });
+    loadIssues(cycleId);
+    loadCycleAssets();
+  } catch(e){ $("cycleInfo").style.display="block"; $("cycleInfo").className="banner err"; $("cycleInfo").textContent=e.message; }
+}
+
+async function loadIssues(cycleId){
+  try {
+    const d = await (await fetch(API+"/api/admin/issues?cycleId="+cycleId+locQS())).json();
+    const tb=$("issueBody"); tb.innerHTML="";
+    if(!d.issues || !d.issues.length){ tb.innerHTML='<tr><td colspan="8" style="color:var(--muted)">No issues reported.</td></tr>'; return; }
+    d.issues.forEach(i=>{
+      const closed = i.IsClosed === true || i.IsClosed === 1;
+      const stat = closed
+        ? `<span class="tag" style="background:#e8f6ee;color:var(--ok)">Closed</span>`
+        : `<span class="tag issue">Open</span>`;
+      const act = closed
+        ? `<span style="font-size:12px;color:var(--muted)">${i.ClosedBy||""}${i.ClosedOn?" Â· "+String(i.ClosedOn).slice(0,10):""}</span>`
+        : `<button style="padding:6px 11px;font-size:12.5px" onclick="closeIssue(${i.AuditId})">Close</button>`;
+      const rem = (i.Remark||"") + (closed && i.ClosureRemark ? `<div style="font-size:12px;color:var(--ok);margin-top:3px">âœ“ ${i.ClosureRemark}</div>` : "");
+      tb.insertAdjacentHTML("beforeend",
+        `<tr><td data-label="Asset"><b>${i.AssetCode}</b>${i.ComplaintIssueId?`<div style="font-size:11px;color:var(--muted)">Ticket #${i.ComplaintIssueId}</div>`:""}</td>
+         <td data-label="Description">${i.AssetDescription||"â€”"}</td><td data-label="Location">${locName(i.LocCode)}</td><td data-label="Remark">${rem}</td>
+         <td data-label="By">${i.VerifiedByName||"â€”"}</td><td data-label="When">${(i.VerifiedDateTime||"").slice(0,16).replace("T"," ")}</td>
+         <td data-label="Status">${stat}</td><td data-label="Action">${act}</td></tr>`);
+    });
+  } catch(e){}
+}
+
+window.closeIssue = async (auditId) => {
+  const remark = prompt("Closure remark â€” what was done to fix this issue?");
+  if (remark === null) return;
+  if (!remark.trim()) { alert("Closure remark is required."); return; }
+  let by = "admin";
+  try { const u = JSON.parse(sessionStorage.getItem("au_user")||"null"); if(u) by = u.userName || u.empCode || "admin"; } catch(_){}
+  try {
+    const d = await (await fetch(API+"/api/admin/issue/close",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({auditId, closureRemark:remark, closedBy:by})})).json();
+    if(!d.success) throw new Error(d.error||"Failed");
+    loadIssues($("cyclePick").value);
+  } catch(e){ alert("Could not close: "+e.message); }
+};
+
+// ---------- Completed / Pending asset lists ----------
+let listStatus = "done";
+function setTab(st){
+  listStatus = st;
+  $("tabDone").className = st==="done" ? "" : "secondary";
+  $("tabPending").className = st==="pending" ? "" : "secondary";
+  loadCycleAssets();
+}
+$("tabDone").onclick = ()=>setTab("done");
+$("tabPending").onclick = ()=>setTab("pending");
+$("listXlsx").onclick = ()=>{
+  const cid = $("cyclePick").value; if(!cid) return;
+  const rows = Array.from(document.querySelectorAll("#listBody tr")).map(tr=>
+    Array.from(tr.children).map(td=>`"${(td.innerText||"").replace(/"/g,'""')}"`).join(","));
+  const csv = ["Asset Code,Description,Location,Status,By,When", ...rows].join("\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8;"}));
+  a.download=`cycle-${cid}-${listStatus}.csv`; a.click();
+};
+
+async function loadCycleAssets(){
+  const cid = $("cyclePick").value;
+  if(!cid){ return; }
+  $("listBody").innerHTML = '<tr><td colspan="6" style="color:var(--muted)">Loadingâ€¦</td></tr>';
+  try{
+    const d = await (await fetch(`${API}/api/admin/cycle-assets?cycleId=${cid}&status=${listStatus}`+locQS())).json();
+    if(!d.success) throw new Error(d.error||"Failed");
+    $("listMsg").textContent = `${listStatus==="done"?"Completed":"Pending"}: ${d.count} asset(s)`;
+    const tb=$("listBody"); tb.innerHTML="";
+    if(!d.assets.length){ tb.innerHTML='<tr><td colspan="6" style="color:var(--muted)">None.</td></tr>'; return; }
+    d.assets.forEach(a=>{
+      const st = a.Status ? (a.Status==="ISSUE" ? '<span class="tag issue">Issue</span>' : '<span class="tag" style="background:#e8f6ee;color:var(--ok)">OK</span>') : '<span class="tag" style="background:#fff7e6;color:var(--warn)">Pending</span>';
+      tb.insertAdjacentHTML("beforeend",
+        `<tr><td data-label="Asset Code"><b>${a.AssetCode}</b></td><td data-label="Description">${a.AssetDescription||"â€”"}</td><td data-label="Location">${locName(a.LocCode)}</td>
+         <td data-label="Status">${st}</td><td data-label="By">${a.VerifiedByName||"â€”"}</td><td data-label="When">${(a.VerifiedDateTime||"").toString().slice(0,16).replace("T"," ")}</td></tr>`);
+    });
+  }catch(e){ $("listBody").innerHTML = `<tr><td colspan="6" style="color:var(--issue)">${e.message}</td></tr>`; }
+}
+
+// ---------- Verified assets: monthly trend ----------
+async function loadTrend(){
+  const n = $("trendMonths").value;
+  $("trendBody").innerHTML = '<tr><td colspan="5" style="color:var(--muted)">Loadingâ€¦</td></tr>';
+  try{
+    const d = await (await fetch(API+"/api/admin/verify-trend?months="+n+locQS())).json();
+    if(!d.success) throw new Error(d.error||"Failed");
+    $("trendTotal").textContent = "Total assets in scope: " + d.totalAssets;
+    const rows = d.months || [];
+    // chart
+    const chart = $("trendChart"); chart.innerHTML = "";
+    if(!rows.length){ chart.innerHTML = '<div style="color:var(--muted)">No cycles yet.</div>'; }
+    rows.forEach(m=>{
+      const h = Math.max(Math.round((m.percent/100)*150), 2);
+      const col = m.percent>=90 ? "var(--ok)" : (m.percent>=60 ? "#b9770e" : "var(--issue)");
+      chart.insertAdjacentHTML("beforeend",
+        `<div style="flex:0 0 54px;text-align:center">
+           <div style="font-size:11px;color:var(--muted);margin-bottom:4px">${m.percent}%</div>
+           <div style="height:${h}px;background:${col};border-radius:5px 5px 0 0"></div>
+           <div style="font-size:10.5px;color:var(--muted);margin-top:5px;white-space:nowrap">${m.label||""}</div>
+         </div>`);
+    });
+    // table
+    const tb = $("trendBody"); tb.innerHTML = "";
+    if(!rows.length) tb.innerHTML = '<tr><td colspan="5" style="color:var(--muted)">No data.</td></tr>';
+    rows.slice().reverse().forEach(m=>{
+      tb.insertAdjacentHTML("beforeend",
+        `<tr><td data-label="Month"><b>${m.label||""}</b></td><td data-label="Verified">${m.verified}</td><td data-label="Pending">${m.pending}</td>
+         <td data-label="Issues">${m.issues>0?`<span class="tag issue">${m.issues}</span>`:'<span class="tag zero">0</span>'}</td>
+         <td data-label="Verification %"><b style="color:${m.percent>=90?'var(--ok)':(m.percent>=60?'#b9770e':'var(--issue)')}">${m.percent}%</b></td></tr>`);
+    });
+  }catch(e){ $("trendBody").innerHTML = `<tr><td colspan="5" style="color:var(--issue)">${e.message}</td></tr>`; }
+}
+$("trendBtn").onclick = loadTrend;
+$("trendMonths").onchange = loadTrend;
+loadTrend();
+</script>
+</body>
+</html>

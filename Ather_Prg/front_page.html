@@ -1,0 +1,301 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ather - Prem Motors (Jaipur) Pvt Ltd</title>
+  <style>
+    body {font-family: Arial, sans-serif; background:#f4f4f4;}
+    .container {max-width:950px;margin:20px auto;padding:20px;background:#fff;box-shadow:0 0 10px rgba(0,0,0,0.2);}
+    header {display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0056b3;padding-bottom:10px;margin-bottom:20px;}
+    header h1 {margin:0;color:#0056b3;}
+    .btn-switch {background:#007bff;color:#fff;border:none;padding:8px 15px;margin-left:5px;cursor:pointer;border-radius:5px;}
+    .btn-switch:hover {background:#0056b3;}
+    .form-section {border:1px solid #ccc;margin-bottom:20px;padding:15px;background:#f9f9f9;}
+    .form-section-title {background:#0056b3;color:#fff;padding:8px;font-weight:bold;}
+    .form-row {display:flex;flex-wrap:wrap;margin-bottom:10px;}
+    .form-field {flex:1;display:flex;align-items:center;margin-right:20px;}
+    .form-field label {width:150px;font-size:14px;}
+    .form-field input, .form-field textarea, .form-field select {
+      flex:1;padding:8px;background:#e6e6e6;border:1px solid #ccc;border-radius:3px;
+      text-transform:uppercase;
+    }
+    .form-field textarea {resize:vertical;min-height:50px;}
+    .submit-btn {background:#0056b3;color:#fff;padding:10px 20px;border:none;border-radius:5px;cursor:pointer;}
+    .mandatory-star {color:red;font-weight:bold;margin-left:4px;}
+    .hidden {display:none;}
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Ather - Prem Motors (Jaipur) Pvt Ltd</h1>
+    <div>
+      <button type="button" class="btn-switch" onclick="switchForm('sales')">Sales</button>
+      <button type="button" class="btn-switch" onclick="switchForm('service')">Service</button>
+    </div>
+  </header>
+
+  <form id="dataForm" onsubmit="submitForm(event)">
+    
+    <!-- RECEIPT DETAILS -->
+    <div class="form-section">
+      <div class="form-section-title">RECEIPT DETAILS</div>
+      <div class="form-row">
+        <div class="form-field">
+          <label>Receipt No</label>
+          <input type="text" id="receiptNo" name="receipt_no" readonly>
+        </div>
+        <div class="form-field">
+          <label>Receipt Date</label>
+          <input type="date" id="receipt_date" name="receipt_date" readonly>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label id="labelOrder">Order ID<span class="mandatory-star">*</span></label>
+          <input type="text" id="order_id" name="order_id" oninput="autoCopySales()">
+        </div>
+        <div class="form-field">
+          <label id="labelCustomer">Customer ID</label>
+          <input type="text" id="customer_id" name="customer_id">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label>Customer Name<span class="mandatory-star">*</span></label>
+          <input type="text" name="customer_name">
+        </div>
+        <div class="form-field">
+          <label>GST No</label>
+          <input type="text" name="gst_no">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label>PAN No</label>
+          <input type="text" name="pan_no">
+        </div>
+        <div class="form-field">
+          <label>Phone No<span class="mandatory-star">*</span></label>
+          <input type="tel" name="phone_no">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field full-width">
+          <label>Address<span class="mandatory-star">*</span></label>
+          <textarea name="address"></textarea>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label>City<span class="mandatory-star">*</span></label>
+          <input type="text" name="city">
+        </div>
+        <div class="form-field">
+          <label>State<span class="mandatory-star">*</span></label>
+          <input type="text" name="state">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label>PinCode No<span class="mandatory-star">*</span></label>
+          <input type="text" name="pin_code_no">
+        </div>
+        <div class="form-field">
+          <label>Chassis No</label>
+          <input type="text" name="chassis_no">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field full-width">
+          <label>Remarks</label>
+          <textarea name="remarks"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAYMENT DETAILS -->
+    <div class="form-section">
+      <div class="form-section-title">PAYMENT DETAILS</div>
+      
+      <div class="form-row">
+        <div class="form-field">
+          <label>Payment Mode<span class="mandatory-star">*</span></label>
+          <select id="payMode" name="pay_mode" onchange="togglePaymentFields()" required>
+            <option value="">SELECT MODE</option>
+            <option value="CASH">CASH</option>
+            <option value="CHEQUE">PERSONAL / BANKER CHEQUE</option>
+            <option value="CARD">CREDIT / DEBIT CARD</option>
+            <option value="NETBANKING">NET BANKING</option>
+            <option value="UPI">UPI / QR CODE</option>
+            <option value="RTGS">RTGS / NEFT</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- ALL FIELDS (controlled by JS) -->
+      <div class="form-row" id="bankNameRow">
+        <div class="form-field">
+          <label>Bank Name</label>
+          <input type="text" name="bank_name">
+        </div>
+      </div>
+      <div class="form-row" id="utrNoRow">
+        <div class="form-field">
+          <label>UTR No</label>
+          <input type="text" name="utr_no">
+        </div>
+      </div>
+      <div class="form-row" id="depositBankRow">
+        <div class="form-field">
+          <label>Deposit Bank</label>
+          <input type="text" name="deposit_bank">
+        </div>
+      </div>
+      <div class="form-row" id="ddChequeRow">
+        <div class="form-field">
+          <label>DD/Cheque No</label>
+          <input type="text" name="dd_cheque_no">
+        </div>
+        <div class="form-field">
+          <label>DD/Cheque Date</label>
+          <input type="date" name="dd_cheque_date">
+        </div>
+      </div>
+      <div class="form-row" id="creditCardRow">
+        <div class="form-field">
+          <label>Credit Card No</label>
+          <input type="text" name="credit_card_no">
+        </div>
+      </div>
+      <div class="form-row" id="receiptAmountRow">
+        <div class="form-field">
+          <label>Receipt Amount<span class="mandatory-star">*</span></label>
+          <input type="number" id="receipt_amount" name="receipt_amount">
+        </div>
+      </div>
+      <div class="form-row" id="amountWordsRow">
+        <div class="form-field full-width">
+          <label>Amount in Words</label>
+          <input type="text" id="amount_in_words" name="amount_in_words" readonly>
+        </div>
+      </div>
+    </div>
+
+    <button type="submit" class="submit-btn">Save</button>
+  </form>
+</div>
+
+<script>
+let salesCounter=1, serviceCounter=1, currentForm="sales";
+
+// Switch between Sales/Service
+function switchForm(type){
+  currentForm=type;
+  document.getElementById("receipt_date").value=getToday();
+  if(type==="sales"){
+    document.getElementById("labelOrder").textContent="Order ID";
+    document.getElementById("labelCustomer").textContent="Customer ID";
+    document.getElementById("order_id").setAttribute("oninput","autoCopySales()");
+    document.getElementById("receiptNo").value="REC250000"+String(salesCounter).padStart(2,'0');
+  }else{
+    document.getElementById("labelOrder").textContent="VIN No";
+    document.getElementById("labelCustomer").textContent="Vehicle No";
+    document.getElementById("order_id").removeAttribute("oninput");
+    document.getElementById("receiptNo").value="RCP250000"+String(serviceCounter).padStart(2,'0');
+  }
+}
+
+// Today’s Date
+function getToday(){
+  const d=new Date();
+  return d.toISOString().slice(0,10);
+}
+
+// Auto copy for Sales
+function autoCopySales(){
+  if(currentForm==="sales"){
+    document.getElementById("customer_id").value=document.getElementById("order_id").value;
+  }
+}
+
+// Convert Number to Words (ALL CAPS)
+function inWords(num){
+  const a=["","ONE","TWO","THREE","FOUR","FIVE","SIX","SEVEN","EIGHT","NINE","TEN","ELEVEN","TWELVE","THIRTEEN","FOURTEEN","FIFTEEN","SIXTEEN","SEVENTEEN","EIGHTEEN","NINETEEN"];
+  const b=["","","TWENTY","THIRTY","FORTY","FIFTY","SIXTY","SEVENTY","EIGHTY","NINETY"];
+  if((num=num.toString()).length>9) return "OVERFLOW";
+  let n=("000000000"+num).substr(-9).match(/^(\d{2})(\d{2})(\d{2})(\d)(\d{2})$/);
+  if(!n) return "";
+  let str="";
+  str+=(n[1]!=0)?(a[Number(n[1])]||b[n[1][0]]+" "+a[n[1][1]])+" CRORE ":"";
+  str+=(n[2]!=0)?(a[Number(n[2])]||b[n[2][0]]+" "+a[n[2][1]])+" LAKH ":"";
+  str+=(n[3]!=0)?(a[Number(n[3])]||b[n[3][0]]+" "+a[n[3][1]])+" THOUSAND ":"";
+  str+=(n[4]!=0)?(a[Number(n[4])]||b[n[4][0]]+" "+a[n[4][1]])+" HUNDRED ":"";
+  str+=(n[5]!=0)?((str!="")?"AND ":"")+(a[Number(n[5])]||b[n[5][0]]+" "+a[n[5][1]])+" ONLY":"";
+  return str.trim();
+}
+
+// Auto update Amount in Words
+document.getElementById("receipt_amount").addEventListener("input", e=>{
+  document.getElementById("amount_in_words").value=inWords(e.target.value);
+});
+
+// Toggle Payment Fields
+function togglePaymentFields(){
+  let mode=document.getElementById("payMode").value;
+
+  // hide all rows
+  document.getElementById("bankNameRow").style.display="none";
+  document.getElementById("utrNoRow").style.display="none";
+  document.getElementById("depositBankRow").style.display="none";
+  document.getElementById("ddChequeRow").style.display="none";
+  document.getElementById("creditCardRow").style.display="none";
+  document.getElementById("receiptAmountRow").style.display="none";
+  document.getElementById("amountWordsRow").style.display="none";
+
+  // show according to mode
+  if(mode==="CASH"){
+    document.getElementById("receiptAmountRow").style.display="flex";
+    document.getElementById("amountWordsRow").style.display="flex";
+  }
+  if(mode==="CHEQUE"){
+    document.getElementById("depositBankRow").style.display="flex";
+    document.getElementById("ddChequeRow").style.display="flex";
+    document.getElementById("receiptAmountRow").style.display="flex";
+    document.getElementById("amountWordsRow").style.display="flex";
+  }
+  if(mode==="CARD"){
+    document.getElementById("ddChequeRow").style.display="flex";
+    document.getElementById("creditCardRow").style.display="flex";
+    document.getElementById("receiptAmountRow").style.display="flex";
+    document.getElementById("amountWordsRow").style.display="flex";
+  }
+  if(mode==="NETBANKING" || mode==="UPI"){
+    document.getElementById("utrNoRow").style.display="flex";
+    document.getElementById("depositBankRow").style.display="flex";
+    document.getElementById("receiptAmountRow").style.display="flex";
+    document.getElementById("amountWordsRow").style.display="flex";
+  }
+  if(mode==="RTGS"){
+    document.getElementById("bankNameRow").style.display="flex";
+    document.getElementById("utrNoRow").style.display="flex";
+    document.getElementById("ddChequeRow").style.display="flex";
+    document.getElementById("receiptAmountRow").style.display="flex";
+    document.getElementById("amountWordsRow").style.display="flex";
+  }
+}
+
+// Submit
+function submitForm(e){
+  e.preventDefault();
+  if(currentForm==="sales") salesCounter++;
+  else serviceCounter++;
+  alert("Form submitted successfully!");
+  switchForm(currentForm);
+}
+
+// Init
+window.onload=()=>{switchForm("sales");togglePaymentFields();};
+</script>
+</body>
+</html>

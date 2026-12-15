@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>API Reference | Prem Motors — Asset Care</title>
+<style>
+  :root{--brand:#0f2440;--acc:#028090;--bg:#f5f7fa;--card:#fff;--line:#e3e8ef;--txt:#1f2733;--muted:#6b7685;
+        --get:#0b7285;--post:#2b8a3e;--del:#c92a2a;--ok:#10663a;--warn:#b9770e;--err:#c0392b;}
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);font-size:14px;line-height:1.55;}
+  header{background:var(--brand);color:#fff;padding:22px 28px;}
+  header h1{margin:0;font-size:22px;font-weight:700;}
+  header p{margin:6px 0 0;opacity:.8;font-size:13px;}
+  .wrap{display:flex;align-items:flex-start;max-width:1400px;margin:0 auto;}
+  nav{width:250px;flex:0 0 250px;position:sticky;top:0;max-height:100vh;overflow:auto;padding:20px 12px 40px;background:#fff;border-right:1px solid var(--line);}
+  nav h4{margin:16px 0 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
+  nav a{display:block;padding:5px 9px;border-radius:6px;color:var(--txt);text-decoration:none;font-size:13px;}
+  nav a:hover{background:#eef3f8;color:var(--acc);}
+  main{flex:1;padding:24px 30px 80px;min-width:0;}
+  section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:22px;}
+  h2{margin:0 0 4px;font-size:19px;color:var(--brand);border-bottom:2px solid var(--acc);padding-bottom:8px;}
+  h3{margin:26px 0 6px;font-size:15px;color:var(--brand);}
+  h3:first-of-type{margin-top:16px;}
+  .ep{display:inline-flex;align-items:center;gap:9px;background:#f1f4f8;border:1px solid var(--line);
+      border-radius:8px;padding:6px 11px;font-family:ui-monospace,Consolas,monospace;font-size:13.5px;margin:2px 0 8px;}
+  .m{font-weight:700;font-size:11px;letter-spacing:.05em;padding:2px 7px;border-radius:4px;color:#fff;}
+  .m.GET{background:var(--get);} .m.POST{background:var(--post);} .m.DELETE{background:var(--del);}
+  table{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:13px;}
+  th{background:#eef3f8;text-align:left;padding:7px 10px;font-size:11.5px;letter-spacing:.05em;
+     text-transform:uppercase;color:var(--brand);border-bottom:2px solid var(--line);}
+  td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top;}
+  tr:last-child td{border-bottom:0;}
+  code{font-family:ui-monospace,Consolas,monospace;background:#eef2f7;padding:1px 5px;border-radius:4px;font-size:12.5px;}
+  .req{color:var(--err);font-weight:700;}
+  .opt{color:var(--muted);}
+  pre{background:#0f2440;color:#d7e3f0;padding:12px 14px;border-radius:9px;overflow:auto;font-size:12.5px;margin:6px 0 0;}
+  pre .k{color:#7fd1de;}
+  .note{background:#e8f1ff;border:1px solid #c7ddff;border-left:4px solid #0b5ed7;
+        padding:10px 13px;border-radius:8px;margin:12px 0;font-size:13px;color:#0b4aa2;}
+  .warnbox{background:#fff8e6;border:1px solid #ffe08a;border-left:4px solid var(--warn);
+        padding:10px 13px;border-radius:8px;margin:12px 0;font-size:13px;color:#7a5a00;}
+  .desc{color:var(--muted);margin:0 0 10px;}
+  .pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;background:#e6f4f1;color:var(--acc);font-weight:600;}
+  .pill.admin{background:#fdecea;color:var(--err);}
+  .pill.file{background:#f3e8ff;color:#6b21a8;}
+  @media print{nav{display:none;} body{background:#fff;font-size:11px;} section{break-inside:avoid;box-shadow:none;}}
+  @media(max-width:900px){.wrap{display:block;} nav{width:100%;position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line);} main{padding:16px;}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Asset Care — API Reference</h1>
+  <p>Prem Motors · Asset Verification, Expense &amp; QR system · Node.js / Express + SQL Server (ASSET_DB)</p>
+</header>
+
+<div class="wrap">
+<nav>
+  <h4>Getting started</h4>
+  <a href="#base">Base URL &amp; conventions</a>
+  <a href="#errors">Errors &amp; status codes</a>
+
+  <h4>Authentication</h4>
+  <a href="#login">POST /api/login</a>
+  <a href="#setpwd">POST /api/set-password</a>
+
+  <h4>Verification</h4>
+  <a href="#cycle">GET /api/cycle/current</a>
+  <a href="#assetlookup">GET /api/asset/:code</a>
+  <a href="#verify">POST /api/verify</a>
+
+  <h4>Admin / dashboard</h4>
+  <a href="#trend">GET /api/admin/verify-trend</a>
+  <a href="#cycles">GET /api/admin/cycles</a>
+  <a href="#savecycle">POST /api/admin/cycle</a>
+  <a href="#compliance">GET /api/admin/compliance</a>
+  <a href="#issues">GET /api/admin/issues</a>
+  <a href="#closeissue">POST /api/admin/issue/close</a>
+  <a href="#cycleassets">GET /api/admin/cycle-assets</a>
+
+  <h4>Asset master &amp; QR</h4>
+  <a href="#alist">GET /api/assets/list</a>
+  <a href="#alocs">GET /api/assets/locations</a>
+  <a href="#alocmap">GET /api/assets/locmap</a>
+  <a href="#aadd">POST /api/assets/add</a>
+  <a href="#axlsx">GET /api/assets/export.xlsx</a>
+  <a href="#qrpng">GET /api/assets/qr/:code.png</a>
+  <a href="#qrpdf">GET /api/assets/qr/:code.pdf</a>
+  <a href="#qrsheet">GET /api/assets/qr-sheet.pdf</a>
+
+  <h4>Expenses</h4>
+  <a href="#eocr">POST /api/expense/ocr</a>
+  <a href="#eupload">POST /api/expense/upload</a>
+  <a href="#esave">POST /api/expense</a>
+  <a href="#elist">GET /api/expense/asset/:code</a>
+  <a href="#edel">DELETE /api/expense/:id</a>
+  <a href="#edash">GET /api/expense/dashboard</a>
+
+  <h4>Reference</h4>
+  <a href="#health">GET /api/health</a>
+  <a href="#tables">Database tables &amp; fields</a>
+</nav>
+
+<main>
+
+<!-- ============ BASE ============ -->
+<section id="base">
+  <h2>Base URL &amp; conventions</h2>
+  <table>
+    <tr><th style="width:190px">Environment</th><th>Base URL</th></tr>
+    <tr><td>Production (via IIS proxy)</td><td><code>https://premerp.in/assetaudit</code></td></tr>
+    <tr><td>Direct on the server</td><td><code>http://localhost:4000</code></td></tr>
+  </table>
+  <p class="desc" style="margin-top:12px">All web pages resolve this automatically:</p>
+<pre><span class="k">const</span> API = (() =&gt; {
+  <span class="k">const</span> dir = location.pathname.replace(/\/[^/]*$/, "");
+  <span class="k">if</span> (location.port === "4000") <span class="k">return</span> location.origin + dir;
+  <span class="k">return</span> location.origin + dir;   <span class="k">// same-origin, works behind the proxy</span>
+})();</pre>
+
+  <h3>Request format</h3>
+  <table>
+    <tr><th style="width:190px">Item</th><th>Value</th></tr>
+    <tr><td>Content type (JSON)</td><td><code>application/json</code></td></tr>
+    <tr><td>Content type (uploads)</td><td><code>multipart/form-data</code> — field name <code>bill</code></td></tr>
+    <tr><td>Date format</td><td><code>YYYY-MM-DD</code></td></tr>
+    <tr><td>Multi-location filters</td><td>Comma separated, no spaces — <code>?locCode=MLV,BSI,KTL</code></td></tr>
+    <tr><td>Encoding</td><td>UTF-8</td></tr>
+  </table>
+
+  <h3>Response envelope</h3>
+  <p class="desc">Every JSON endpoint returns a <code>success</code> flag. Payload keys vary per endpoint.</p>
+<pre>{ "success": true,  ...payload... }
+{ "success": false, "error": "Human readable message", "code": "OPTIONAL_CODE" }</pre>
+
+  <div class="note"><b>Authentication model.</b> <code>/api/login</code> returns <code>token</code> (currently the EmpCode) plus the user's <code>allowedLocs</code>. The web pages keep this in <code>sessionStorage</code> and pass the location list as <code>?locCode=</code> on subsequent calls. Endpoints do not yet validate the token server-side — treat the API as trusted-network only.</p></div>
+</section>
+
+<!-- ============ ERRORS ============ -->
+<section id="errors">
+  <h2>Errors &amp; status codes</h2>
+  <table>
+    <tr><th style="width:80px">Code</th><th style="width:230px">Meaning</th><th>Typical cause</th></tr>
+    <tr><td><code>200</code></td><td>OK</td><td>Success (check <code>success:true</code>)</td></tr>
+    <tr><td><code>400</code></td><td>Bad request</td><td>Missing/invalid field, remark blank on ISSUE, dates beyond current month</td></tr>
+    <tr><td><code>401</code></td><td>Unauthorised</td><td>Wrong EmpCode/password, wrong current password</td></tr>
+    <tr><td><code>403</code></td><td>Forbidden</td><td><code>code:"PASSWORD_NOT_SET"</code> — user must set a password first</td></tr>
+    <tr><td><code>404</code></td><td>Not found</td><td>Unknown asset code, EmpCode, cycle or issue</td></tr>
+    <tr><td><code>409</code></td><td>Conflict</td><td><code>code:"ALREADY_VERIFIED"</code> (duplicate scan) or duplicate asset code</td></tr>
+    <tr><td><code>500</code></td><td>Server error</td><td>SQL failure — the message is echoed in <code>error</code></td></tr>
+  </table>
+  <h3>Machine-readable error codes</h3>
+  <table>
+    <tr><th style="width:230px">code</th><th>Where</th><th>Client should</th></tr>
+    <tr><td><code>PASSWORD_NOT_SET</code></td><td><code>/api/login</code> (403)</td><td>Redirect to <code>setpwd.html</code></td></tr>
+    <tr><td><code>ALREADY_VERIFIED</code></td><td><code>/api/verify</code> (409)</td><td>Show the "already scanned" block, keep camera open</td></tr>
+  </table>
+</section>
+
+<!-- ============ LOGIN ============ -->
+<section id="login">
+  <h2>Authentication</h2>
+
+  <h3>Sign in</h3>
+  <div class="ep"><span class="m POST">POST</span> /api/login</div>
+  <p class="desc">Validates the EmpCode against <code>UserLogins</code> and the PBKDF2 hash in <code>UserPasswords</code>, then returns the user profile and their permitted locations.</p>
+
+  <b>Request body</b>
+  <table>
+    <tr><th style="width:150px">Field</th><th style="width:90px">Type</th><th style="width:70px">Req.</th><th>Notes</th></tr>
+    <tr><td><code>empCode</code></td><td>string</td><td class="req">Yes</td><td>Employee code, e.g. <code>"2810"</code>. Trimmed before comparison.</td></tr>
+    <tr><td><code>password</code></td><td>string</td><td class="req">Yes</td><td>Plain text over HTTPS; compared to the stored PBKDF2-SHA256 hash.</td></tr>
+  </table>
+
+  <b>Response fields</b>
+  <table>
+    <tr><th style="width:190px">Field</th><th style="width:90px">Type</th><th>Notes</th></tr>
+    <tr><td><code>token</code></td><td>string</td><td>Session token (= EmpCode)</td></tr>
+    <tr><td><code>user.empCode</code></td><td>string</td><td>Employee code</td></tr>
+    <tr><td><code>user.userName</code></td><td>string</td><td>Display name</td></tr>
+    <tr><td><code>user.userType</code></td><td>string</td><td><code>EMP</code> / <code>ADMIN</code> etc.</td></tr>
+    <tr><td><code>user.locCode</code></td><td>string</td><td>Home location code</td></tr>
+    <tr><td><code>user.locName</code></td><td>string</td><td>Home location description</td></tr>
+    <tr><td><code>user.allowedLocs</code></td><td>string[]</td><td>From <code>UserLocationAccess</code>. <b>Empty array = all locations.</b></td></tr>
+    <tr><td><code>user.isAdmin</code></td><td>bool</td><td>True when <code>userType = 'ADMIN'</code></td></tr>
+  </table>
+<pre>{ "success": true, "token": "2810",
+  "user": { "empCode":"2810", "userName":"SANJEEV KUMAR PATHAK", "userType":"EMP",
+            "locCode":"C2GGN", "locName":"Gurgaon", "allowedLocs":["C2GGN","C2DEI"],
+            "isAdmin": false } }</pre>
+
+  <h3 id="setpwd">Set / change password</h3>
+  <div class="ep"><span class="m POST">POST</span> /api/set-password</div>
+  <p class="desc">First-time setup (no credential yet) works with <code>currentPassword</code> blank. Once a real PBKDF2 hash exists, the current password must match.</p>
+  <table>
+    <tr><th style="width:170px">Field</th><th style="width:90px">Type</th><th style="width:70px">Req.</th><th>Notes</th></tr>
+    <tr><td><code>empCode</code></td><td>string</td><td class="req">Yes</td><td>Must exist in <code>UserLogins</code></td></tr>
+    <tr><td><code>newPassword</code></td><td>string</td><td class="req">Yes</td><td>Minimum 6 characters</td></tr>
+    <tr><td><code>currentPassword</code></td><td>string</td><td class="opt">No</td><td>Required only when changing an existing password</td></tr>
+  </table>
+  <b>Returns</b> <code>{ success, created }</code> — <code>created:true</code> means it was a first-time set.
+</section>
+
+<!-- ============ VERIFICATION ============ -->
+<section id="cycle">
+  <h2>Verification (technician flow)</h2>
+
+  <h3>Current cycle</h3>
+  <div class="ep"><span class="m GET">GET</span> /api/cycle/current</div>
+  <p class="desc">Returns the active window for the current month, auto-creating a full-month cycle if none exists. No parameters.</p>
+  <table>
+    <tr><th style="width:190px">Field</th><th style="width:90px">Type</th><th>Notes</th></tr>
+    <tr><td><code>cycle.CycleId</code></td><td>int</td><td>Primary key, used by all admin endpoints</td></tr>
+    <tr><td><code>cycle.CycleName</code></td><td>string</td><td>e.g. <code>AUG-2026</code></td></tr>
+    <tr><td><code>cycle.MonthNo</code> / <code>YearNo</code></td><td>int</td><td>1–12 / 4-digit year</td></tr>
+    <tr><td><code>cycle.StartDate</code> / <code>EndDate</code></td><td>date</td><td>Scanning window</td></tr>
+    <tr><td><code>cycle.IsOpen</code></td><td>bit</td><td>Today falls inside the window</td></tr>
+    <tr><td><code>cycle.IsClosed</code></td><td>bit</td><td>Today is past <code>EndDate</code></td></tr>
+  </table>
+
+  <h3 id="assetlookup">Asset lookup after a scan</h3>
+  <div class="ep"><span class="m GET">GET</span> /api/asset/<b>:assetCode</b></div>
+  <p class="desc">Called the moment the QR is decoded. The camera page uses <code>alreadyVerified</code> to block a duplicate scan <i>before</i> opening the verify screen.</p>
+  <table>
+    <tr><th style="width:230px">Field</th><th style="width:90px">Type</th><th>Notes</th></tr>
+    <tr><td><code>asset.assetCode</code></td><td>string</td><td>Canonical code from <code>AssetMasterNew</code></td></tr>
+    <tr><td><code>asset.assetDescription</code></td><td>string</td><td>Asset name/description</td></tr>
+    <tr><td><code>asset.locCode</code></td><td>string</td><td>Location code</td></tr>
+    <tr><td><code>asset.raw</code></td><td>object</td><td>Entire <code>AssetMasterNew</code> row</td></tr>
+    <tr><td><code>cycle</code></td><td>object</td><td><code>{CycleId, CycleName}</code> or <code>null</code></td></tr>
+    <tr><td><code>alreadyVerified</code></td><td>bool</td><td><b>Duplicate-scan guard</b></td></tr>
+    <tr><td><code>lastVerification</code></td><td>object</td><td><code>{Status, Remark, VerifiedByName, VerifiedDateTime}</code></td></tr>
+  </table>
+
+  <h3 id="verify">Record a verification</h3>
+  <div class="ep"><span class="m POST">POST</span> /api/verify</div>
+  <p class="desc">Writes one row to <code>AssetAuditLog</code>. When <code>status = ISSUE</code> and <code>raiseTicket = true</code>, it also inserts into <code>ComplaintDetails</code> in the same transaction so the fault appears in Complaint Tracker.</p>
+  <table>
+    <tr><th style="width:170px">Field</th><th style="width:100px">Type</th><th style="width:70px">Req.</th><th>Notes</th></tr>
+    <tr><td><code>assetCode</code></td><td>string</td><td class="req">Yes</td><td>Scanned QR value</td></tr>
+    <tr><td><code>status</code></td><td>string</td><td class="req">Yes</td><td><code>"OK"</code> or <code>"ISSUE"</code> (case-insensitive)</td></tr>
+    <tr><td><code>remark</code></td><td>string</td><td class="req">If ISSUE</td><td>Max 500 chars. Mandatory when status is ISSUE.</td></tr>
+    <tr><td><code>raiseTicket</code></td><td>bool</td><td class="opt">No</td><td>Also create a Complaint Tracker ticket</td></tr>
+    <tr><td><code>user.empCode</code></td><td>string</td><td class="opt">No</td><td>Logged as <code>VerifiedByEmp</code></td></tr>
+    <tr><td><code>user.userName</code></td><td>string</td><td class="opt">No</td><td>Logged as <code>VerifiedByName</code></td></tr>
+    <tr><td><code>user.locCode</code></td><td>string</td><td class="opt">No</td><td>Logged as <code>VerifiedByLoc</code></td></tr>
+  </table>
+  <b>Returns</b> <code>{ success, auditId, ticketRaised, complaintIssueId }</code>
+  <div class="warnbox"><b>409 ALREADY_VERIFIED.</b> If the asset already has a log row in this cycle the request is rejected and nothing is written. The error message names the previous status, person and timestamp.</div>
+<pre>{ "success": false, "code": "ALREADY_VERIFIED",
+  "error": "This asset is already verified in this cycle as OK by RAJ KUMAR on 02/08/2026, 10:14:22 am." }</pre>
+</section>
+
+<!-- ============ ADMIN ============ -->
+<section id="trend">
+  <h2>Admin &amp; dashboard <span class="pill admin">admin pages</span></h2>
+
+  <h3>Monthly verification trend</h3>
+  <div class="ep"><span class="m GET">GET</span> /api/admin/verify-trend</div>
+  <table>
+    <tr><th style="width:130px">Query param</th><th style="width:80px">Type</th><th style="width:80px">Default</th><th>Notes</th></tr>
+    <tr><td><code>months</code></td><td>int</td><td>12</td><td>Look-back window, capped at 24</td></tr>
+    <tr><td><code>locCode</code></td><td>string</td><td>all</td><td>Comma separated list</td></tr>
+  </table>
+  <b>Response</b> — <code>{ success, totalAssets, months:[…] }</code>, each month:
+  <table>
+    <tr><th style="width:130px">Field</th><th style="width:80px">Type</th><th>Notes</th></tr>
+    <tr><td><code>cycleId</code></td><td>int</td><td>Cycle key</td></tr>
+    <tr><td><code>label</code></td><td>string</td><td>e.g. <code>AUG-2026</code></td></tr>
+    <tr><td><code>month</code> / <code>year</code></td><td>int</td><td>Period</td></tr>
+    <tr><td><code>verified</code></td><td>int</td><td>Distinct assets scanned</td></tr>
+    <tr><td><code>issues</code></td><td>int</td><td>Rows with status ISSUE</td></tr>
+    <tr><td><code>pending</code></td><td>int</td><td><code>totalAssets − verified</code></td></tr>
+    <tr><td><code>percent</code></td><td>int</td><td>Compliance %, rounded</td></tr>
+  </table>
+
+  <h3 id="cycles">List all cycles</h3>
+  <div class="ep"><span class="m GET">GET</span> /api/admin/cycles</div>
+  <p class="desc">No parameters. Returns <code>cycles[]</code> with <code>CycleId, CycleName, MonthNo, YearNo, StartDate, EndDate, IsActive, CreatedBy, CreatedOn</code> — newest first.</p>
+
+  <h3 id="savecycle">Create / update a cycle window</h3>
+  <div class="ep"><span class="m POST">POST</span> /api/admin/cycle</div>
+  <p class="desc">Upserts on (month, year). <code>CycleName</code> is generated automatically, e.g. <code>AUG-2026</code>.</p>
+  <table>
+    <tr><th style="width:150px">Field</th><th style="width:90px">Type</th><th style="width:70px">Req.</th><th>Notes</th></tr>
+    <tr><td><code>month</code></td><td>int</td><td class="req">Yes</td><td>1–12</td></tr>
+    <tr><td><code>year</code></td><td>int</td><td class="req">Yes</td><td>4-digit</td></tr>
+    <tr><td><code>startDate</code></td><td>date</td><td class="req">Yes</td><td><code>YYYY-MM-DD</code></td></tr>
+    <tr><td><code>endDate</code></td><td>date</td><td class="req">Yes</td><td>Must not precede <code>startDate</code></td></tr>
+    <tr><td><code>createdBy</code></td><td>string</td><td class="opt">No</td><td>Defaults to <code>"admin"</code></td></tr>
+  </table>
+  <div class="warnbox"><b>Future dates are rejected.</b> The whole current month is allowed; anything beyond the last day of the current month returns 400 <i>"Dates cannot go beyond the current month"</i>.</div>
+
+  <h3 id="compliance">Compliance by location</h3>
+  <div class="ep"><span class="m GET">GET</span> /api/admin/compliance</div>
+  <table>
+    <tr><th style="width:130px">Query param</th><th style="width:80px">Type</th><th style="width:70px">Req.</th><th>Notes</th></tr>
+    <tr><td><code>cycleId</code></td><td>int</td><td class="req">Yes</td><td>From <code>/api/cycle/current</code> or <code>/api/admin/cycles</code></td></tr>
+    <tr><td><code>locCode</code></td><td>string</td><td class="opt">No</td><td>Comma separated; pass the user's <code>allowedLocs</code></td></tr>
+  </table>
+  <b>Response</b>
+  <table>
+    <tr><th style="width:230px">Field</th><th style="width:80px">Type</th><th>Notes</th></tr>
+    <tr><td><code>cycle</code></td><td>object</td><td><code>CycleId, CycleName, StartDate, EndDate, IsClosed</code></td></tr>
+    <tr><td><code>totals.totalAssets</code></td><td>int</td><td>Assets in scope</td></tr>
+    <tr><td><code>totals.verified</code></td><td>int</td><td>Scanned this cycle</td></tr>
+    <tr><td><code>totals.pending</code></td><td>int</td><td>Not yet scanned</td></tr>
+    <tr><td><code>totals.issuesFound</code></td><td>int</td><td>Assets flagged ISSUE</td></tr>
+    <tr><td><code>byLocation[]</code></td><td>array</td><td><code>LocCode, TotalAssets, Verified, Pending, IssuesFound</code></td></tr>
+  </table>
+
+  <h3 id="issues">Issues reported in a cycle</h3>
+  <div class="ep"><span class="m GET">GET</span> /api/admin/issues</div>
+  <p class="desc">Params: <code>cycleId</code> <span class="req">(required)</span>, <code>locCode</code> (optional, comma separated). Open issues sort first.</p>
+  <table>
+    <tr><th style="width:200px">Field</th><th style="width:90px">Type</th><th>Notes</th></tr>
+    <tr><td><code>AuditId</code></td><td>int</td><td>Pass to the close endpoint</td></tr>
+    <tr><td><code>AssetCode</code></td><td>string</td><td>Asset code</td></tr>
+    <tr><td><code>AssetDescription</code></td><td>string</td><td>Joined from <code>AssetMasterNew</code></td></tr>
+    <tr><td><code>LocCode</code></td><td>string</td><td>Location</td></tr>
+    <tr><td><code>Remark</code></td><td>string</td><td>Fault reported by the technician</td></tr>
+    <tr><td><code>VerifiedByName</code></td><td>string</td><td>Who reported it</td></tr>
+    <tr><td><code>VerifiedDateTime</code></td><td>datetime</td><td>When</td></tr>
+    <tr><td><code>ComplaintIssueId</code></td><td>int</td><td>Complaint Tracker ticket, if raised</td></tr>
+    <tr><td><code>IsClosed</code></td><td>bit</td><td>0 = open, 1 = closed</td></tr>
+    <tr><td><code>ClosedBy</code> / <code>ClosedOn</code> / <code>ClosureRemark</code></td><td>—</td><td>Populated on closure</td></tr>
+  </table>
+
+  <h3 id="closeissue">Close an issue</h3>
+  <div class="ep"><span class="m POST">POST</span> /api/admin/issue/close</div>
+  <table>
+    <tr><th style="width:170px">Field</th><th style="width:90px">Type</th><th style="width:70px">Req.</th><th>Notes</th></tr>
+    <tr><td><code>auditId</code></td><td>int</td><td class="req">Yes</td><td>From the issues list</td></tr>
+    <tr><td><code>closureRemark</code></td><td>string</td><td class="req">Yes</td><td>What was done. Max 500 chars.</td></tr>
+    <tr><td><code>closedBy</code></td><td>string</td><td class="opt">No</td><td>Defaults to <code>"admin"</code></td></tr>
+  </table>
+  <div class="note">Closes the audit row only. The linked Complaint Tracker ticket is <b>not</b> auto-closed.</div>
+
+  <h3 id="cycleassets">Completed / pending asset list</h3>
+  <div class="ep"><span class="m GET">GET</span> /api/admin/cycle-assets</div>
+  <table>
+    <tr><th style="width:130px">Query param</th><th style="width:80px">Type</th><th style="width:90px">Default</th><th>Notes</th></tr>
+    <tr><td><code>cycleId</code></td><td>int</td><td class="req">required</td><td>Cycle key</td></tr>
+    <tr><td><code>status</code></td><td>string</td><td><code>pending</code></td><td><code>done</code> = verified, <code>pending</code> = not scanned</td></tr>
+    <tr><td><code>locCode</code></td><td>string</td><td>all</td><td>Comma separated</td></tr>
+  </table>
+  <b>Returns</b> <code>{ success, status, count, assets[] }</code> — each asset carries
+  <code>AssetCode, AssetDescription, LocCode, Status, VerifiedByName, VerifiedDateTime</code>.
+</section>
+
+<!-- ============ ASSETS ============ -->
+<section id="alist">
+  <h2>Asset master &amp; QR labels</h2>
+
+  <h3>List assets</h3>
+  <div class="ep"><span class="m GET">GET</span> /api/assets/list</div>
+  <table>
+    <tr><th style="width:120px">Query param</th><th style="width:70px">Type</th><th style="width:80px">Default</th><th>Notes</th></tr>
+    <tr><td><code>search</code></td><td>string</td><td>—</td><td>Matches <code>AssetCode</code> or <code>AssetDescription</code> (LIKE %…%)</td></tr>
+    <tr><td><code>loc</code></td><td>string</td><td>all</td><td>Comma separated, e.g. <code>MLV,BSI</code></td></tr>
+    <tr><td><code>limit</code></td><td>int</td><td>50</td><td>Maximum 500</td></tr>
+    <tr><td><code>offset</code></td><td>int</td><td>0</td><td>Paging offset</td></tr>
+  </table>
+  <b>Returns</b> <code>{ success, assets:[{AssetCode, AssetDescription, LocCode}], total, limit, offset }</code>
+
+  <h3 id="alocs">Distinct locations</h3>
+  <div class="ep"><span class="m GET">GET</span> /api/assets/locations</div>
+  <p class="desc">No parameters. Returns <code>{ success, locations:["BSI","MLV",…] }</code> — codes only.</p>
+
+  <h3 id="alocmap">Location code → name map</h3>
+  <div class="ep"><span class="m GET">GET</span> /api/assets/locmap</div>
+  <p class="desc">Returns <code>{ success, map:{ "MLV":"Malviya Nagar", … } }</code>. Used by every page to display <b>LocDesc instead of LocCode</b>. Falls back to <code>{}</code> if no source table is available, in which case the UI shows the raw code.</p>
+
+  <h3 id="aadd">Add an asset</h3>
+  <div class="ep"><span class="m POST">POST</span> /api/assets/add</div>
+  <table>
+    <tr><th style="width:180px">Field</th><th style="width:90px">Type</th><th style="width:70px">Req.</th><th>Notes</th></tr>
+    <tr><td><code>assetCode</code></td><td>string</td><td class="req">Yes</td><td>Must be unique — duplicates return 409</td></tr>
+    <tr><td><code>assetDescription</code></td><td>string</td><td class="opt">No</td><td>Max 200 chars</td></tr>
+    <tr><td><code>locCode</code></td><td>string</td><td class="opt">No</td><td>Location code</td></tr>
+  </table>
+
+  <h3 id="axlsx">Excel export <span class="pill file">file</span></h3>
+  <div class="ep"><span class="m GET">GET</span> /api/assets/export.xlsx</div>
+  <p class="desc">Streams a formatted workbook (frozen header, auto-filter, colour-coded status). Open with <code>window.open()</code> — this is a download, not JSON.</p>
+  <table>
+    <tr><th style="width:120px">Query param</th><th style="width:70px">Type</th><th style="width:110px">Default</th><th>Notes</th></tr>
+    <tr><td><code>search</code></td><td>string</td><td>—</td><td>Same matching as the list endpoint</td></tr>
+    <tr><td><code>loc</code></td><td>string</td><td>all</td><td>Comma separated</td></tr>
+    <tr><td><code>month</code></td><td>int</td><td>current</td><td>Verification month to report</td></tr>
+    <tr><td><code>year</code></td><td>int</td><td>current</td><td>Verification year to report</td></tr>
+  </table>
+  <b>Columns:</b> Asset Code · Description · Location <i>(name)</i> · Verification <i>(Verified / Issue / Pending)</i> · Verified By · Verified On · Remark
+
+  <h3 id="qrpng">QR as PNG <span class="pill file">file</span></h3>
+  <div class="ep"><span class="m GET">GET</span> /api/assets/qr/<b>:code</b>.png</div>
+  <table>
+    <tr><th style="width:120px">Query param</th><th style="width:70px">Type</th><th style="width:90px">Default</th><th>Notes</th></tr>
+    <tr><td><code>size</code></td><td>int</td><td>320</td><td>Pixel width, maximum 1000</td></tr>
+    <tr><td><code>dl</code></td><td>any</td><td>—</td><td>Present = force download instead of inline display</td></tr>
+  </table>
+  <p class="desc">QR payload is the plain asset code. Error correction level M.</p>
+
+  <h3 id="qrpdf">Single QR label as PDF <span class="pill file">file</span></h3>
+  <div class="ep"><span class="m GET">GET</span> /api/assets/qr/<b>:code</b>.pdf</div>
+  <p class="desc">No parameters. 226 × 300 pt label: QR, asset code, description, location <b>name</b>, and the PREM MOTORS footer.</p>
+
+  <h3 id="qrsheet">Bulk QR sheet <span class="pill file">file</span></h3>
+  <div class="ep"><span class="m GET">GET</span> /api/assets/qr-sheet.pdf</div>
+  <table>
+    <tr><th style="width:120px">Query param</th><th style="width:70px">Type</th><th style="width:90px">Default</th><th>Notes</th></tr>
+    <tr><td><code>search</code></td><td>string</td><td>—</td><td>Same filter as the asset list</td></tr>
+    <tr><td><code>loc</code></td><td>string</td><td>all</td><td>Comma separated</td></tr>
+    <tr><td><code>perPage</code></td><td>int</td><td>6</td><td><b>1, 2, 4 or 6</b> labels per A4 page — anything else falls back to 6</td></tr>
+  </table>
+  <table>
+    <tr><th style="width:110px">perPage</th><th style="width:130px">Grid</th><th>Result</th></tr>
+    <tr><td><code>1</code></td><td>1 × 1</td><td>Largest QR — for big machinery</td></tr>
+    <tr><td><code>2</code></td><td>1 col × 2 rows</td><td>Large</td></tr>
+    <tr><td><code>4</code></td><td>2 × 2</td><td>Medium</td></tr>
+    <tr><td><code>6</code></td><td>2 cols × 3 rows</td><td>Standard sheet</td></tr>
+  </table>
+  <div class="note">Capped at <b>300 assets</b> per sheet. Filename encodes the choice — <code>asset-qr-labels-<i>N</i>up.pdf</code>. If the downloaded file is named <code>asset-qr-labels.pdf</code>, the server is still running the old route file.</div>
+</section>
+
+<!-- ============ EXPENSES ============ -->
+<section id="eocr">
+  <h2>Asset expenses &amp; bill OCR</h2>
+
+  <h3>Upload bill + server OCR</h3>
+  <div class="ep"><span class="m POST">POST</span> /api/expense/ocr</div>
+  <p class="desc"><code>multipart/form-data</code>, single file field <code>bill</code> (image or scanned PDF). OCR never fails the upload — if recognition fails you still get the stored path with empty guesses.</p>
+  <table>
+    <tr><th style="width:190px">Response field</th><th style="width:90px">Type</th><th>Notes</th></tr>
+    <tr><td><code>billFilePath</code></td><td>string</td><td>Web path to the stored file — save this with the expense</td></tr>
+    <tr><td><code>billOriginalName</code></td><td>string</td><td>The user's original filename</td></tr>
+    <tr><td><code>ocrText</code></td><td>string</td><td>Full recognised text</td></tr>
+    <tr><td><code>guess.party</code></td><td>string|null</td><td>Detected vendor name</td></tr>
+    <tr><td><code>guess.amount</code></td><td>number|null</td><td>Detected total</td></tr>
+    <tr><td><code>guess.date</code></td><td>string|null</td><td>Detected invoice date, <code>YYYY-MM-DD</code></td></tr>
+  </table>
+  <div class="warnbox">All three guesses are <b>suggestions</b>. Handwritten, skewed or low-resolution bills will often mis-read the amount or date — the operator must confirm the fields before saving.</div>
+
+  <h3 id="eupload">Upload bill only (no OCR)</h3>
+  <div class="ep"><span class="m POST">POST</span> /api/expense/upload</div>
+  <p class="desc">Same <code>bill</code> field. Used by the Flutter app, which runs ML Kit OCR on-device. Returns <code>billFilePath</code> and <code>billOriginalName</code>.</p>
+
+  <h3 id="esave">Save an expense</h3>
+  <div class="ep"><span class="m POST">POST</span> /api/expense</div>
+  <table>
+    <tr><th style="width:180px">Field</th><th style="width:90px">Type</th><th style="width:70px">Req.</th><th>Notes</th></tr>
+    <tr><td><code>assetCode</code></td><td>string</td><td class="req">Yes</td><td>Must exist; its LocCode is copied onto the expense</td></tr>
+    <tr><td><code>expenseDate</code></td><td>date</td><td class="req">Yes</td><td><code>YYYY-MM-DD</code> — drives the age buckets</td></tr>
+    <tr><td><code>amount</code></td><td>number</td><td class="req">Yes</td><td>Must be ≥ 0. Stored as <code>decimal(18,2)</code></td></tr>
+    <tr><td><code>partyName</code></td><td>string</td><td class="opt">No</td><td>Vendor. Max 200 chars</td></tr>
+    <tr><td><code>category</code></td><td>string</td><td class="opt">No</td><td>Repair / Service / Spare Parts / Insurance / AMC / Fuel / Other</td></tr>
+    <tr><td><code>remark</code></td><td>string</td><td class="opt">No</td><td>Max 500 chars</td></tr>
+    <tr><td><code>billFilePath</code></td><td>string</td><td class="opt">No</td><td>From the OCR/upload call</td></tr>
+    <tr><td><code>billOriginalName</code></td><td>string</td><td class="opt">No</td><td>From the OCR/upload call</td></tr>
+    <tr><td><code>ocrText</code></td><td>string</td><td class="opt">No</td><td>Raw OCR text, kept for audit</td></tr>
+    <tr><td><code>user.empCode</code></td><td>string</td><td class="opt">No</td><td>Stored as <code>CreatedByEmp</code></td></tr>
+    <tr><td><code>user.userName</code></td><td>string</td><td class="opt">No</td><td>Stored as <code>CreatedByName</code></td></tr>
+  </table>
+  <b>Returns</b> <code>{ success, expenseId }</code>
+
+  <h3 id="elist">Expenses for one asset</h3>
+  <div class="ep"><span class="m GET">GET</span> /api/expense/asset/<b>:assetCode</b></div>
+  <p class="desc">Newest first, excludes soft-deleted rows. Returns <code>{ success, expenses[], total }</code> where each row has
+  <code>ExpenseId, AssetCode, LocCode, ExpenseDate, PartyName, Amount, Category, Remark, BillFilePath, BillOriginalName, CreatedByName, CreatedOn</code>.</p>
+
+  <h3 id="edel">Delete an expense</h3>
+  <div class="ep"><span class="m DELETE">DELETE</span> /api/expense/<b>:id</b></div>
+  <p class="desc">Soft delete — sets <code>IsDelete = 1</code>. The row stays in the table for audit.</p>
+
+  <h3 id="edash">Expense dashboard (age buckets)</h3>
+  <div class="ep"><span class="m GET">GET</span> /api/expense/dashboard</div>
+  <table>
+    <tr><th style="width:130px">Query param</th><th style="width:70px">Type</th><th>Notes</th></tr>
+    <tr><td><code>locCode</code></td><td>string</td><td>Comma separated list, or omit for all</td></tr>
+    <tr><td><code>assetCode</code></td><td>string</td><td>Restrict to a single asset</td></tr>
+  </table>
+  <b>Bucket keys</b> — one column per bucket on every row, plus a matching <code>totals</code> object:
+  <table>
+    <tr><th style="width:110px">Key</th><th style="width:130px">Label</th><th>Age of the expense (days from today)</th></tr>
+    <tr><td><code>b30</code></td><td>0–30d</td><td>≤ 30</td></tr>
+    <tr><td><code>b90</code></td><td>31–90d</td><td>31 – 90</td></tr>
+    <tr><td><code>b180</code></td><td>91–180d</td><td>91 – 180</td></tr>
+    <tr><td><code>b365</code></td><td>181–365d</td><td>181 – 365</td></tr>
+    <tr><td><code>y1_2</code></td><td>1–2y</td><td>366 – 730</td></tr>
+    <tr><td><code>y2_5</code></td><td>2–5y</td><td>731 – 1825</td></tr>
+    <tr><td><code>y5_10</code></td><td>5–10y</td><td>1826 – 3650</td></tr>
+    <tr><td><code>y10p</code></td><td>10y+</td><td>&gt; 3650</td></tr>
+  </table>
+  <b>Row fields</b> — <code>AssetCode, AssetDescription, LocCode, b30…y10p, total, entries</code>. Sorted by <code>total</code> descending.
+</section>
+
+<!-- ============ HEALTH ============ -->
+<section id="health">
+  <h2>Health check</h2>
+  <div class="ep"><span class="m GET">GET</span> /api/health</div>
+  <p class="desc">Returns <code>{ "success": true, "status": "up" }</code>. Use it to confirm the Node service is running and the IIS reverse proxy is wired up:</p>
+  <table>
+    <tr><th style="width:280px">URL</th><th>Confirms</th></tr>
+    <tr><td><code>http://localhost:4000/api/health</code></td><td>Node itself is running</td></tr>
+    <tr><td><code>https://premerp.in/assetaudit/api/health</code></td><td>The proxy route works end to end</td></tr>
+  </table>
+</section>
+
+<!-- ============ TABLES ============ -->
+<section id="tables">
+  <h2>Database tables &amp; fields</h2>
+  <p class="desc">Database: <code>ASSET_DB</code> (SQL Server). Tables marked <i>existing</i> are shared with the legacy PMPLTkt_Mgmt application.</p>
+
+  <h3>AssetAuditCycle — one row per monthly round</h3>
+  <table>
+    <tr><th style="width:190px">Column</th><th style="width:150px">Type</th><th>Notes</th></tr>
+    <tr><td><code>CycleId</code></td><td>int identity PK</td><td>Referenced by every admin endpoint</td></tr>
+    <tr><td><code>CycleName</code></td><td>nvarchar(50)</td><td>e.g. <code>AUG-2026</code></td></tr>
+    <tr><td><code>MonthNo</code> / <code>YearNo</code></td><td>int</td><td>Unique together</td></tr>
+    <tr><td><code>StartDate</code> / <code>EndDate</code></td><td>date</td><td>Scanning window</td></tr>
+    <tr><td><code>IsActive</code></td><td>bit</td><td>Default 1</td></tr>
+    <tr><td><code>CreatedBy</code> / <code>CreatedOn</code></td><td>nvarchar(100) / datetime</td><td><code>auto</code> when self-created</td></tr>
+  </table>
+
+  <h3>AssetAuditLog — one row per scan</h3>
+  <table>
+    <tr><th style="width:190px">Column</th><th style="width:150px">Type</th><th>Notes</th></tr>
+    <tr><td><code>AuditId</code></td><td>int identity PK</td><td>Used to close issues</td></tr>
+    <tr><td><code>CycleId</code></td><td>int FK</td><td>→ AssetAuditCycle</td></tr>
+    <tr><td><code>AssetCode</code></td><td>nvarchar(50)</td><td>Scanned asset</td></tr>
+    <tr><td><code>LocCode</code></td><td>nvarchar(50)</td><td>Asset's location</td></tr>
+    <tr><td><code>Status</code></td><td>nvarchar(10)</td><td><code>OK</code> or <code>ISSUE</code></td></tr>
+    <tr><td><code>Remark</code></td><td>nvarchar(500)</td><td>Mandatory when ISSUE</td></tr>
+    <tr><td><code>VerifiedByEmp</code></td><td>nvarchar(50)</td><td>Scanner's EmpCode</td></tr>
+    <tr><td><code>VerifiedByName</code></td><td>nvarchar(100)</td><td>Scanner's name</td></tr>
+    <tr><td><code>VerifiedByLoc</code></td><td>nvarchar(50)</td><td>Scanner's location</td></tr>
+    <tr><td><code>VerifiedDateTime</code></td><td>datetime</td><td>Auto <code>GETDATE()</code></td></tr>
+    <tr><td><code>ComplaintIssueId</code></td><td>int</td><td>→ ComplaintDetails, when a ticket was raised</td></tr>
+    <tr><td><code>IsClosed</code></td><td>bit</td><td>Issue closure, default 0</td></tr>
+    <tr><td><code>ClosedBy</code> / <code>ClosedOn</code> / <code>ClosureRemark</code></td><td>nvarchar(100) / datetime / nvarchar(500)</td><td>Set by the close endpoint</td></tr>
+  </table>
+
+  <h3>AssetExpense — one row per bill</h3>
+  <table>
+    <tr><th style="width:190px">Column</th><th style="width:150px">Type</th><th>Notes</th></tr>
+    <tr><td><code>ExpenseId</code></td><td>int identity PK</td><td></td></tr>
+    <tr><td><code>AssetCode</code> / <code>LocCode</code></td><td>nvarchar(50)</td><td>Location copied from the asset</td></tr>
+    <tr><td><code>ExpenseDate</code></td><td>date</td><td>Drives the age buckets</td></tr>
+    <tr><td><code>PartyName</code></td><td>nvarchar(200)</td><td>Vendor, OCR-suggested</td></tr>
+    <tr><td><code>Amount</code></td><td>decimal(18,2)</td><td></td></tr>
+    <tr><td><code>Category</code></td><td>nvarchar(100)</td><td>Repair / Service / Spare Parts / …</td></tr>
+    <tr><td><code>Remark</code></td><td>nvarchar(500)</td><td></td></tr>
+    <tr><td><code>BillFilePath</code></td><td>nvarchar(400)</td><td>Path on the server; the image lives on disk</td></tr>
+    <tr><td><code>BillOriginalName</code></td><td>nvarchar(200)</td><td>Original filename</td></tr>
+    <tr><td><code>OcrText</code></td><td>nvarchar(max)</td><td>Raw OCR text kept for audit</td></tr>
+    <tr><td><code>CreatedByEmp</code> / <code>CreatedByName</code></td><td>nvarchar(50) / (100)</td><td>Who captured it</td></tr>
+    <tr><td><code>CreatedOn</code></td><td>datetime</td><td>Auto</td></tr>
+    <tr><td><code>IsDelete</code></td><td>bit</td><td>Soft delete flag</td></tr>
+  </table>
+
+  <h3>UserLocationAccess — per-user location rights</h3>
+  <table>
+    <tr><th style="width:190px">Column</th><th style="width:150px">Type</th><th>Notes</th></tr>
+    <tr><td><code>Id</code></td><td>int identity PK</td><td></td></tr>
+    <tr><td><code>EmpCode</code></td><td>nvarchar(50)</td><td>→ UserLogins.EmpCode</td></tr>
+    <tr><td><code>LocCode</code></td><td>nvarchar(50)</td><td>Must exist in AssetMasterNew</td></tr>
+    <tr><td><code>CreatedOn</code></td><td>datetime</td><td>Auto</td></tr>
+  </table>
+  <div class="note"><b>No rows for a user = access to every location.</b> One row per location the user may see; add several rows for several locations. A code that doesn't exist in <code>AssetMasterNew</code> silently yields <i>zero</i> locations — always verify against
+  <code>SELECT DISTINCT LocCode, Locdesc FROM AssetMasterNew</code>.</div>
+
+  <h3>UserPasswords — encrypted credentials</h3>
+  <table>
+    <tr><th style="width:190px">Column</th><th style="width:150px">Type</th><th>Notes</th></tr>
+    <tr><td><code>Id</code></td><td>int identity PK</td><td></td></tr>
+    <tr><td><code>Scope</code></td><td>nvarchar</td><td><code>'EMP'</code> for this application</td></tr>
+    <tr><td><code>LoginId</code></td><td>nvarchar(100)</td><td>The EmpCode</td></tr>
+    <tr><td><code>PasswordHash</code></td><td>nvarchar(256)</td><td>Must start with <code>PBKDF2$</code>, otherwise login returns <code>PASSWORD_NOT_SET</code></td></tr>
+    <tr><td><code>Algo</code></td><td>nvarchar</td><td><code>PBKDF2-SHA256</code></td></tr>
+    <tr><td><code>IsActive</code></td><td>bit</td><td>Must be 1 to sign in</td></tr>
+    <tr><td><code>CreatedOn</code> / <code>UpdatedOn</code></td><td>datetime</td><td></td></tr>
+  </table>
+
+  <h3>Existing tables used (read / write)</h3>
+  <table>
+    <tr><th style="width:190px">Table</th><th style="width:110px">Access</th><th>Columns this system relies on</th></tr>
+    <tr><td><code>AssetMasterNew</code></td><td>read + insert</td><td><code>AssetId, AssetCode, AssetDescription, LocCode, Locdesc</code></td></tr>
+    <tr><td><code>UserLogins</code></td><td>read</td><td><code>EmpCode, UserName, UserType, LocationId, IsActive</code></td></tr>
+    <tr><td><code>ComplaintDetails</code></td><td>insert</td><td><code>IssueDate, LocCode, AssetCode, UserName, ContactNo, Issuedescription, ConcernDepartment, IsActive, IsDelete, CreatedOn, EmpCode, ComStatus</code></td></tr>
+  </table>
+</section>
+
+<p style="text-align:center;color:var(--muted);font-size:12px;margin:30px 0 10px">
+  Prem Motors — Asset Care API Reference · generated from the live route files
+</p>
+
+</main>
+</div>
+</body>
+</html>

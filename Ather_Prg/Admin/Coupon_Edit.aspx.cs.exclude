@@ -1,0 +1,145 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Data;
+using RMG;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.Drawing.Imaging;
+using System.IO;
+
+public partial class AdminPanel_Product_Add : System.Web.UI.Page
+{
+    DB db = new DB();
+    DataSet ds = new DataSet();
+    string filename1 = "";
+    string Folder = "../upload/product/";
+    string Model_Group = "";
+
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        if (!Page.IsPostBack)
+        {
+            FillCouponCategory();
+            FillLocation();
+            FillUser();
+           
+            if (Request.QueryString["id"] != "")
+            {
+                FillDetails();
+            }
+        }
+    }
+
+    protected void btnBack_Click(object sender, EventArgs e)
+    {
+        Response.Redirect("CouponDetails.aspx");
+    }
+
+    public void clear()
+    {
+        //txtName.Text = "";
+        //txtCode.Text = "";
+        //txtPrice.Text = "";
+        //txtCP.Text = "";
+        //txtRemarks.Text = "";
+    }
+
+    public void FillCouponCategory()
+    {
+        DrpCouponName.DataSource = db.GetDataTest("select * from INSU_CouponMaster order by CouponName");
+        DrpCouponName.DataTextField = "CouponName";
+        DrpCouponName.DataValueField = "CouponId";
+        DrpCouponName.DataBind();
+        DrpCouponName.Items.Insert(0, "Select Coupon");
+    }
+
+    public void FillLocation()
+    {
+        DrpIssuedFrom.DataSource = db.GetDataTest("select * from Location where AppType = 'Insurance'  order by LocationName");
+        DrpIssuedFrom.DataTextField = "LocationName";
+        DrpIssuedFrom.DataValueField = "LocationId";
+        DrpIssuedFrom.DataBind();
+        DrpIssuedFrom.Items.Insert(0, "Select Location");
+    }
+
+    public void FillUser()
+    {
+        DrpIssuedBy.DataSource = db.GetDataTest("select * from UserLogins where UserType = 'Insurance User' order by UserName");
+        DrpIssuedBy.DataTextField = "UserName";
+        DrpIssuedBy.DataValueField = "RLoginId";
+        DrpIssuedBy.DataBind();
+        DrpIssuedBy.Items.Insert(0, "Select User");
+    }
+
+    public void FillDetails()
+    {
+        DataSet ds = db.GetData("select * from INSU_CouponIssueDtl where IssueId=" + Request.QueryString["id"] + "");
+        if (ds.Tables[0].Rows.Count > 0)
+        {
+            txtCouponNo.Text = ds.Tables[0].Rows[0]["CouponNumber"].ToString();
+            DrpCouponName.SelectedValue = ds.Tables[0].Rows[0]["CouponId"].ToString();
+            txtIssueDate.Text = ds.Tables[0].Rows[0]["IssueDate"].ToString();
+            txtCustomerName.Text = ds.Tables[0].Rows[0]["CustomerName"].ToString();
+            txtRegNo.Text = ds.Tables[0].Rows[0]["RegNumber"].ToString();
+            DrpIssuedBy.SelectedItem.Text = ds.Tables[0].Rows[0]["IssuedBy"].ToString();
+            DrpIssuedFrom.SelectedValue = ds.Tables[0].Rows[0]["LocationId"].ToString();
+            txtRemarks.Text = ds.Tables[0].Rows[0]["Remarks"].ToString();
+        }
+
+        //DataSet ds1 = db.GetData("select * from CHKPaymentDtl where CHKId=" + Request.QueryString["id"] + "");
+        //if (ds1.Tables[0].Rows.Count > 0)
+        //{
+        //    Grd.DataSource = ds1;
+        //    Grd.DataBind();
+        //}
+    }
+
+    protected void btnupdate_Click(object sender, EventArgs e)
+    {
+        db.ExecuteData("update INSU_CouponIssueDtl set CouponNumber = '" + txtCouponNo.Text+ "',IssueDate = '" + txtIssueDate.Text + "',CustomerName = '" + txtCustomerName.Text + "',CouponId = '" + DrpCouponName.SelectedValue + "', RegNumber = '" + txtRegNo.Text+ "' , IssuedBy = '" + DrpIssuedBy.SelectedItem.Text + "',Remarks = '" + txtRemarks.Text + "', LocationId = '" + DrpIssuedFrom.SelectedValue + "', UserId = '" + DrpIssuedBy.SelectedValue + "' where IssueId=" + Request.QueryString["id"] + "");
+        Functions.MsgBox("Record Updated Successfully !");
+        //Response.Redirect("../Chk_Print.aspx?printid=" + Request.QueryString["id"] + "");
+    }
+
+    protected void Grd_RowCommand(object sender, GridViewCommandEventArgs e)
+    {
+        if (e.CommandName == "De")
+        {
+            //db.ExecuteData("delete from CHKPaymentDtl where PaymentId=" + e.CommandArgument.ToString() + "");
+            //DataSet ds1 = db.GetData("select * from CHKPaymentDtl where CHKId=" + Request.QueryString["id"] + "");
+            //if (ds1.Tables[0].Rows.Count > 0)
+            //{
+            //    Grd.DataSource = ds1;
+            //    Grd.DataBind();
+            //}
+        }
+    }
+
+    protected void LinkButton2_Click(object sender, EventArgs e)
+    {
+        //string strdlt = "insert into CHKPaymentDtl(CHKId,ReceiptNo,ReceiptDate,PaymentMode,PaymentAmount,IsActive) values ";
+        //strdlt += "('" + Request.QueryString["id"] + "','" + txtRctNo.Text + "','" + txtRctDate.Text + "','" + DrpPaymentMode.SelectedItem.Text + "','" + txtRctAmount.Text + "',1)";
+        //db.ExecuteData(strdlt);
+        //DataSet ds1 = db.GetData("select * from CHKPaymentDtl where CHKId=" + Request.QueryString["id"] + "");
+        //if (ds1.Tables[0].Rows.Count > 0)
+        //{
+        //    Grd.DataSource = ds1;
+        //    Grd.DataBind();
+        //    clear();
+        //}
+    }
+    
+    protected void DrpCorpDes_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        //ds = db.GetData("Select CHK_ISL_RMK_Master.*,CHK_ISL_Offer.* from CHK_ISL_RMK_Master inner join CHK_ISL_Offer on CHK_ISL_RMK_Master.Scheme_Group = CHK_ISL_Offer.Scheme_Group where ISLRMKId = " + DrpCorpDes.SelectedValue + " and Model_Group = '" + Model_Group + "' and Month_Code = 6 and Year_code = 2020)");
+        //txtCorpCode.Text = ds.Tables[0].Rows[0]["Code"].ToString();
+        //txtCorpAmount.Text = ds.Tables[0].Rows[0]["Total_Offer"].ToString();
+        //CalcCostOfVeh();
+        //CalcOnRoadPrice();
+    }
+
+   
+}

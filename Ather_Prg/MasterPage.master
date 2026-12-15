@@ -1,0 +1,44 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="MasterPage.master.cs" Inherits="MasterPage" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>Prem Motors Pvt. Ltd. - Employee Incentive Management System</title>
+    <asp:ContentPlaceHolder id="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+    <div>
+        <asp:ContentPlaceHolder id="ContentPlaceHolder1" runat="server">
+         <ul class="nav" id="side-menu">
+                        <%--<li class="sidebar-search">
+                            <div class="input-group custom-search-form">
+                                <input type="text" class="form-control" placeholder="Search...">
+                                <span class="input-group-btn">
+                                <button class="btn btn-default" type="button">
+                                    <i class="fa fa-search"></i>
+                                </button>
+                            </span>
+                            </div>
+                            <!-- /input-group -->
+                        </li>--%>
+                        <li>
+                            <a href="Default.aspx"><i class="fa fa-dashboard fa-fw"></i> Home</a>
+                        </li>
+
+                        <li>
+                            <a href="#"><i class="fa fa-bar-chart-o fa-fw"></i>Master<span class="fa arrow"></span></a>
+                            <ul class="nav nav-second-level">       
+                                <li class="active"><a href="ItemGroupMaster.aspx">&raquo; Item Group</a> </li>
+                                <li class="active"><a href="ItemMaster.aspx">&raquo; Item Master</a> </li>
+                            </ul>
+                            <!-- /.nav-second-level -->
+                        </li>
+             </ul>
+        </asp:ContentPlaceHolder>
+    </div>
+    </form>
+</body>
+</html>

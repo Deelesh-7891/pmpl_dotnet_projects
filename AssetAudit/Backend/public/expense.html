@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Asset Expense | Prem Motors</title>
+<style>
+  :root { --brand:#0b5ed7; --ok:#198754; --err:#dc3545; --bg:#f3f5f9; --card:#fff; --line:#e3e8ef; --txt:#1f2733; --muted:#6b7685; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--txt); }
+  .app { max-width:640px; margin:0 auto; min-height:100vh; }
+  header { background:var(--brand); color:#fff; padding:14px 18px; display:flex; justify-content:space-between; align-items:center; }
+  header h1 { font-size:17px; margin:0; }
+  header a { color:#fff; font-size:13px; }
+  main { padding:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:14px; box-shadow:0 1px 2px rgba(16,24,40,.04); }
+  label { display:block; font-size:13px; color:var(--muted); font-weight:600; margin:12px 0 5px; }
+  label:first-child { margin-top:0; }
+  input, select, textarea { width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:9px; font-size:15px; background:#fff; }
+  button { padding:11px 14px; border:0; border-radius:9px; font-weight:600; color:#fff; background:var(--brand); cursor:pointer; font-size:15px; }
+  button.sec { background:#fff; color:var(--brand); border:1px solid var(--brand); }
+  .row { display:flex; gap:10px; }
+  .row > * { flex:1; }
+  .hidden { display:none !important; }
+  .banner { padding:10px 13px; border-radius:9px; font-size:14px; margin-bottom:12px; }
+  .banner.err { background:#fdecea; color:#a3261b; border:1px solid #f5c2bd; }
+  .banner.ok { background:#e8f6ee; color:#10663a; border:1px solid #b6e3c8; }
+  .banner.info { background:#e8f1ff; color:#0b4aa2; border:1px solid #c7ddff; }
+  .exp { display:flex; justify-content:space-between; gap:8px; padding:10px 0; border-bottom:1px solid var(--line); font-size:14px; }
+  .exp:last-child { border-bottom:0; }
+  .amt { font-weight:700; }
+  .muted { color:var(--muted); font-size:12px; }
+  .tot { display:flex; justify-content:space-between; font-weight:700; padding-top:10px; }
+  a { color:var(--brand); }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1 style="display:flex;align-items:center"><img src="img/logo-icon.png" alt="" style="height:26px;width:auto;background:#fff;border-radius:6px;padding:3px;margin-right:10px;vertical-align:middle" />Asset Expense</h1>
+    <span><a href="assets.html" style="margin-right:14px">Console</a><a href="expense-dashboard.html">Dashboard →</a></span>
+  </header>
+  <main>
+
+    <!-- LOGIN -->
+    <section id="loginView">
+      <div class="card">
+        <div style="text-align:center;margin-bottom:14px"><img src="img/logo-full.png" alt="Prem Motors" style="height:52px;width:auto" /></div><div class="banner info">Sign in to record expenses.</div>
+        <div id="loginErr"></div>
+        <label>Employee Code</label>
+        <input id="empCode" placeholder="e.g. 2542" />
+        <label>Password</label>
+        <input id="password" type="password" />
+        <div style="height:14px"></div>
+        <button id="loginBtn" style="width:100%">Sign in</button>
+      </div>
+    </section>
+
+    <!-- MAIN -->
+    <section id="mainView" class="hidden">
+      <div class="card">
+        <label>Asset code</label>
+        <div class="row">
+          <input id="assetCode" placeholder="Scan or type asset code" />
+          <button id="loadBtn" style="flex:0 0 auto">Load</button>
+        </div>
+        <div id="assetInfo" class="muted" style="margin-top:8px"></div>
+      </div>
+
+      <div id="entryCard" class="card hidden">
+        <div id="msg"></div>
+        <label>Scanned bill (image / PDF)</label>
+        <input id="billFile" type="file" accept="image/*,application/pdf" capture="environment" />
+        <div style="height:8px"></div>
+        <button id="ocrBtn" class="sec" style="width:100%">Scan bill &amp; auto-fill (OCR)</button>
+        <div id="ocrMsg" class="muted" style="margin-top:8px"></div>
+
+        <label>Party name <span class="muted">(auto-recognised, editable)</span></label>
+        <input id="partyName" placeholder="Vendor / supplier" />
+        <div class="row">
+          <div>
+            <label>Amount</label>
+            <input id="amount" type="number" step="0.01" placeholder="0.00" />
+          </div>
+          <div>
+            <label>Date</label>
+            <input id="expenseDate" type="date" />
+          </div>
+        </div>
+        <label>Category</label>
+        <select id="category">
+          <option value="">—</option>
+          <option>Repair</option><option>Service</option><option>Spare Parts</option>
+          <option>Insurance</option><option>AMC</option><option>Fuel</option><option>Other</option>
+        </select>
+        <label>Remark</label>
+        <textarea id="remark" rows="2"></textarea>
+        <div style="height:14px"></div>
+        <button id="saveBtn" style="width:100%">Save expense</button>
+      </div>
+
+      <div id="listCard" class="card hidden">
+        <div style="font-weight:700; margin-bottom:6px">Expenses for <span id="listAsset"></span></div>
+        <div id="expList"></div>
+        <div class="tot"><span>Total</span><span id="listTotal">0</span></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+const API = (() => {
+  // Same-origin + path prefix: works served directly by Node (:4000) AND
+  // behind a reverse proxy (e.g. https://premerp.in/assetaudit/...).
+  const dir = location.pathname.replace(/\/[^/]*$/, "");
+  if (location.port === "4000") return location.origin + dir;
+  if (["localhost","127.0.0.1"].includes(location.hostname) && location.protocol !== "https:")
+    return `http://${location.hostname}:4000`;   // local dev via Live Server etc.
+  return location.origin + dir;
+})();
+// Location code -> friendly name map (loaded once; falls back to the code).
+let LOCMAP = {};
+const locName = (c) => (c && LOCMAP[String(c).trim()]) || c || "\u2014";
+async function loadLocMap(){ try{ const d = await (await fetch(API+"/api/assets/locmap")).json(); if(d.success) LOCMAP = d.map || {}; }catch(_){} }
+
+const $ = (id) => document.getElementById(id);
+let user = null, currentAsset = null, uploaded = null;
+const inr = (n) => "₹" + Number(n||0).toLocaleString("en-IN", {maximumFractionDigits:2});
+
+$("loginBtn").onclick = async () => {
+  const empCode = $("empCode").value.trim(), password = $("password").value;
+  if (!empCode || !password) return ($("loginErr").innerHTML = `<div class="banner err">Enter EmpCode and password.</div>`);
+  try {
+    const r = await fetch(API+"/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({empCode,password})});
+    const d = await r.json();
+    if (!d.success) {
+      if (d.code === "PASSWORD_NOT_SET") return ($("loginErr").innerHTML = `<div class="banner err">Password not set. <a href="setpwd.html?emp=${encodeURIComponent(empCode)}">Set it here</a>.</div>`);
+      throw new Error(d.error);
+    }
+    user = d.user;
+    try { sessionStorage.setItem("au_user", JSON.stringify(user)); } catch(_){}
+    enterApp();
+  } catch(e){ $("loginErr").innerHTML = `<div class="banner err">${e.message}</div>`; }
+};
+
+function enterApp() {
+  loadLocMap();
+  $("loginView").classList.add("hidden"); $("mainView").classList.remove("hidden");
+  const pre = new URLSearchParams(location.search).get("asset");
+  if (pre) { $("assetCode").value = pre; loadAsset(); }
+}
+
+// Restore session on (re)load so a page refresh doesn't kick you to login.
+(function restore(){
+  try {
+    const saved = sessionStorage.getItem("au_user");
+    if (saved) { user = JSON.parse(saved); enterApp(); }
+  } catch(_){}
+})();
+
+$("loadBtn").onclick = loadAsset;
+async function loadAsset() {
+  const code = $("assetCode").value.trim();
+  if (!code) return;
+  try {
+    const d = await (await fetch(API+"/api/asset/"+encodeURIComponent(code))).json();
+    if (!d.success) throw new Error(d.error);
+    currentAsset = d.asset;
+    $("assetInfo").textContent = `${d.asset.assetCode} · ${d.asset.assetDescription||""} · ${locName(d.asset.locCode)}`;
+    $("entryCard").classList.remove("hidden"); $("listCard").classList.remove("hidden");
+    $("expenseDate").value = new Date().toISOString().slice(0,10);
+    loadList();
+  } catch(e){ $("assetInfo").innerHTML = `<span style="color:var(--err)">${e.message}</span>`; }
+}
+
+// Auto-run OCR as soon as a bill is chosen; the button re-runs it.
+$("billFile").addEventListener("change", () => { if ($("billFile").files[0]) runOcr(); });
+$("ocrBtn").onclick = runOcr;
+
+async function runOcr() {
+  const f = $("billFile").files[0];
+  if (!f) return ($("ocrMsg").textContent = "Choose or capture a bill first.");
+  $("ocrBtn").disabled = true;
+  $("ocrMsg").innerHTML = `<span style="color:var(--muted)">Reading bill… (first scan can take a moment)</span>`;
+  try {
+    const fd = new FormData(); fd.append("bill", f);
+    const d = await (await fetch(API + "/api/expense/ocr", { method: "POST", body: fd })).json();
+    if (!d.success) throw new Error(d.error);
+    uploaded = { billFilePath: d.billFilePath, billOriginalName: d.billOriginalName, ocrText: d.ocrText };
+
+    const g = d.guess || {};
+    let filled = [];
+    if (g.party)  { $("partyName").value = g.party;  filled.push("party"); }
+    if (g.amount) { $("amount").value = g.amount;    filled.push("amount"); }
+    if (g.date)   { $("expenseDate").value = g.date; filled.push("date"); }
+
+    const view = `<a href="${API + d.billFilePath}" target="_blank">view bill</a>`;
+    if (filled.length) {
+      $("ocrMsg").innerHTML = `<span style="color:var(--ok)">Auto-filled ${filled.join(", ")}</span> — please verify. ${view}`;
+    } else if ((d.ocrText || "").trim()) {
+      $("ocrMsg").innerHTML = `Bill read, but couldn't pick out party/amount/date — please enter them. ${view}`;
+    } else {
+      $("ocrMsg").innerHTML = `Bill uploaded, but no text was detected (blurry or non-text image) — enter details manually. ${view}`;
+    }
+  } catch (e) {
+    $("ocrMsg").innerHTML = `<span style="color:var(--err)">OCR failed: ${e.message}</span>`;
+  } finally {
+    $("ocrBtn").disabled = false;
+  }
+}
+
+$("saveBtn").onclick = async () => {
+  if (!currentAsset) return;
+  const amount = parseFloat($("amount").value);
+  if (isNaN(amount) || amount < 0) return ($("msg").innerHTML = `<div class="banner err">Enter a valid amount.</div>`);
+  $("saveBtn").disabled = true;
+  try {
+    const body = {
+      assetCode: currentAsset.assetCode,
+      expenseDate: $("expenseDate").value,
+      partyName: $("partyName").value.trim(),
+      amount, category: $("category").value, remark: $("remark").value.trim(),
+      billFilePath: uploaded?.billFilePath || null,
+      billOriginalName: uploaded?.billOriginalName || null,
+      ocrText: uploaded?.ocrText || null,
+      user: { empCode: user.empCode, userName: user.userName },
+    };
+    const d = await (await fetch(API+"/api/expense",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})).json();
+    if (!d.success) throw new Error(d.error);
+    $("msg").innerHTML = `<div class="banner ok">Expense saved.</div>`;
+    ["partyName","amount","remark"].forEach(id=>$(id).value=""); $("billFile").value=""; $("ocrMsg").textContent=""; uploaded=null;
+    loadList();
+  } catch(e){ $("msg").innerHTML = `<div class="banner err">${e.message}</div>`; }
+  finally { $("saveBtn").disabled = false; }
+};
+
+async function loadList() {
+  $("listAsset").textContent = currentAsset.assetCode;
+  const d = await (await fetch(API+"/api/expense/asset/"+encodeURIComponent(currentAsset.assetCode))).json();
+  const box = $("expList"); box.innerHTML = "";
+  if (!d.expenses.length) box.innerHTML = `<div class="muted">No expenses yet.</div>`;
+  d.expenses.forEach(e=>{
+    const bill = e.BillFilePath ? ` · <a href="${API+e.BillFilePath}" target="_blank">bill</a>` : "";
+    box.insertAdjacentHTML("beforeend",
+      `<div class="exp"><div>${(e.ExpenseDate||"").slice(0,10)} — ${e.PartyName||"—"}<div class="muted">${e.Category||""}${bill}</div></div>
+       <div style="text-align:right"><span class="amt">${inr(e.Amount)}</span><div class="muted"><a href="#" onclick="delExp(${e.ExpenseId});return false">delete</a></div></div></div>`);
+  });
+  $("listTotal").textContent = inr(d.total);
+}
+window.delExp = async (id) => {
+  if (!confirm("Delete this expense?")) return;
+  await fetch(API+"/api/expense/"+id,{method:"DELETE"}); loadList();
+};
+</script>
+</body>
+</html>

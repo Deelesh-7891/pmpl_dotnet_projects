@@ -1,0 +1,28 @@
+﻿
+.vd-select{
+padding: 12px 36px 12px 12px;
+border-radius: 3px;
+font-weight: 400;
+font-size: 15px;
+background: 0 0;
+width: 100%;
+outline: 0;
+-webkit-appearance: none;
+-moz-appearance: none;
+appearance: none;
+-webkit-transition: border-color .2s;
+transition: border-color .2s;
+margin: 0;
+}
+
+.vd-select-container {
+    position: relative;
+    background-color: #FFF;
+    width: 100%;
+    display: block;
+    border-radius: 3px;
+}
+
+.vd-field .vd-value, .vd-header--page {
+    position: relative;
+}

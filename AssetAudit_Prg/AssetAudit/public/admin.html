@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Asset Verification — Admin | Prem Motors</title>
+<style>
+  :root { --brand:#0b5ed7; --ok:#198754; --issue:#dc3545; --warn:#b9770e; --bg:#f3f5f9; --card:#fff; --line:#e3e8ef; --txt:#1f2733; --muted:#6b7685; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--txt); }
+  header { background:var(--brand); color:#fff; padding:16px 24px; }
+  header h1 { margin:0; font-size:19px; }
+  .wrap { max-width:1080px; margin:0 auto; padding:22px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  @media (max-width:760px){ .grid { grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; box-shadow:0 1px 2px rgba(16,24,40,.04); }
+  .card h2 { margin:0 0 14px; font-size:16px; }
+  label { display:block; font-size:13px; color:var(--muted); margin:0 0 5px; font-weight:600; }
+  input,select { width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:9px; font-size:15px; background:#fff; }
+  button { padding:11px 16px; border:0; border-radius:9px; font-weight:600; color:#fff; background:var(--brand); cursor:pointer; font-size:15px; }
+  button.secondary { background:#fff; color:var(--brand); border:1px solid var(--brand); }
+  .row { display:flex; gap:12px; flex-wrap:wrap; }
+  .row > div { flex:1; min-width:120px; }
+  .banner { padding:10px 13px; border-radius:9px; font-size:14px; margin-top:12px; }
+  .banner.good { background:#e8f6ee; color:#10663a; border:1px solid #b6e3c8; }
+  .banner.err  { background:#fdecea; color:#a3261b; border:1px solid #f5c2bd; }
+  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:18px; }
+  @media (max-width:760px){ .kpis { grid-template-columns:repeat(2,1fr); } }
+  .kpi { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; text-align:center; }
+  .kpi .n { font-size:26px; font-weight:700; }
+  .kpi .l { font-size:12px; color:var(--muted); margin-top:2px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th,td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.03em; }
+  .bar { height:8px; background:#eef1f6; border-radius:6px; overflow:hidden; min-width:90px; }
+  .bar > i { display:block; height:100%; background:var(--ok); }
+  .tag { display:inline-block; padding:2px 9px; border-radius:999px; font-size:12px; font-weight:700; }
+  .tag.issue { background:#fdecea; color:var(--issue); }
+  .tag.zero { background:#eef1f6; color:var(--muted); }
+  .section-title { margin:26px 0 10px; font-size:16px; }
+  a { color:var(--brand); }
+</style>
+</head>
+<body>
+<header><h1>Asset Verification — Admin</h1></header>
+<div class="wrap">
+
+  <div class="grid">
+    <!-- SET WINDOW -->
+    <div class="card">
+      <h2>Set verification window</h2>
+      <div class="row">
+        <div>
+          <label>Month</label>
+          <select id="month"></select>
+        </div>
+        <div>
+          <label>Year</label>
+          <input id="year" type="number" />
+        </div>
+      </div>
+      <div style="height:12px"></div>
+      <div class="row">
+        <div>
+          <label>Start date</label>
+          <input id="startDate" type="date" />
+        </div>
+        <div>
+          <label>End date</label>
+          <input id="endDate" type="date" />
+        </div>
+      </div>
+      <div style="height:16px"></div>
+      <button id="saveCycle">Save window</button>
+      <button class="secondary" id="default13" type="button">Default 1st–3rd</button>
+      <div id="cycleMsg"></div>
+    </div>
+
+    <!-- PICK CYCLE -->
+    <div class="card">
+      <h2>View compliance</h2>
+      <label>Cycle</label>
+      <select id="cyclePick"></select>
+      <div style="height:14px"></div>
+      <button id="loadCompliance">Load dashboard</button>
+      <div id="cycleInfo" class="banner" style="display:none"></div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Compliance dashboard</h2>
+  <div class="kpis" id="kpis">
+    <div class="kpi"><div class="n" id="kTotal">–</div><div class="l">Total assets</div></div>
+    <div class="kpi"><div class="n" id="kVerified" style="color:var(--ok)">–</div><div class="l">Verified</div></div>
+    <div class="kpi"><div class="n" id="kPending" style="color:var(--warn)">–</div><div class="l" id="kPendingLbl">Pending</div></div>
+    <div class="kpi"><div class="n" id="kIssues" style="color:var(--issue)">–</div><div class="l">Issues found</div></div>
+  </div>
+
+  <div class="card">
+    <table>
+      <thead><tr><th>Location</th><th>Total</th><th>Verified</th><th id="thPending">Pending</th><th>Issues</th><th style="width:160px">Progress</th></tr></thead>
+      <tbody id="locBody"><tr><td colspan="6" style="color:var(--muted)">Load a cycle to see per-location compliance.</td></tr></tbody>
+    </table>
+  </div>
+
+  <h2 class="section-title">Issues reported this cycle</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th>Asset</th><th>Location</th><th>Remark</th><th>By</th><th>When</th><th>Ticket</th></tr></thead>
+      <tbody id="issueBody"><tr><td colspan="6" style="color:var(--muted)">—</td></tr></tbody>
+    </table>
+  </div>
+
+</div>
+
+<script>
+const API = (location.port === "4000")
+  ? location.origin
+  : `http://${location.hostname || "localhost"}:4000`;
+const $ = (id) => document.getElementById(id);
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+(function init(){
+  const now = new Date();
+  MONTHS.forEach((m,i)=>{ const o=document.createElement("option"); o.value=i+1; o.textContent=m; $("month").appendChild(o); });
+  $("month").value = now.getMonth()+1;
+  $("year").value = now.getFullYear();
+  setDefault13();
+  loadCycles();
+})();
+
+function setDefault13(){
+  const y=+$("year").value, m=+$("month").value;
+  const pad=(n)=>String(n).padStart(2,"0");
+  $("startDate").value = `${y}-${pad(m)}-01`;
+  $("endDate").value   = `${y}-${pad(m)}-03`;
+}
+$("default13").onclick = setDefault13;
+$("month").onchange = setDefault13;
+$("year").onchange = setDefault13;
+
+$("saveCycle").onclick = async () => {
+  const body = { month:+$("month").value, year:+$("year").value, startDate:$("startDate").value, endDate:$("endDate").value, createdBy:"admin" };
+  $("cycleMsg").innerHTML="";
+  try {
+    const d = await (await fetch(API+"/api/admin/cycle",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})).json();
+    if(!d.success) throw new Error(d.error||"Failed");
+    $("cycleMsg").innerHTML = `<div class="banner good">Saved window for <b>${d.cycleName}</b>.</div>`;
+    loadCycles();
+  } catch(e){ $("cycleMsg").innerHTML = `<div class="banner err">${e.message}</div>`; }
+};
+
+async function loadCycles(){
+  try {
+    const d = await (await fetch(API+"/api/admin/cycles")).json();
+    const sel = $("cyclePick"); sel.innerHTML="";
+    (d.cycles||[]).forEach(c=>{ const o=document.createElement("option"); o.value=c.CycleId; o.textContent=`${c.CycleName}  (${c.StartDate?.slice(0,10)} → ${c.EndDate?.slice(0,10)})`; sel.appendChild(o); });
+  } catch(e){}
+}
+
+$("loadCompliance").onclick = loadCompliance;
+async function loadCompliance(){
+  const cycleId = $("cyclePick").value;
+  if(!cycleId) return;
+  try {
+    const d = await (await fetch(API+"/api/admin/compliance?cycleId="+cycleId)).json();
+    if(!d.success) throw new Error(d.error||"Failed");
+    const closed = d.cycle.IsClosed;
+    $("cycleInfo").style.display="block";
+    $("cycleInfo").className = "banner " + (closed?"err":"good");
+    $("cycleInfo").innerHTML = `<b>${d.cycle.CycleName}</b> · ${d.cycle.StartDate?.slice(0,10)} → ${d.cycle.EndDate?.slice(0,10)} · ${closed?"window CLOSED":"window open / upcoming"}`;
+    $("kTotal").textContent=d.totals.totalAssets;
+    $("kVerified").textContent=d.totals.verified;
+    $("kPending").textContent=d.totals.pending;
+    $("kIssues").textContent=d.totals.issuesFound;
+    $("kPendingLbl").textContent = closed?"Overdue":"Pending";
+    $("thPending").textContent = closed?"Overdue":"Pending";
+
+    const tb=$("locBody"); tb.innerHTML="";
+    if(!d.byLocation.length){ tb.innerHTML='<tr><td colspan="6" style="color:var(--muted)">No assets found.</td></tr>'; }
+    d.byLocation.forEach(r=>{
+      const pct = r.TotalAssets? Math.round(100*r.Verified/r.TotalAssets):0;
+      const issueTag = r.IssuesFound>0?`<span class="tag issue">${r.IssuesFound}</span>`:`<span class="tag zero">0</span>`;
+      tb.insertAdjacentHTML("beforeend",
+        `<tr><td>${r.LocCode||"—"}</td><td>${r.TotalAssets}</td><td>${r.Verified}</td><td>${r.Pending}</td><td>${issueTag}</td>
+         <td><div class="bar"><i style="width:${pct}%;background:${pct===100?'var(--ok)':closed?'var(--issue)':'var(--brand)'}"></i></div><span style="font-size:12px;color:var(--muted)">${pct}%</span></td></tr>`);
+    });
+    loadIssues(cycleId);
+  } catch(e){ $("cycleInfo").style.display="block"; $("cycleInfo").className="banner err"; $("cycleInfo").textContent=e.message; }
+}
+
+async function loadIssues(cycleId){
+  try {
+    const d = await (await fetch(API+"/api/admin/issues?cycleId="+cycleId)).json();
+    const tb=$("issueBody"); tb.innerHTML="";
+    if(!d.issues || !d.issues.length){ tb.innerHTML='<tr><td colspan="6" style="color:var(--muted)">No issues reported.</td></tr>'; return; }
+    d.issues.forEach(i=>{
+      const ticket = i.ComplaintIssueId? `#${i.ComplaintIssueId}` : `<span class="tag zero">none</span>`;
+      tb.insertAdjacentHTML("beforeend",
+        `<tr><td>${i.AssetCode}</td><td>${i.LocCode||"—"}</td><td>${i.Remark||""}</td><td>${i.VerifiedByName||"—"}</td><td>${(i.VerifiedDateTime||"").slice(0,16).replace("T"," ")}</td><td>${ticket}</td></tr>`);
+    });
+  } catch(e){}
+}
+</script>
+</body>
+</html>

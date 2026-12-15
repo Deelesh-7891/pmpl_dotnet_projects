@@ -1,0 +1,684 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="MasterPage.master.cs" Inherits="MasterPage" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <link rel="shortcut icon" href="../images/icon.png" />
+    <title>Prem Motors (Jaipur) Pvt. Ltd. - Ather</title>
+    <link rel="icon" href="../images/icon.png" />
+    <link rel="stylesheet" type="text/css" media="screen" href="../css/AP_files/combined-global-sidenav.css"/>
+    <link rel="stylesheet" type="text/css" media="print" href="../css/AP_files/print.css"/>
+
+    <link href="../css/SpryTabbedPanels.css" rel="stylesheet" type="text/css" />
+    <script src="../js/SpryTabbedPanels.js" type="text/javascript"></script>
+
+    <link href="../css/backend.css" rel="stylesheet" type="text/css" />
+    
+    <!-- Bootstrap Core CSS -->
+    <link href="../css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- MetisMenu CSS -->
+    <link href="../css/plugins/metisMenu/metisMenu.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link href="../css/sb-admin-2.css" rel="stylesheet">
+
+    <style type="text/css">
+        .grdheading
+        {
+	        background-color: #3969B9;
+	        font-family: Calibri;
+	        font-size: 14px;
+	        color: #F2F3F3;
+	        padding: 2px;
+        }
+        .grdheading th
+        {
+	        background-color: #3969B9;
+	        font-family: Calibri;
+	        font-size: 14px;
+	        color: #000;
+	        padding: 2px;
+	        border: solid 1px #ccc;
+        }
+
+        .grdh th
+        {
+	        background: url("../images/sort_row_bg.gif" ) repeat-x scroll 0 50% transparent;
+	        font-family: Calibri;
+	        font-size: 14px;
+	        color: #67767E;
+	        padding: 2px;
+	        border-color: #F9F9F9 #D1CFCF #F9F9F9 #F9F9F9;
+	        border-style: solid;
+	        border-width: 1px;
+        }
+        .grdsubheading
+        {
+	        font-family: Calibri;
+	        font-size: 14px;
+	        color: #000;
+        }
+        .grdsubheading:hover
+        {
+	        font-family: Calibri;
+	        font-size: 14px;
+	        color: #000;
+	        background-color: #FCF5DD;
+        }
+        .grdsubheading td
+        {
+	        font-family: Calibri;
+	        font-size: 14px;
+	        color: #000;
+	        border: solid 1px #ccc;
+        }
+        .grdsubheadingalter
+        {
+	        font-family: Calibri;
+	        font-size: 14px;
+	        color: #333;
+	        background-color: #EAEAEA;
+        }
+        .grdsubheadingalter:hover
+        {
+	        font-family: Calibri;
+	        font-size: 14px;
+	        color: #333;
+	        background-color: #FCF5DD;
+        }
+        .grdsubheadingalter td
+        {
+	        font-family: Calibri;
+	        font-size: 14px;
+	        color: #333;
+	        border: solid 1px #ccc;
+        }
+
+        .txtbox {
+            border: 1px solid #cccccc;
+            color: #000;
+            font-family: Calibri;
+            font-size: 12px;
+            padding: 4px;
+            width: 250px;
+        }
+    </style>
+
+    <!-- Custom Fonts -->
+    <link href="../font-awesome-4.1.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+    <link rel="stylesheet" href="http://code.jquery.com/ui/1.9.2/themes/base/jquery-ui.css" />
+    <script src="http://code.jquery.com/jquery-1.8.3.js"></script>
+    <script src="http://code.jquery.com/ui/1.9.2/jquery-ui.js"></script>
+
+    <asp:ContentPlaceHolder id="head" runat="server">
+
+
+    </asp:ContentPlaceHolder>
+
+     <script language="javascript" type="text/jscript">
+         function clickrow() 
+         {
+             document.getElementById("row").className = "active";
+         }
+     </script>
+
+     <script src="../fancybox/jquery.fancybox-1.3.4.pack.js" type="text/javascript"></script>
+     <link href="../fancybox/jquery.fancybox-1.3.4.css" rel="stylesheet" type="text/css" />
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            $("a#example2").fancybox({
+
+                type: 'iframe',
+                'width': 680,
+                'height': 470,
+                'autoDimensions': false
+            });
+
+            $("a#example3").fancybox({
+
+                type: 'iframe',
+                'width': 500,
+                'height': 250,
+                'autoDimensions': false
+            });
+            $("a#example4").fancybox({
+
+                type: 'iframe',
+                'width': 680,
+                'height': 390,
+                'autoDimensions': false
+            });
+            $("a#acon").fancybox({
+
+                type: 'iframe',
+                'width': 680,
+                'height': 490,
+                'autoDimensions': false
+            });
+            $("a#aother").fancybox({
+
+                type: 'iframe',
+                'width': 680,
+                'height': 490,
+                'autoDimensions': false
+            });
+            $("a#asub").fancybox({
+
+                type: 'iframe',
+                'width': 680,
+                'height': 490,
+                'autoDimensions': false
+            });
+            $("a#awhy").fancybox({
+
+                type: 'iframe',
+                'width': 680,
+                'height': 490,
+                'autoDimensions': false
+            });
+            $("a#awhynot").fancybox({
+
+                type: 'iframe',
+                'width': 680,
+                'height': 490,
+                'autoDimensions': false
+            });
+
+        });
+    </script>
+
+
+
+
+
+
+
+    
+    <!-- harishBootstrap Core CSS -->
+    
+    
+<style type="text/css">
+
+.CenterPB{
+position: absolute;
+left: 50%;
+top: 50%;
+margin-top: -30px; /* make this half your image/element height */
+margin-left: -30px; /* make this half your image/element width */
+border: 5px solid #67CFF5;
+}
+</style>
+    <style type="text/css">
+        .divhead
+        {
+            background-color: #fff;
+            color: #4676C5;
+            font-size: 14px;
+            font-family: 'Roboto' , sans-serif;
+            height: 25px;
+            line-height: 24px;
+        }
+        #ctl00_ContentPlaceHolder1_Grd th
+        {
+            border: solid 1px #ccc;
+            background-color: #f2f2f2;
+            padding: 3px;
+        }
+        #ctl00_ContentPlaceHolder1_Grd td
+        {
+            border: solid 1px #ccc;
+            text-align: center;
+            font-weight: normal;
+        }
+        .headerstyle 
+        {
+            padding:5px;
+            height:30px;
+            
+        }
+    </style>
+
+   <style type="text/css">
+        .vd-select1{
+            margin:0;padding:6px 18px 6px 6px;
+            width:120px;
+            outline:0;
+            border:1px solid #E5EAED;
+            border-radius:3px;
+            background-color:#FFF;
+            box-shadow:none;
+            color:#3A4953;
+            word-break:normal;
+            font-weight:400;
+            font-size:15px;
+            font-family:lato,"Helvetica Neue",Helvetica,Roboto,Arial,sans-serif;
+            transition:all .2s;transition-property:border-color,box-shadow;
+            -webkit-appearance:none;
+            appearance:none;
+        }
+
+        .vd-button{
+            cursor:pointer;
+            border-radius:3px;
+            padding:12px 20px;
+            box-sizing:border-box;
+            display:inline-block;
+            margin:0 4px;
+            border:1px solid transparent;
+            -webkit-font-smoothing:auto;
+            -webkit-transition:all .2s;
+            transition:all .2s;
+            -webkit-transition-property:background,color,border;
+            transition-property:background,color,border;outline:0
+
+        }
+           .vd-button:hover{
+               color:#fff;
+               background-color:brown;
+               padding:12px 20px;
+               border:1px solid #EBEBEB;
+
+
+           }
+           
+
+    </style>
+
+
+
+
+</head>
+
+<body>
+    <form id="form1" runat="server">
+    <asp:ScriptManager ID="scm1" runat="server">
+     </asp:ScriptManager>        
+    <div>
+
+         <div id="wrapper">
+
+        <!-- Navigation -->
+        <div style="position:fixed; right:0; left:0; z-index:1000; border-width:0 0 1px;">
+        <nav class="navbar navbar-default navbar-static-top" role="navigation" style="margin-bottom: 0">
+            <div class="navbar-header">
+             <%--   <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>--%>
+                
+                <a class="navbar-brand" href="Default.aspx"><img src="../images/pmpllogo.png" width="140px" alt="#" /></a>
+                
+            </div>
+            <!-- /.navbar-header -->
+
+            <ul class="nav navbar-top-links navbar-right">
+                <li class="dropdown">
+                    <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                        <i class="fa fa-envelope fa-fw"></i>  <i class="fa fa-caret-down"></i>
+                    </a>
+                    <%--<ul class="dropdown-menu dropdown-messages">
+                        <li>
+                            <a href="#">
+                                <div>
+                                    <strong>John Smith</strong>
+                                    <span class="pull-right text-muted">
+                                        <em>Yesterday</em>
+                                    </span>
+                                </div>
+                                <div>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque eleifend...</div>
+                            </a>
+                        </li>
+                        <li class="divider"></li>
+                        <li>
+                            <a href="#">
+                                <div>
+                                    <strong>John Smith</strong>
+                                    <span class="pull-right text-muted">
+                                        <em>Yesterday</em>
+                                    </span>
+                                </div>
+                                <div>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque eleifend...</div>
+                            </a>
+                        </li>
+                        <li class="divider"></li>
+                        <li>
+                            <a href="#">
+                                <div>
+                                    <strong>John Smith</strong>
+                                    <span class="pull-right text-muted">
+                                        <em>Yesterday</em>
+                                    </span>
+                                </div>
+                                <div>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque eleifend...</div>
+                            </a>
+                        </li>
+                        <li class="divider"></li>
+                        <li>
+                            <a class="text-center" href="#">
+                                <strong>Read All Messages</strong>
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+                        </li>
+                    </ul>--%>
+                    <!-- /.dropdown-messages -->
+                </li>
+                <!-- /.dropdown -->
+                <li class="dropdown">
+                   <%-- <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                        <i class="fa fa-tasks fa-fw"></i>  <i class="fa fa-caret-down"></i>
+                    </a>--%>
+
+                    <a class="dropdown-toggle" data-toggle="#" href="#">
+                        <i class="fa fa-tasks fa-fw"></i>  <i class="fa fa-caret-down"></i>
+                    </a>
+                    <ul class="dropdown-menu dropdown-tasks">
+                        <li>
+                            <a href="#">
+                                <div>
+                                    <p>
+                                        <strong>Task 1</strong>
+                                        <span class="pull-right text-muted">40% Complete</span>
+                                    </p>
+                                    <div class="progress progress-striped active">
+                                        <div class="progress-bar progress-bar-success" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" style="width: 40%">
+                                            <span class="sr-only">40% Complete (success)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="divider"></li>
+                        <li>
+                            <a href="#">
+                                <div>
+                                    <p>
+                                        <strong>Task 2</strong>
+                                        <span class="pull-right text-muted">20% Complete</span>
+                                    </p>
+                                    <div class="progress progress-striped active">
+                                        <div class="progress-bar progress-bar-info" role="progressbar" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100" style="width: 20%">
+                                            <span class="sr-only">20% Complete</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="divider"></li>
+                        <li>
+                            <a href="#">
+                                <div>
+                                    <p>
+                                        <strong>Task 3</strong>
+                                        <span class="pull-right text-muted">60% Complete</span>
+                                    </p>
+                                    <div class="progress progress-striped active">
+                                        <div class="progress-bar progress-bar-warning" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width: 60%">
+                                            <span class="sr-only">60% Complete (warning)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="divider"></li>
+                        <li>
+                            <a href="#">
+                                <div>
+                                    <p>
+                                        <strong>Task 4</strong>
+                                        <span class="pull-right text-muted">80% Complete</span>
+                                    </p>
+                                    <div class="progress progress-striped active">
+                                        <div class="progress-bar progress-bar-danger" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" style="width: 80%">
+                                            <span class="sr-only">80% Complete (danger)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="divider"></li>
+                        <li>
+                            <a class="text-center" href="#">
+                                <strong>See All Tasks</strong>
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+                        </li>
+                    </ul>
+                    <!-- /.dropdown-tasks -->
+                </li>
+                <!-- /.dropdown -->
+                <li class="dropdown">
+                    <%--<a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                        <i class="fa fa-bell fa-fw"></i>  <i class="fa fa-caret-down"></i>
+                    </a>--%>
+                    <a class="dropdown-toggle" data-toggle="#" href="#">
+                        <i class="fa fa-bell fa-fw"></i>  <i class="fa fa-caret-down"></i>
+                    </a>
+                    <ul class="dropdown-menu dropdown-alerts">
+                        <li>
+                            <a href="#">
+                                <div>
+                                    <i class="fa fa-comment fa-fw"></i> New Comment
+                                    <span class="pull-right text-muted small">4 minutes ago</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="divider"></li>
+                        <li>
+                            <a href="#">
+                                <div>
+                                    <i class="fa fa-twitter fa-fw"></i> 3 New Followers
+                                    <span class="pull-right text-muted small">12 minutes ago</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="divider"></li>
+                        <li>
+                            <a href="#">
+                                <div>
+                                    <i class="fa fa-envelope fa-fw"></i> Message Sent
+                                    <span class="pull-right text-muted small">4 minutes ago</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="divider"></li>
+                        <li>
+                            <a href="#">
+                                <div>
+                                    <i class="fa fa-tasks fa-fw"></i> New Task
+                                    <span class="pull-right text-muted small">4 minutes ago</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="divider"></li>
+                        <li>
+                            <a href="#">
+                                <div>
+                                    <i class="fa fa-upload fa-fw"></i> Server Rebooted
+                                    <span class="pull-right text-muted small">4 minutes ago</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="divider"></li>
+                        <li>
+                            <a class="text-center" href="#">
+                                <strong>See All Alerts</strong>
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+                        </li>
+                    </ul>
+                    <!-- /.dropdown-alerts -->
+                </li>
+                <!-- /.dropdown -->
+                <li class="dropdown">
+                    <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                        <i class="fa fa-user fa-fw"></i>  <i class="fa fa-caret-down"></i>
+                    </a>
+                    <ul class="dropdown-menu dropdown-user">
+                        <li><a href="#"><i class="fa fa-user fa-fw"></i> User Profile</a>
+                        </li>
+                     <%--   <li><a href="#"><i class="fa fa-gear fa-fw"></i> Settings</a>
+                        </li>--%>
+                        <li class="divider"></li>
+                        
+                    
+
+                        <li><a href="../SignIn.aspx?logout=logout"><i class="fa fa-sign-out fa-fw"></i> Logout</a>
+                        </li>
+                    </ul>
+                    <!-- /.dropdown-user -->
+                </li>
+                <!-- /.dropdown -->
+            </ul>
+            
+
+            <!-- /.navbar-top-links -->
+            
+            <div class="navbar-default sidebar" role="navigation">
+                <div class="sidebar-nav navbar-collapse">
+                    <ul class="nav" id="side-menu">
+                        <%--<li class="sidebar-search">
+                            <div class="input-group custom-search-form">
+                                <input type="text" class="form-control" placeholder="Search...">
+                                <span class="input-group-btn">
+                                <button class="btn btn-default" type="button">
+                                    <i class="fa fa-search"></i>
+                                </button>
+                            </span>
+                            </div>
+                            <!-- /input-group -->
+                        </li>--%>
+                        <li>
+                            <a href="../adminpanel/Default.aspx"><i class="fa fa-dashboard fa-fw"></i> Home</a>
+                        </li>
+
+                        <li>
+                            <a href="#"><i class="fa fa-bar-chart-o fa-fw"></i>Masters<span class="fa arrow"></span></a>
+                            <ul class="nav nav-second-level">
+                                <%--<li><a href="#">&raquo; Vehicle Master</a> </li>
+                                <li><a href="#">&raquo; Chassis/Serial No. Master</a> </li>
+                                <li><a href="#">&raquo; Sales Executive Master</a> </li>
+                                <li><a href="#">&raquo; Fin. Branch Master</a> </li>
+                                <li><a href="#">&raquo; Corporate Offer Master</a></li>
+                                <li><a href="#">&raquo; Consumer Offer Master</a></li>
+                                <li><a href="#">&raquo; Exchange Offer Master</a></li>
+                                <li><a href="#">&raquo; Corporate Master</a> </li>--%>
+                                <li><a href="../adminpanel/Import_Product.aspx">&raquo; Data Import</a> </li>
+                            </ul>
+                            <!-- /.nav-second-level -->
+                        </li>
+
+                        <li>
+                            <a href="#"><i class="fa fa-bar-chart-o fa-fw"></i>Transaction<span class="fa arrow"></span></a>
+                            <ul class="nav nav-second-level">
+                                 <%--<li><a href="Chasis_Transfer.aspx">&raquo; Chasis Transfer</a></li>
+                                 <li><a href="Chasis_Transfer.aspx">&raquo; Chasis Cancellation</a></li>--%>
+                            </ul>
+                            <!-- /.nav-second-level -->
+                        </li>
+
+                         <li>
+                            <a href="#"><i class="fa fa-wrench fa-fw"></i> Customers <span class="fa arrow"></span></a>
+                             <ul class="nav nav-second-level">
+                                <%--<li><a href="#">&raquo; Customers Master Details</a></li>--%>
+                              </ul>
+                        </li>
+                        <li>
+                            <a href="#"><i class="fa fa-sitemap fa-fw"></i> MIS Reports<span class="fa arrow"></span></a>
+                            <ul class="nav nav-second-level">
+                                <li>
+                                    <a href="#">&raquo; Vehicle Sale Details</a>
+                                </li>
+                                <li>
+                                    <a href="#">&raquo; Vehicle Purchase Details</a>
+                                </li>
+                                <li>
+                                    <a href="#">&raquo; Counter Sale Details</a>
+                                </li>
+                                <li>
+                                    <a href="#">&raquo; Customer Receipts</a>
+                                </li>
+                                <li>
+                                    <a href="#">&raquo; Workshop Details</a>
+                                </li>
+                                <li>
+                                    <a href="#">&raquo; Vehicle Purchase Details</a>
+                                </li>
+                                <li>
+                                    <a href="#">&raquo; Part Purchase Details</a>
+                                </li>
+                            </ul>
+                        </li>
+                        
+                          <li>
+                            <a href="#"><i class="fa fa-edit fa-fw"></i> Utility<span class="fa arrow"></span></a>
+                             <ul class="nav nav-second-level">
+                                <li>
+                                    <a href="#">&raquo; General</a>
+                                </li>
+                                <li>
+                                    <a href="LocationMaster.aspx">&raquo; Location Master</a>
+                                </li>
+                                 <li>
+                                    <a href="Users.aspx">&raquo; Users</a>
+                                </li>
+                                 <li>
+                                    <a href="#">&raquo; Change Password</a>
+                                </li>
+                                </ul>
+                        </li>
+
+                         <li>
+                            <a href="../SignIn.aspx?logout=logout"><i class="fa fa-edit fa-fw"></i> Logout</a>
+                        </li>
+                    </ul>
+                </div>
+                <!-- /.sidebar-collapse -->
+            </div>
+            <!-- /.navbar-static-side -->
+        </nav>
+        </div>
+        <!-- Page Content -->
+        <div id="page-wrapper">
+            <div class="row">
+                <div style="margin-top:50px;" class="col-lg-12">
+                    
+        <asp:ContentPlaceHolder id="ContentPlaceHolder1" runat="server">
+        
+        </asp:ContentPlaceHolder>
+                </div>
+                <!-- /.col-lg-12 -->
+            </div>
+            <!-- /.row -->
+        </div>
+        <!-- /#page-wrapper -->
+
+    </div>
+    <!-- /#wrapper -->
+
+    <!-- jQuery Version 1.11.0 -->
+    <%--<script src="js/jquery-1.11.0.js"></script>--%>
+
+    <!-- Bootstrap Core JavaScript -->
+    <script type="text/javascript" src="../js/bootstrap.min.js"></script>
+
+    <!-- Metis Menu Plugin JavaScript -->
+    <script type="text/javascript" src="../js/plugins/metisMenu/metisMenu.min.js"></script>
+
+    <!-- Custom Theme JavaScript -->
+    <script type="text/javascript" src="../js/sb-admin-2.js"></script>
+
+    </div>
+    </form>
+</body>
+</html>

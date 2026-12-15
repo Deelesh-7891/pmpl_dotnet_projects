@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>User Management | Prem Motors</title>
+<style>
+  :root { --brand:#0b5ed7; --ok:#198754; --issue:#dc3545; --warn:#b9770e; --bg:#f3f5f9; --card:#fff; --line:#e3e8ef; --txt:#1f2733; --muted:#6b7685; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--txt); }
+  header { background:var(--brand); color:#fff; padding:16px 24px; }
+  header h1 { margin:0; font-size:19px; }
+  .wrap { max-width:1080px; margin:0 auto; padding:22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; box-shadow:0 1px 2px rgba(16,24,40,.04); margin-bottom:18px; }
+  .card h2 { margin:0 0 14px; font-size:16px; }
+  label { display:block; font-size:13px; color:var(--muted); margin:0 0 5px; font-weight:600; }
+  input,select { width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:9px; font-size:15px; background:#fff; }
+  button { padding:11px 16px; border:0; border-radius:9px; font-weight:600; color:#fff; background:var(--brand); cursor:pointer; font-size:15px; }
+  button.secondary { background:#fff; color:var(--brand); border:1px solid var(--brand); }
+  button.danger { background:#fff; color:var(--issue); border:1px solid var(--issue); }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  .row { display:flex; gap:12px; flex-wrap:wrap; }
+  .row > div { flex:1; min-width:140px; }
+  .banner { padding:10px 13px; border-radius:9px; font-size:14px; margin-top:12px; }
+  .banner.good { background:#e8f6ee; color:#10663a; border:1px solid #b6e3c8; }
+  .banner.err  { background:#fdecea; color:#a3261b; border:1px solid #f5c2bd; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th,td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:middle; }
+  th { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.03em; }
+  .tag { display:inline-block; padding:2px 9px; border-radius:999px; font-size:12px; font-weight:700; }
+  .tag.admin { background:#eaf1ff; color:var(--brand); }
+  .tag.emp { background:#eef1f6; color:var(--muted); }
+  .tag.inactive { background:#fdecea; color:var(--issue); }
+  .actions { display:flex; gap:6px; flex-wrap:wrap; }
+  .actions button { padding:7px 11px; font-size:12px; }
+  a { color:var(--brand); }
+  .modal-bg { display:none; position:fixed; inset:0; background:rgba(15,20,30,.5); z-index:20; align-items:center; justify-content:center; padding:14px; }
+  .modal-bg.open { display:flex; }
+  .modal { background:#fff; border-radius:14px; padding:22px; max-width:460px; width:100%; max-height:88vh; overflow:auto; }
+  .modal h3 { margin:0 0 14px; }
+  .locgrid { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; max-height:280px; overflow:auto; border:1px solid var(--line); border-radius:9px; padding:10px; margin:10px 0; }
+  .locgrid label { display:flex; align-items:center; gap:7px; font-weight:400; color:var(--txt); font-size:14px; margin:0; }
+  .locgrid input[type=checkbox] { width:auto; }
+  .modal-actions { display:flex; gap:10px; justify-content:flex-end; margin-top:16px; }
+
+  @media (max-width:720px){
+    header { padding:12px 14px; } header h1 { font-size:16px; }
+    .wrap { padding:12px; } .card { padding:15px; border-radius:12px; }
+    input,select { font-size:16px; padding:12px; }
+    button { width:100%; padding:13px 16px; }
+    .row { flex-direction:column; gap:10px; } .row > div { width:100%; min-width:0; }
+    table,thead,tbody,tr,th,td { display:block; }
+    thead { position:absolute; left:-9999px; }
+    tbody tr { border:1px solid var(--line); border-radius:11px; margin-bottom:10px; padding:6px 2px; background:#fff; }
+    tbody td { border:0; padding:7px 12px; display:flex; justify-content:space-between; align-items:center; gap:12px; text-align:right; }
+    tbody td::before { content:attr(data-label); font-size:11px; text-transform:uppercase; letter-spacing:.03em; color:var(--muted); font-weight:600; text-align:left; flex:0 0 42%; }
+    .actions { justify-content:flex-end; } .actions button { width:auto; }
+    .locgrid { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+<header style="display:flex;justify-content:space-between;align-items:center">
+  <h1 style="display:flex;align-items:center"><img src="img/logo-icon.png" alt="" style="height:26px;width:auto;background:#fff;border-radius:6px;padding:3px;margin-right:10px;vertical-align:middle" />User Management</h1>
+  <a href="admin.html" style="color:#fff;font-size:13px">Admin Dashboard</a>
+</header>
+<div class="wrap">
+
+  <div class="card">
+    <h2 id="formTitle">Add user</h2>
+    <div class="row">
+      <div><label>EmpCode</label><input id="fEmpCode" placeholder="e.g. 4501" /></div>
+      <div><label>Name</label><input id="fUserName" placeholder="Full name" /></div>
+      <div><label>Role</label>
+        <select id="fUserType"><option value="EMP">EMP</option><option value="ADMIN">ADMIN</option></select>
+      </div>
+    </div>
+    <div style="height:12px"></div>
+    <div class="row">
+      <div><label>Location ID</label><input id="fLocationId" type="number" placeholder="optional" /></div>
+      <div><label>Department ID</label><input id="fDepartmentId" type="number" placeholder="optional" /></div>
+      <div><label>Designation ID</label><input id="fDesignationId" type="number" placeholder="optional" /></div>
+    </div>
+    <div style="height:12px"></div>
+    <div class="row">
+      <div><label>Contact no.</label><input id="fContactNo" placeholder="optional" /></div>
+      <div><label>Email</label><input id="fEmailId" placeholder="optional" /></div>
+    </div>
+    <div style="height:16px"></div>
+    <div class="row">
+      <div style="flex:0 0 auto;min-width:140px"><button id="saveBtn">Add user</button></div>
+      <div style="flex:0 0 auto;min-width:120px"><button class="secondary" id="cancelEditBtn" style="display:none">Cancel edit</button></div>
+    </div>
+    <div id="formMsg"></div>
+  </div>
+
+  <div class="card">
+    <div class="row" style="align-items:end;margin-bottom:12px">
+      <div><label>Search</label><input id="search" placeholder="Name, EmpCode, email, phone…" /></div>
+      <div style="flex:0 0 auto;min-width:110px"><button class="secondary" id="searchBtn">Search</button></div>
+    </div>
+    <div id="listMsg" style="color:var(--muted);font-size:13px;margin-bottom:8px"></div>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>EmpCode</th><th>Name</th><th>Role</th><th>Contact</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="userBody"><tr><td colspan="6" style="color:var(--muted)">Loading…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- Location mapping modal -->
+<div class="modal-bg" id="locModalBg">
+  <div class="modal">
+    <h3 id="locModalTitle">Location access</h3>
+    <div style="color:var(--muted);font-size:13px;margin-bottom:6px">Leave nothing checked to allow <b>all locations</b>. Check specific locations to restrict this user.</div>
+    <div class="locgrid" id="locGrid"></div>
+    <div id="locModalMsg"></div>
+    <div class="modal-actions">
+      <button class="secondary" id="locCancelBtn">Cancel</button>
+      <button id="locSaveBtn">Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const API = (() => {
+  const dir = location.pathname.replace(/\/[^/]*$/, "");
+  if (location.port === "4000") return location.origin + dir;
+  if (["localhost","127.0.0.1"].includes(location.hostname) && location.protocol !== "https:")
+    return `http://${location.hostname}:4000`;
+  return location.origin + dir;
+})();
+
+function auUser(){ try{ return JSON.parse(sessionStorage.getItem("au_user")||"null"); }catch(_){ return null; } }
+(function requireAdmin(){
+  const u = auUser();
+  if (!u || !u.isAdmin) {
+    document.body.innerHTML =
+      '<div style="max-width:420px;margin:16vh auto;font-family:system-ui,Segoe UI,Arial;text-align:center">'
+      + '<img src="img/logo-full.png" style="height:52px"><br><br>'
+      + '<div style="background:#fff;border:1px solid #e3e8ef;border-radius:14px;padding:22px">'
+      + '<b>Admin access required</b><div style="color:#6b7685;font-size:14px;margin:8px 0 14px">'
+      + (u ? 'Your account does not have admin rights for User Management.' : 'Please sign in as an admin first.')
+      + '</div><a href="assets.html" style="background:#0b5ed7;color:#fff;text-decoration:none;padding:10px 18px;border-radius:9px;display:inline-block">Go to sign in</a>'
+      + '</div></div>';
+    throw new Error("not admin");
+  }
+})();
+
+const EMP = auUser().empCode;
+const $ = (id) => document.getElementById(id);
+
+async function api(path, opts) {
+  opts = opts || {};
+  opts.headers = Object.assign({ "Content-Type": "application/json", "x-emp-code": EMP }, opts.headers || {});
+  const url = API + path + (path.includes("?") ? "&" : "?") + "emp=" + encodeURIComponent(EMP);
+  const r = await fetch(url, opts);
+  const d = await r.json().catch(() => ({ success:false, error:"Bad response" }));
+  if (!r.ok || !d.success) throw new Error(d.error || "Request failed");
+  return d;
+}
+const banner = (el, msg, ok) => { el.className = "banner " + (ok ? "good" : "err"); el.textContent = msg; };
+
+let editing = null; // empCode being edited, or null
+
+function resetForm() {
+  editing = null;
+  $("fEmpCode").disabled = false;
+  ["fEmpCode","fUserName","fLocationId","fDepartmentId","fDesignationId","fContactNo","fEmailId"].forEach(id => $(id).value = "");
+  $("fUserType").value = "EMP";
+  $("formTitle").textContent = "Add user";
+  $("saveBtn").textContent = "Add user";
+  $("cancelEditBtn").style.display = "none";
+  $("formMsg").innerHTML = "";
+}
+
+function startEdit(u) {
+  editing = u.EmpCode;
+  $("fEmpCode").value = u.EmpCode; $("fEmpCode").disabled = true;
+  $("fUserName").value = u.UserName || "";
+  $("fUserType").value = (u.UserType || "EMP").toUpperCase() === "ADMIN" ? "ADMIN" : "EMP";
+  $("fLocationId").value = u.LocationId ?? "";
+  $("fDepartmentId").value = u.DepartmentId ?? "";
+  $("fDesignationId").value = u.DesignationId ?? "";
+  $("fContactNo").value = u.ContactNo || "";
+  $("fEmailId").value = u.EmailId || "";
+  $("formTitle").textContent = "Edit user — " + u.EmpCode;
+  $("saveBtn").textContent = "Save changes";
+  $("cancelEditBtn").style.display = "";
+  $("formMsg").innerHTML = "";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+$("cancelEditBtn").onclick = resetForm;
+
+$("saveBtn").onclick = async () => {
+  const body = {
+    empCode: $("fEmpCode").value.trim(),
+    userName: $("fUserName").value.trim(),
+    userType: $("fUserType").value,
+    locationId: $("fLocationId").value || null,
+    departmentId: $("fDepartmentId").value || null,
+    designationId: $("fDesignationId").value || null,
+    contactNo: $("fContactNo").value.trim(),
+    emailId: $("fEmailId").value.trim(),
+  };
+  if (!body.empCode || !body.userName) return banner($("formMsg"), "EmpCode and name are required", false);
+  $("saveBtn").disabled = true;
+  try {
+    if (editing) { await api("/api/users/update", { method:"POST", body: JSON.stringify(body) }); }
+    else { await api("/api/users/add", { method:"POST", body: JSON.stringify(body) }); }
+    banner($("formMsg"), editing ? "User updated." : "User added. They must set a password before first login.", true);
+    resetForm();
+    loadUsers();
+  } catch (e) {
+    banner($("formMsg"), e.message, false);
+  } finally {
+    $("saveBtn").disabled = false;
+  }
+};
+
+async function toggleActive(u) {
+  const activate = String(u.IsActive) === "0" || u.IsActive === false;
+  if (!activate && !confirm(`Deactivate ${u.UserName} (${u.EmpCode})? They will no longer be able to log in. This can be undone.`)) return;
+  try {
+    await api(`/api/users/${activate ? "reactivate" : "delete"}`, { method:"POST", body: JSON.stringify({ empCode: u.EmpCode }) });
+    loadUsers();
+  } catch (e) {
+    alert(e.message);
+  }
+}
+
+let ALL_LOCS = null;
+async function loadAllLocs() {
+  if (ALL_LOCS) return ALL_LOCS;
+  const d = await api("/api/users/locations-all");
+  ALL_LOCS = d.locations || [];
+  return ALL_LOCS;
+}
+
+async function openLocModal(u) {
+  $("locModalTitle").textContent = "Location access — " + u.UserName + " (" + u.EmpCode + ")";
+  $("locGrid").innerHTML = '<div style="color:var(--muted)">Loading…</div>';
+  $("locModalMsg").innerHTML = "";
+  $("locModalBg").classList.add("open");
+  try {
+    const [locs, current] = await Promise.all([
+      loadAllLocs(),
+      api(`/api/users/${encodeURIComponent(u.EmpCode)}/locations`),
+    ]);
+    const have = new Set(current.locCodes || []);
+    $("locGrid").innerHTML = locs.map(l =>
+      `<label><input type="checkbox" value="${l.LocCode}" ${have.has(l.LocCode) ? "checked" : ""}/> ${l.LocCode}${l.LocName ? " — " + l.LocName : ""}</label>`
+    ).join("") || '<div style="color:var(--muted)">No locations found.</div>';
+    $("locSaveBtn").onclick = () => saveLocs(u.EmpCode);
+  } catch (e) {
+    $("locGrid").innerHTML = "";
+    banner($("locModalMsg"), e.message, false);
+  }
+}
+$("locCancelBtn").onclick = () => $("locModalBg").classList.remove("open");
+
+async function saveLocs(empCode) {
+  const locCodes = Array.from($("locGrid").querySelectorAll("input[type=checkbox]:checked")).map(c => c.value);
+  $("locSaveBtn").disabled = true;
+  try {
+    await api(`/api/users/${encodeURIComponent(empCode)}/locations`, { method:"POST", body: JSON.stringify({ locCodes }) });
+    $("locModalBg").classList.remove("open");
+  } catch (e) {
+    banner($("locModalMsg"), e.message, false);
+  } finally {
+    $("locSaveBtn").disabled = false;
+  }
+}
+
+async function loadUsers() {
+  const search = $("search").value.trim();
+  $("listMsg").textContent = "Loading…";
+  try {
+    const d = await api("/api/users/list?search=" + encodeURIComponent(search) + "&limit=200");
+    $("listMsg").textContent = `${d.total} user(s)`;
+    $("userBody").innerHTML = d.users.map(u => {
+      const active = !(String(u.IsActive) === "0" || u.IsActive === false);
+      const role = (u.UserType || "EMP").toUpperCase();
+      return `<tr>
+        <td data-label="EmpCode">${u.EmpCode}</td>
+        <td data-label="Name">${u.UserName || ""}</td>
+        <td data-label="Role"><span class="tag ${role === "ADMIN" ? "admin" : "emp"}">${role}</span></td>
+        <td data-label="Contact">${u.ContactNo || u.EmailId || "—"}</td>
+        <td data-label="Status">${active ? "" : '<span class="tag inactive">Inactive</span>'}${active ? "Active" : ""}</td>
+        <td data-label="Actions"><div class="actions">
+          <button class="secondary" data-act="edit" data-emp="${u.EmpCode}">Edit</button>
+          <button class="secondary" data-act="locs" data-emp="${u.EmpCode}">Locations</button>
+          <button class="${active ? "danger" : ""}" data-act="toggle" data-emp="${u.EmpCode}">${active ? "Deactivate" : "Reactivate"}</button>
+        </div></td>
+      </tr>`;
+    }).join("") || '<tr><td colspan="6" style="color:var(--muted)">No users found.</td></tr>';
+
+    $("userBody").querySelectorAll("button[data-act]").forEach(btn => {
+      const u = d.users.find(x => x.EmpCode === btn.dataset.emp);
+      if (btn.dataset.act === "edit") btn.onclick = () => startEdit(u);
+      if (btn.dataset.act === "locs") btn.onclick = () => openLocModal(u);
+      if (btn.dataset.act === "toggle") btn.onclick = () => toggleActive(u);
+    });
+  } catch (e) {
+    $("listMsg").textContent = "";
+    $("userBody").innerHTML = `<tr><td colspan="6" style="color:var(--issue)">${e.message}</td></tr>`;
+  }
+}
+
+$("searchBtn").onclick = loadUsers;
+$("search").addEventListener("keydown", (e) => { if (e.key === "Enter") loadUsers(); });
+
+loadUsers();
+</script>
+</body>
+</html>

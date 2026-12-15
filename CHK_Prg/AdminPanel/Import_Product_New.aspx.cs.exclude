@@ -1,0 +1,209 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Data.OleDb;
+using System.Data.SqlClient;        
+using ADODB;
+using System.Configuration;
+using System.IO;
+using System.Data;
+using System.Globalization;
+using RMG;
+
+public partial class AdminPanel_Import_Product : System.Web.UI.Page
+{
+    DB db = new DB();
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        ADODB.Connection oConn = new ADODB.ConnectionClass();
+        ADODB.Recordset oRS = new ADODB.RecordsetClass();
+        if (!Page.IsPostBack)
+        {
+            FillLocation();
+            FillFileFormat();
+            for (int month = 1; month <= 12; month++)
+            {
+                string monthName = DateTimeFormatInfo.CurrentInfo.GetMonthName(month);
+                DrpMonthName.Items.Add(new ListItem(monthName, month.ToString().PadLeft(2, '0')));
+            }
+            for (int month = 1; month <= 12; month++)
+            {
+                DrpMonthCode.Items.Add(new ListItem(month.ToString().PadLeft(2, '0'), month.ToString().PadLeft(2, '0')));
+            }
+        }
+    }
+
+    public void FillLocation()
+    {
+        DrpLocation.DataSource = db.GetDataTest("select * from Location order by LocationName");
+        DrpLocation.DataTextField = "LocationName";
+        DrpLocation.DataValueField = "LocationId";
+        DrpLocation.DataBind();
+        DrpLocation.Items.Insert(0, "Select Location");
+    }
+
+    public void FillFileFormat()
+    {
+        DrpFile.Items.Insert(0, "Select File to upload");
+        DrpFile.Items.Insert(1,"Purchase Master");
+        DrpFile.Items.Insert(2, "Booking Master");
+        DrpFile.Items.Insert(3, "Customer Receipts");
+        DrpFile.Items.Insert(4, "Consumer_Offer");
+        DrpFile.Items.Insert(5, "Exchange_Offer");
+        DrpFile.Items.Insert(6, "Corportate_Offer");
+        DrpFile.Items.Insert(7, "Price List Normal");
+        DrpFile.Items.Insert(8, "Price List CSD");
+        DrpFile.Items.Insert(9, "ISL_RMK List");
+    }
+    protected void btImport_Click(object sender, EventArgs e)
+    {
+        foreach (ListItem item in DrpLocation.Items)
+        {
+            if (item.Selected)
+            {
+                string filename = "";
+
+                if (FileUpload.HasFile)
+                {
+                    filename = Server.MapPath(FileUpload.FileName);
+                }
+
+                string conString = Server.MapPath("~/upload/") + Path.GetFileName(FileUpload.PostedFile.FileName);
+
+                
+               // conString = string.Format(conString, excelPath);
+               
+                        OleDbConnection con = new OleDbConnection(conString);
+                        con.Open();
+                        OleDbDataAdapter adap = new OleDbDataAdapter("SELECT * FROM [" + sheet1 + "]", con);
+                        DataSet ds = new DataSet();
+                        adap.Fill(ds, "sheet1");
+
+                        DataTable dt = new DataTable();
+                        dt = ds.Tables["sheet1"];
+
+                        foreach (DataRow dr in dt.Rows)
+                        {
+                            string VariantCode = dr[" Variant code"].ToString();
+                            string ChassisNumber = dr["Chassis number"].ToString();
+                            //string productcode = dr["productcode"].ToString();
+                            //string productquantity = dr["productquantity"].ToString();
+                            //string producttotalamount = dr["producttotalamount"].ToString();
+                            //string compulsoryzero = dr["compulsoryzero"].ToString();
+                            //string totalamtofbill = dr["totalamtofbill"].ToString();
+                            //string dateofbill = dr["dateofbill"].ToString();
+                            //string timeofbill = dr["timeofbill"].ToString();
+                            //string agentno = dr["agentno"].ToString();
+
+                            string consString = ConfigurationManager.ConnectionStrings["cis"].ConnectionString;
+                            //                    using (SqlConnection con = new SqlConnection(consString))
+                            SqlConnection conn = new SqlConnection(consString);
+                            conn.Open();
+                            bool chk = db.Exist("select * from CHK_Vechile_Purchase where ChassisNumber = " + ChassisNumber + "");
+                            if (chk)
+                            {
+                                Functions.MsgBox("Bill " + ChassisNumber + " Already Exists!");
+                            }
+                            else
+                            {
+                                string dbcommand = "insert into CHK_Vechile_Purchase(VariantCode,ChassisNumber) VALUES('" + VariantCode + "', '" + ChassisNumber + "')";
+                                SqlCommand mscmd = new SqlCommand(dbcommand, conn);
+                                mscmd.ExecuteNonQuery();
+                            }
+                        }
+                        Functions.MsgBox("Data Uploaded Sucessfully");
+                    }
+                }
+            }
+        }
+    }
+
+
+
+
+                //Upload and save the file
+                //if (DrpFile.SelectedIndex > 0)
+                //{
+                //    string excelPath = Server.MapPath("~/upload/") + Path.GetFileName(FileUpload.PostedFile.FileName);
+                //    FileUpload.SaveAs(excelPath);
+
+                //    string conString = string.Empty;
+                //    string extension = Path.GetExtension(FileUpload.PostedFile.FileName);
+                //    switch (extension)
+                //    {
+                //        case ".xls": //Excel 97-03
+                //            conString = ConfigurationManager.ConnectionStrings["Excel03ConString"].ConnectionString;
+                //            break;
+                //        case ".xlsx": //Excel 07 or higher
+                //            conString = ConfigurationManager.ConnectionStrings["Excel07+ConString"].ConnectionString;
+                //            break;
+
+                //    }
+                //    conString = string.Format(conString, excelPath);
+                //            using (OleDbConnection excel_con = new OleDbConnection(conString))
+                //            {
+                //                if (DrpFile.SelectedItem.Text == "Purchase Master")
+                //                {
+                //                    excel_con.Open();
+                //                    string sheet1 = excel_con.GetOleDbSchemaTable(OleDbSchemaGuid.Tables, null).Rows[0]["TABLE_NAME"].ToString();
+                //                    DataTable dtExcelData = new DataTable();
+
+                //                    //[OPTIONAL]: It is recommended as otherwise the data will be considered as String by default.
+                //                    dtExcelData.Columns.AddRange(new DataColumn[9] {
+                //        //new DataColumn("Location_Code", typeof(string)),
+                //        new DataColumn(" Variant code", typeof(string)),
+                //        new DataColumn("Chassis number", typeof(string)),
+                //        new DataColumn(" Engine number",typeof(string)),
+                //        new DataColumn("Key number",typeof(string)),
+                //        new DataColumn("Color code",typeof(string)),
+                //        new DataColumn("Color Description",typeof(string)),
+                //        new DataColumn("MUL Invoice Date", typeof(DateTime)),
+                //        new DataColumn("Available Location code",typeof(string)),
+                //        new DataColumn("VIN",typeof(string)),
+                //    }
+                //                    );
+                //                    //var command = new OleDbCommand("Select DISTINCT ID,Data FROM [Sheet1$]", excel_con);
+                //                    using (OleDbDataAdapter oda = new OleDbDataAdapter("SELECT * FROM [" + sheet1 + "]", excel_con))
+
+                //                    {
+                //                        DataSet ds = new DataSet();
+                //                        oda.Fill(ds, "dtExcelData");
+                //                    }
+                //                    excel_con.Close();
+
+
+
+                //                    string consString = ConfigurationManager.ConnectionStrings["cis"].ConnectionString;
+                //                    using (SqlConnection con = new SqlConnection(consString))
+                //                    {
+                //                        using (SqlBulkCopy sqlBulkCopy = new SqlBulkCopy(con))
+                //                        {
+                //                            //Set the database table name
+                //                            sqlBulkCopy.DestinationTableName = "dbo.CHK_Vechile_Purchase";
+
+                //                            //[OPTIONAL]: Map the Excel columns with that of the database table
+                //                            //sqlBulkCopy.ColumnMappings.Add("ID", "ID");
+                //                            //sqlBulkCopy.ColumnMappings.Add("Location_Code", "Location_Code");
+                //                            sqlBulkCopy.ColumnMappings.Add(" Variant code", "VariantCode");
+                //                            sqlBulkCopy.ColumnMappings.Add("Chassis number", "ChassisNumber");
+                //                            sqlBulkCopy.ColumnMappings.Add(" Engine number", "EngineNumber");
+                //                            sqlBulkCopy.ColumnMappings.Add("Key number", "KeyNumber");
+                //                            sqlBulkCopy.ColumnMappings.Add("Color code", "ColorCode");
+                //                            sqlBulkCopy.ColumnMappings.Add("Color Description", "ColorDescription");
+                //                            sqlBulkCopy.ColumnMappings.Add("MUL Invoice Date", "MULInvoiceDate");
+                //                            sqlBulkCopy.ColumnMappings.Add("Available Location code", "Location_Code");
+                //                            sqlBulkCopy.ColumnMappings.Add("VIN", "VIN");
+
+                //                            con.Open();
+
+                //                            sqlBulkCopy.WriteToServer(dtExcelData);
+                //                            con.Close();
+                //                            lblmsg.Text = "Record uploaded Sucessfully!";
+                //                        }
+                //                    }
+                //                }
+                
+}

@@ -1,0 +1,3199 @@
+Asset Audit server running on https://localhost:4000
+Connected to ASSET_DB
+{
+  verifiedByEmp: '3309',
+  verifiedByName: 'PUNEET MALHOTRA',
+  verifiedByLoc: '112',
+  assetLoc: 'BAG',
+  assetCodeValue: 'AMBAG00148'
+}
+{
+  verifiedByEmp: '3309',
+  verifiedByName: 'PUNEET MALHOTRA',
+  verifiedByLoc: '112',
+  assetLoc: 'BAG',
+  assetCodeValue: 'AMBAG00148'
+}
+{
+  verifiedByEmp: '3309',
+  verifiedByName: 'PUNEET MALHOTRA',
+  verifiedByLoc: '112',
+  assetLoc: 'BAG',
+  assetCodeValue: 'AMBAG00148'
+}
+{
+  verifiedByEmp: '3309',
+  verifiedByName: 'PUNEET MALHOTRA',
+  verifiedByLoc: '112',
+  assetLoc: 'BAG',
+  assetCodeValue: 'AMBAG00148'
+}
+{
+  verifiedByEmp: '3309',
+  verifiedByName: 'PUNEET MALHOTRA',
+  verifiedByLoc: '112',
+  assetLoc: 'BAG',
+  assetCodeValue: 'AMBAG00148'
+}
+{
+  verifiedByEmp: '3309',
+  verifiedByName: 'PUNEET MALHOTRA',
+  verifiedByLoc: '112',
+  assetLoc: 'BAG',
+  assetCodeValue: 'VCBAG00154'
+}
+{
+  verifiedByEmp: '3309',
+  verifiedByName: 'PUNEET MALHOTRA',
+  verifiedByLoc: '112',
+  assetLoc: 'BSI',
+  assetCodeValue: 'BTBSI00158'
+}
+Asset Audit server running on http://localhost:4000
+Connected to ASSET_DB
+Warning: Invalid cMap data: FormatError: Illegal character: 41
+Warning: Invalid cMap data: FormatError: Illegal character: 41
+Warning: getHexString - ignoring invalid character: 115
+Warning: getHexString - ignoring invalid character: 234
+Warning: getHexString - ignoring invalid character: 174
+Warning: getHexString - ignoring invalid character: 201
+Warning: getHexString - ignoring invalid character: 115
+Warning: getHexString - ignoring additional invalid characters.
+Warning: Unterminated hex string
+{
+  verifiedByEmp: '3309',
+  verifiedByName: 'PUNEET MALHOTRA',
+  verifiedByLoc: '112',
+  assetLoc: 'BAG',
+  assetCodeValue: 'AMBAG00148'
+}
+{
+  verifiedByEmp: '3309',
+  verifiedByName: 'PUNEET MALHOTRA',
+  verifiedByLoc: '112',
+  assetLoc: 'GNP',
+  assetCodeValue: 'AMGNP00173'
+}
+{
+  verifiedByEmp: '3309',
+  verifiedByName: 'PUNEET MALHOTRA',
+  verifiedByLoc: '112',
+  assetLoc: 'GNP',
+  assetCodeValue: 'AMGNP00173'
+}
+{
+  verifiedByEmp: '3309',
+  verifiedByName: 'PUNEET MALHOTRA',
+  verifiedByLoc: '112',
+  assetLoc: 'GNP',
+  assetCodeValue: 'CWGNP00174'
+}
+Asset Audit server running on http://localhost:4000
+Connected to ASSET_DB
+Asset Audit server running on http://localhost:4000
+Connected to ASSET_DB
+Asset Audit server running on http://localhost:4000
+Connected to ASSET_DB
+Asset Audit server running on http://localhost:4000
+Connected to ASSET_DB
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0009'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0010'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0017'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0008'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0007'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0006'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0005'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0004'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0003'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0002'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0001'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0011'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0012'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0013'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0014'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUONI0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOFP0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0016'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0018'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0019'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0020'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0021'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0022'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0023'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0024'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0025'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0026'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0027'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOSP0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOHP0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOAG0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOIC0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOMC0002'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0031'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOWB0001'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUODP0002'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOMW0002'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUODP0001'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOMW0001'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0030'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOSP0002'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTC0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0033'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOAG0002'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0034'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0029'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOWA0001'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0028'
+}
+{
+  verifiedByEmp: '2533',
+  verifiedByName: 'JAI RAM',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOSC0001'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOPB0002'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOCL0001'
+}
+{
+  verifiedByEmp: '2533',
+  verifiedByName: 'JAI RAM',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOSC0002'
+}
+{
+  verifiedByEmp: '2533',
+  verifiedByName: 'JAI RAM',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUODS0001'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOPB0001'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOAD0001'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOAD0002'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUODP0003'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0032'
+}
+{
+  verifiedByEmp: '2533',
+  verifiedByName: 'JAI RAM',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUODS0002'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOMW0003'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOMC0001'
+}
+{
+  verifiedByEmp: '2533',
+  verifiedByName: 'JAI RAM',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOET0001'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOOS0001'
+}
+{
+  verifiedByEmp: '2533',
+  verifiedByName: 'JAI RAM',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOBC0001'
+}
+{
+  verifiedByEmp: '2533',
+  verifiedByName: 'JAI RAM',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOBT0001'
+}
+{
+  verifiedByEmp: '2533',
+  verifiedByName: 'JAI RAM',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOBC0002'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUODE0002'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOVC0002'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOVC0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0015'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOBS0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUODE0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOPC0001'
+}
+{
+  verifiedByEmp: '2533',
+  verifiedByName: 'JAI RAM',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOAW0001'
+}
+{
+  verifiedByEmp: '2533',
+  verifiedByName: 'JAI RAM',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOUW0001'
+}
+{
+  verifiedByEmp: '4746',
+  verifiedByName: 'BITU KUMAR',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGET0001'
+}
+{
+  verifiedByEmp: '4746',
+  verifiedByName: 'BITU KUMAR',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGAW0001'
+}
+{
+  verifiedByEmp: '4746',
+  verifiedByName: 'BITU KUMAR',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGUW0001'
+}
+{
+  verifiedByEmp: '4746',
+  verifiedByName: 'BITU KUMAR',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGBC0001'
+}
+{
+  verifiedByEmp: '4746',
+  verifiedByName: 'BITU KUMAR',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGBT0001'
+}
+{
+  verifiedByEmp: '4746',
+  verifiedByName: 'BITU KUMAR',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGDS0001'
+}
+{
+  verifiedByEmp: '4746',
+  verifiedByName: 'BITU KUMAR',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGSC0001'
+}
+{
+  verifiedByEmp: '4746',
+  verifiedByName: 'BITU KUMAR',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGSC0002'
+}
+{
+  verifiedByEmp: '4746',
+  verifiedByName: 'BITU KUMAR',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGAD0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGFP0011'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGFP0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGFP0006'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGFP0005'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGFP0004'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGFP0007'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGFP0003'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGFP0012'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGFP0009'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGFP0008'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGFP0010'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGFP0002'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGVC0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGWA0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGNI0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGTC0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGWB0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGAG0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGAG0002'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGHP0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGPB0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGMW0002'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGDP0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGMW0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGCL0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGPB0002'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGDE0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGRC0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGOS0001'
+}
+Asset Audit server running on http://localhost:4000
+Connected to ASSET_DB
+{
+  verifiedByEmp: '4746',
+  verifiedByName: 'BITU KUMAR',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGBC0002'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGBB0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGBS0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGSP0001'
+}
+Asset Audit server running on http://localhost:4000
+Connected to ASSET_DB
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGDP0002'
+}
+{
+  verifiedByEmp: '472',
+  verifiedByName: 'MUKESH KUMAR SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2DEI',
+  assetCodeValue: 'C2DEIWB0001'
+}
+{
+  verifiedByEmp: '472',
+  verifiedByName: 'MUKESH KUMAR SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2DEI',
+  assetCodeValue: 'C2DEITP0010'
+}
+Asset Audit server running on http://localhost:4000
+Connected to ASSET_DB
+Asset Audit server running on http://localhost:4000
+Connected to ASSET_DB
+Asset Audit server running on http://localhost:4000
+Connected to ASSET_DB
+Asset Audit server running on http://localhost:4000
+Connected to ASSET_DB
+{
+  verifiedByEmp: '10955',
+  verifiedByName: 'Vijay Singh Bhati',
+  verifiedByLoc: null,
+  assetLoc: 'SHP',
+  assetCodeValue: 'CRSHP00246'
+}
+Asset Audit server running on http://localhost:4000
+Connected to ASSET_DB
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUODP0003'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0032'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOMW0003'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOMC0001'
+}
+{
+  verifiedByEmp: '3091',
+  verifiedByName: 'BHOOPENDRA KUMAR',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUODS0001'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOPB0002'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOAG0002'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOVC0002'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0029'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0028'
+}
+{
+  verifiedByEmp: '3091',
+  verifiedByName: 'BHOOPENDRA KUMAR',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUODS0002'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0030'
+}
+{
+  verifiedByEmp: '3091',
+  verifiedByName: 'BHOOPENDRA KUMAR',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOBC0002'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTC0001'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOAD0002'
+}
+{
+  verifiedByEmp: '3091',
+  verifiedByName: 'BHOOPENDRA KUMAR',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOSC0001'
+}
+{
+  verifiedByEmp: '3091',
+  verifiedByName: 'BHOOPENDRA KUMAR',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOSC0002'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOCL0001'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOMW0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0031'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUODP0002'
+}
+{
+  verifiedByEmp: '3091',
+  verifiedByName: 'BHOOPENDRA KUMAR',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOBC0001'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOMW0002'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOPB0001'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUODP0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUODE0002'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUODE0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOAD0001'
+}
+{
+  verifiedByEmp: '3091',
+  verifiedByName: 'BHOOPENDRA KUMAR',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOET0001'
+}
+{
+  verifiedByEmp: '3091',
+  verifiedByName: 'BHOOPENDRA KUMAR',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOAW0001'
+}
+{
+  verifiedByEmp: '3091',
+  verifiedByName: 'BHOOPENDRA KUMAR',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOUW0001'
+}
+{
+  verifiedByEmp: '3091',
+  verifiedByName: 'BHOOPENDRA KUMAR',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOMC0002'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOWB0001'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOVC0001'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOIC0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0027'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0026'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0025'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0024'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0021'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0022'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0015'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0016'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0017'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0018'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0023'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0019'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0020'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOBS0001'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOSP0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0009'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0008'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0007'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0006'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0010'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0005'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0004'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0003'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0002'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0011'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOFP0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0012'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0014'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOAG0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0013'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUONI0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0001'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0034'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOOS0001'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOTP0033'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOWA0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOHP0001'
+}
+{
+  verifiedByEmp: '472',
+  verifiedByName: 'MUKESH KUMAR SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2DEI',
+  assetCodeValue: 'C2DEIBC0001'
+}
+{
+  verifiedByEmp: '472',
+  verifiedByName: 'MUKESH KUMAR SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2DEI',
+  assetCodeValue: 'C2DEIIC0001'
+}
+{
+  verifiedByEmp: '472',
+  verifiedByName: 'MUKESH KUMAR SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2DEI',
+  assetCodeValue: 'C2DEICL0001'
+}
+{
+  verifiedByEmp: '472',
+  verifiedByName: 'MUKESH KUMAR SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2DEI',
+  assetCodeValue: 'C2DEIDP0002'
+}
+{
+  verifiedByEmp: '472',
+  verifiedByName: 'MUKESH KUMAR SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2DEI',
+  assetCodeValue: 'C2DEIDP0001'
+}
+{
+  verifiedByEmp: '472',
+  verifiedByName: 'MUKESH KUMAR SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2DEI',
+  assetCodeValue: 'C2DEIAG0001'
+}
+{
+  verifiedByEmp: '472',
+  verifiedByName: 'MUKESH KUMAR SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2DEI',
+  assetCodeValue: 'C2DEIBT0001'
+}
+{
+  verifiedByEmp: '472',
+  verifiedByName: 'MUKESH KUMAR SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2DEI',
+  assetCodeValue: 'C2DEITP0011'
+}
+{
+  verifiedByEmp: '472',
+  verifiedByName: 'MUKESH KUMAR SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2DEI',
+  assetCodeValue: 'C2DEITP0010'
+}
+{
+  verifiedByEmp: '472',
+  verifiedByName: 'MUKESH KUMAR SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2DEI',
+  assetCodeValue: 'C2DEITP0009'
+}
+{
+  verifiedByEmp: '472',
+  verifiedByName: 'MUKESH KUMAR SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2DEI',
+  assetCodeValue: 'C2DEITP0008'
+}
+{
+  verifiedByEmp: '472',
+  verifiedByName: 'MUKESH KUMAR SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2DEI',
+  assetCodeValue: 'C2DEITP0007'
+}
+{
+  verifiedByEmp: '472',
+  verifiedByName: 'MUKESH KUMAR SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2DEI',
+  assetCodeValue: 'C2DEITP0006'
+}
+{
+  verifiedByEmp: '472',
+  verifiedByName: 'MUKESH KUMAR SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2DEI',
+  assetCodeValue: 'C2DEITP0005'
+}
+{
+  verifiedByEmp: '472',
+  verifiedByName: 'MUKESH KUMAR SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2DEI',
+  assetCodeValue: 'C2DEITP0004'
+}
+{
+  verifiedByEmp: '472',
+  verifiedByName: 'MUKESH KUMAR SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2DEI',
+  assetCodeValue: 'C2DEITP0003'
+}
+{
+  verifiedByEmp: '472',
+  verifiedByName: 'MUKESH KUMAR SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2DEI',
+  assetCodeValue: 'C2DEITP0002'
+}
+{
+  verifiedByEmp: '472',
+  verifiedByName: 'MUKESH KUMAR SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2DEI',
+  assetCodeValue: 'C2DEITP0001'
+}
+{
+  verifiedByEmp: '472',
+  verifiedByName: 'MUKESH KUMAR SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2DEI',
+  assetCodeValue: 'C2DEIOS0001'
+}
+{
+  verifiedByEmp: '472',
+  verifiedByName: 'MUKESH KUMAR SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2DEI',
+  assetCodeValue: 'C2DEINI0001'
+}
+{
+  verifiedByEmp: '472',
+  verifiedByName: 'MUKESH KUMAR SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2DEI',
+  assetCodeValue: 'C2DEISP0001'
+}
+{
+  verifiedByEmp: '472',
+  verifiedByName: 'MUKESH KUMAR SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2DEI',
+  assetCodeValue: 'C2DEIVC0001'
+}
+{
+  verifiedByEmp: '472',
+  verifiedByName: 'MUKESH KUMAR SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2DEI',
+  assetCodeValue: 'C2DEIWA0001'
+}
+{
+  verifiedByEmp: '472',
+  verifiedByName: 'MUKESH KUMAR SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2DEI',
+  assetCodeValue: 'C2DEIWB0001'
+}
+{
+  verifiedByEmp: '472',
+  verifiedByName: 'MUKESH KUMAR SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2DEI',
+  assetCodeValue: 'C2DEIDS0001'
+}
+{
+  verifiedByEmp: '472',
+  verifiedByName: 'MUKESH KUMAR SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2DEI',
+  assetCodeValue: 'C2DEIMC0002'
+}
+{
+  verifiedByEmp: '472',
+  verifiedByName: 'MUKESH KUMAR SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2DEI',
+  assetCodeValue: 'C2DEIMC0003'
+}
+{
+  verifiedByEmp: '472',
+  verifiedByName: 'MUKESH KUMAR SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2DEI',
+  assetCodeValue: 'C2DEIMW0002'
+}
+{
+  verifiedByEmp: '472',
+  verifiedByName: 'MUKESH KUMAR SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2DEI',
+  assetCodeValue: 'C2DEIRC0003'
+}
+{
+  verifiedByEmp: '472',
+  verifiedByName: 'MUKESH KUMAR SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2DEI',
+  assetCodeValue: 'C2DEIRC0002'
+}
+{
+  verifiedByEmp: '472',
+  verifiedByName: 'MUKESH KUMAR SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2DEI',
+  assetCodeValue: 'C2DEIRC0001'
+}
+{
+  verifiedByEmp: '472',
+  verifiedByName: 'MUKESH KUMAR SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2DEI',
+  assetCodeValue: 'C2DEIPB0001'
+}
+{
+  verifiedByEmp: '472',
+  verifiedByName: 'MUKESH KUMAR SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2DEI',
+  assetCodeValue: 'C2DEISC0001'
+}
+{
+  verifiedByEmp: '472',
+  verifiedByName: 'MUKESH KUMAR SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2DEI',
+  assetCodeValue: 'C2DEIMW0001'
+}
+{
+  verifiedByEmp: '472',
+  verifiedByName: 'MUKESH KUMAR SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2DEI',
+  assetCodeValue: 'C2DEIMC0001'
+}
+{
+  verifiedByEmp: '3091',
+  verifiedByName: 'BHOOPENDRA KUMAR',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOBT0001'
+}
+{
+  verifiedByEmp: '2533',
+  verifiedByName: 'JAI RAM',
+  verifiedByLoc: '112',
+  assetLoc: 'C2GGN',
+  assetCodeValue: 'C2GGNSC0001'
+}
+{
+  verifiedByEmp: '2533',
+  verifiedByName: 'JAI RAM',
+  verifiedByLoc: '112',
+  assetLoc: 'C2GGN',
+  assetCodeValue: 'C2GGNDS0001'
+}
+{
+  verifiedByEmp: '2533',
+  verifiedByName: 'JAI RAM',
+  verifiedByLoc: '112',
+  assetLoc: 'C2GGN',
+  assetCodeValue: 'C2GGNBC0001'
+}
+{
+  verifiedByEmp: '2533',
+  verifiedByName: 'JAI RAM',
+  verifiedByLoc: '112',
+  assetLoc: 'C2GGN',
+  assetCodeValue: 'C2GGNBT0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGVC0001'
+}
+{
+  verifiedByEmp: '2533',
+  verifiedByName: 'JAI RAM',
+  verifiedByLoc: '112',
+  assetLoc: 'C2GGN',
+  assetCodeValue: 'C2GGNAD0001'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGTP0012'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGTP0007'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGTP0006'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGTP0005'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGTP0004'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGPB0002'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGTP0003'
+}
+{
+  verifiedByEmp: '2533',
+  verifiedByName: 'JAI RAM',
+  verifiedByLoc: '112',
+  assetLoc: 'C2GGN',
+  assetCodeValue: 'C2GGNET0001'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGTP0011'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGDP0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGOS0001'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGCL0001'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGMW0001'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGMW0002'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGTP0002'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGTP0001'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGTP0008'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGTP0009'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGTP0010'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGPB0001'
+}
+{
+  verifiedByEmp: '4746',
+  verifiedByName: 'BITU KUMAR',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGAD0001'
+}
+{
+  verifiedByEmp: '4746',
+  verifiedByName: 'BITU KUMAR',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGSC0001'
+}
+{
+  verifiedByEmp: '4746',
+  verifiedByName: 'BITU KUMAR',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGSC0002'
+}
+{
+  verifiedByEmp: '4746',
+  verifiedByName: 'BITU KUMAR',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGRC0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGWA0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGAG0002'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGAG0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGWB0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGBC0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGTC0001'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGBB0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGBS0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGSP0001'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGNI0001'
+}
+{
+  verifiedByEmp: '4746',
+  verifiedByName: 'BITU KUMAR',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGUW0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGHP0001'
+}
+{
+  verifiedByEmp: '4746',
+  verifiedByName: 'BITU KUMAR',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGAW0001'
+}
+{
+  verifiedByEmp: '4746',
+  verifiedByName: 'BITU KUMAR',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGET0001'
+}
+{
+  verifiedByEmp: '2533',
+  verifiedByName: 'JAI RAM',
+  verifiedByLoc: '112',
+  assetLoc: 'C2GGN',
+  assetCodeValue: 'C2GGNVC0001'
+}
+{
+  verifiedByEmp: '4746',
+  verifiedByName: 'BITU KUMAR',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGBT0001'
+}
+{
+  verifiedByEmp: '4746',
+  verifiedByName: 'BITU KUMAR',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGBC0002'
+}
+{
+  verifiedByEmp: '4746',
+  verifiedByName: 'BITU KUMAR',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGDS0001'
+}
+{
+  verifiedByEmp: '4746',
+  verifiedByName: 'BITU KUMAR',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGDE0001'
+}
+{
+  verifiedByEmp: '2533',
+  verifiedByName: 'JAI RAM',
+  verifiedByLoc: '112',
+  assetLoc: 'GDR',
+  assetCodeValue: 'GDRMC0001'
+}
+{
+  verifiedByEmp: '140',
+  verifiedByName: 'ANAND SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'URG',
+  assetCodeValue: 'URGDP0002'
+}
+{
+  verifiedByEmp: '2533',
+  verifiedByName: 'JAI RAM',
+  verifiedByLoc: '112',
+  assetLoc: 'GDR',
+  assetCodeValue: 'GDRDS0001'
+}
+{
+  verifiedByEmp: '2533',
+  verifiedByName: 'JAI RAM',
+  verifiedByLoc: '112',
+  assetLoc: 'GDR',
+  assetCodeValue: 'GDRRC0001'
+}
+{
+  verifiedByEmp: '2533',
+  verifiedByName: 'JAI RAM',
+  verifiedByLoc: '112',
+  assetLoc: 'GDR',
+  assetCodeValue: 'GDRBC0001'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'GRU',
+  assetCodeValue: 'GRURC0001'
+}
+{
+  verifiedByEmp: '2533',
+  verifiedByName: 'JAI RAM',
+  verifiedByLoc: '112',
+  assetLoc: 'GDR',
+  assetCodeValue: 'GDRVC0001'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'GRU',
+  assetCodeValue: 'GRUDS0001'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'GRU',
+  assetCodeValue: 'GRUDP0001'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'GRU',
+  assetCodeValue: 'GRUTP0001'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'GRU',
+  assetCodeValue: 'GRUPB0001'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'GRU',
+  assetCodeValue: 'GRUMW0001'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'GRU',
+  assetCodeValue: 'GRURC0003'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'GRU',
+  assetCodeValue: 'GRURC0002'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'GRU',
+  assetCodeValue: 'GRUTP0005'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'GRU',
+  assetCodeValue: 'GRUTP0006'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'GRU',
+  assetCodeValue: 'GRUTP0004'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'GRU',
+  assetCodeValue: 'GRUTP0002'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'GRU',
+  assetCodeValue: 'GRUVC0001'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'GRU',
+  assetCodeValue: 'GRUWB0001'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'GRU',
+  assetCodeValue: 'GRUNI0001'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'GRU',
+  assetCodeValue: 'GRUWA0001'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'GRU',
+  assetCodeValue: 'GRUTP0007'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'GRU',
+  assetCodeValue: 'GRUBC0001'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'GRU',
+  assetCodeValue: 'GRUAG0001'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'GRU',
+  assetCodeValue: 'GRUSP0001'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'GRU',
+  assetCodeValue: 'GRUMC0001'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'GRU',
+  assetCodeValue: 'GRUMC0002'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'GRU',
+  assetCodeValue: 'GRUPC0001'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'GRU',
+  assetCodeValue: 'GRUIC0001'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'PLM',
+  assetCodeValue: 'PLMDS0001'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'PLM',
+  assetCodeValue: 'PLMTP0001'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'PLM',
+  assetCodeValue: 'PLMTP0002'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'PLM',
+  assetCodeValue: 'PLMMW0001'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'PLM',
+  assetCodeValue: 'PLMDP0001'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'PLM',
+  assetCodeValue: 'PLMTP0003'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'PLM',
+  assetCodeValue: 'PLMPB0001'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'PLM',
+  assetCodeValue: 'PLMHP0001'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'PLM',
+  assetCodeValue: 'PLMRC0001'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'PLM',
+  assetCodeValue: 'PLMAG0001'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'PLM',
+  assetCodeValue: 'PLMBC0001'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'PLM',
+  assetCodeValue: 'PLMWB0001'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'PLM',
+  assetCodeValue: 'PLMMC0001'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'PLM',
+  assetCodeValue: 'PLMVC0001'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'GRU',
+  assetCodeValue: 'GRUAD0001'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2PDI',
+  assetCodeValue: 'C2PDIRC0001'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2PDI',
+  assetCodeValue: 'C2PDITP0002'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2PDI',
+  assetCodeValue: 'C2PDITP0001'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2PDI',
+  assetCodeValue: 'C2PDIAG0001'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2PDI',
+  assetCodeValue: 'C2PDIBC0001'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2PDI',
+  assetCodeValue: 'C2PDIMC0001'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'PLM',
+  assetCodeValue: 'PLMCL0001'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'PLM',
+  assetCodeValue: 'PLMAD0001'
+}
+{
+  verifiedByEmp: '1513',
+  verifiedByName: 'MAHIPAL SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'GRU',
+  assetCodeValue: 'GRUBT0001'
+}
+{
+  verifiedByEmp: '3873',
+  verifiedByName: 'SANJEEV RANA',
+  verifiedByLoc: '112',
+  assetLoc: 'C2GGN',
+  assetCodeValue: 'C2GGNUW0001'
+}
+{
+  verifiedByEmp: '3873',
+  verifiedByName: 'SANJEEV RANA',
+  verifiedByLoc: '112',
+  assetLoc: 'C2GGN',
+  assetCodeValue: 'C2GGNTP0004'
+}
+{
+  verifiedByEmp: '3873',
+  verifiedByName: 'SANJEEV RANA',
+  verifiedByLoc: '112',
+  assetLoc: 'C2GGN',
+  assetCodeValue: 'C2GGNTP0001'
+}
+{
+  verifiedByEmp: '3873',
+  verifiedByName: 'SANJEEV RANA',
+  verifiedByLoc: '112',
+  assetLoc: 'C2GGN',
+  assetCodeValue: 'C2GGNTP0002'
+}
+{
+  verifiedByEmp: '3873',
+  verifiedByName: 'SANJEEV RANA',
+  verifiedByLoc: '112',
+  assetLoc: 'C2GGN',
+  assetCodeValue: 'C2GGNTP0008'
+}
+{
+  verifiedByEmp: '3873',
+  verifiedByName: 'SANJEEV RANA',
+  verifiedByLoc: '112',
+  assetLoc: 'C2GGN',
+  assetCodeValue: 'C2GGNWB0001'
+}
+{
+  verifiedByEmp: '3873',
+  verifiedByName: 'SANJEEV RANA',
+  verifiedByLoc: '112',
+  assetLoc: 'C2GGN',
+  assetCodeValue: 'C2GGNHP0001'
+}
+{
+  verifiedByEmp: '3873',
+  verifiedByName: 'SANJEEV RANA',
+  verifiedByLoc: '112',
+  assetLoc: 'C2GGN',
+  assetCodeValue: 'C2GGNSP0001'
+}
+{
+  verifiedByEmp: '3873',
+  verifiedByName: 'SANJEEV RANA',
+  verifiedByLoc: '112',
+  assetLoc: 'C2GGN',
+  assetCodeValue: 'C2GGNTP0007'
+}
+{
+  verifiedByEmp: '3873',
+  verifiedByName: 'SANJEEV RANA',
+  verifiedByLoc: '112',
+  assetLoc: 'C2GGN',
+  assetCodeValue: 'C2GGNTP0005'
+}
+{
+  verifiedByEmp: '3873',
+  verifiedByName: 'SANJEEV RANA',
+  verifiedByLoc: '112',
+  assetLoc: 'C2GGN',
+  assetCodeValue: 'C2GGNMW0001'
+}
+{
+  verifiedByEmp: '3873',
+  verifiedByName: 'SANJEEV RANA',
+  verifiedByLoc: '112',
+  assetLoc: 'C2GGN',
+  assetCodeValue: 'C2GGNMW0002'
+}
+{
+  verifiedByEmp: '3873',
+  verifiedByName: 'SANJEEV RANA',
+  verifiedByLoc: '112',
+  assetLoc: 'C2GGN',
+  assetCodeValue: 'C2GGNDP0001'
+}
+{
+  verifiedByEmp: '3873',
+  verifiedByName: 'SANJEEV RANA',
+  verifiedByLoc: '112',
+  assetLoc: 'C2GGN',
+  assetCodeValue: 'C2GGNCL0001'
+}
+{
+  verifiedByEmp: '3873',
+  verifiedByName: 'SANJEEV RANA',
+  verifiedByLoc: '112',
+  assetLoc: 'C2GGN',
+  assetCodeValue: 'C2GGNTP0006'
+}
+{
+  verifiedByEmp: '3873',
+  verifiedByName: 'SANJEEV RANA',
+  verifiedByLoc: '112',
+  assetLoc: 'C2GGN',
+  assetCodeValue: 'C2GGNAG0001'
+}
+{
+  verifiedByEmp: '3873',
+  verifiedByName: 'SANJEEV RANA',
+  verifiedByLoc: '112',
+  assetLoc: 'C2GGN',
+  assetCodeValue: 'C2GGNWA0001'
+}
+{
+  verifiedByEmp: '3873',
+  verifiedByName: 'SANJEEV RANA',
+  verifiedByLoc: '112',
+  assetLoc: 'C2GGN',
+  assetCodeValue: 'C2GGNPB0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'PLM',
+  assetCodeValue: 'PLMDE0001'
+}
+{
+  verifiedByEmp: '3873',
+  verifiedByName: 'SANJEEV RANA',
+  verifiedByLoc: '112',
+  assetLoc: 'C2GGN',
+  assetCodeValue: 'C2GGNTP0003'
+}
+{
+  verifiedByEmp: '472',
+  verifiedByName: 'MUKESH KUMAR SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2DEI',
+  assetCodeValue: 'C2DEIDE0001'
+}
+{
+  verifiedByEmp: '472',
+  verifiedByName: 'MUKESH KUMAR SINGH',
+  verifiedByLoc: '112',
+  assetLoc: 'C2DEI',
+  assetCodeValue: 'C2DEIAD0001'
+}
+{
+  verifiedByEmp: '3873',
+  verifiedByName: 'SANJEEV RANA',
+  verifiedByLoc: '112',
+  assetLoc: 'C2GGN',
+  assetCodeValue: 'C2GGNPC0001'
+}
+{
+  verifiedByEmp: '3873',
+  verifiedByName: 'SANJEEV RANA',
+  verifiedByLoc: '112',
+  assetLoc: 'C2GGN',
+  assetCodeValue: 'C2GGNDE0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOSP0002'
+}
+{
+  verifiedByEmp: '1936',
+  verifiedByName: 'DEEPAK KUMAR',
+  verifiedByLoc: '112',
+  assetLoc: 'GRU',
+  assetCodeValue: 'GRUHP0001'
+}
+{
+  verifiedByEmp: '85',
+  verifiedByName: 'SWARN SINGH NEGI',
+  verifiedByLoc: '112',
+  assetLoc: 'GUO',
+  assetCodeValue: 'GUOPC0001'
+}
+{
+  verifiedByEmp: '1936',
+  verifiedByName: 'DEEPAK KUMAR',
+  verifiedByLoc: '112',
+  assetLoc: 'GRU',
+  assetCodeValue: 'GRUTP0008'
+}
+{
+  verifiedByEmp: '1936',
+  verifiedByName: 'DEEPAK KUMAR',
+  verifiedByLoc: '112',
+  assetLoc: 'GRU',
+  assetCodeValue: 'GRUTP0003'
+}
+{
+  verifiedByEmp: '3309',
+  verifiedByName: 'PUNEET MALHOTRA',
+  verifiedByLoc: '112',
+  assetLoc: 'MLV',
+  assetCodeValue: 'ACMLV0012'
+}
+{
+  verifiedByEmp: '3309',
+  verifiedByName: 'PUNEET MALHOTRA',
+  verifiedByLoc: '112',
+  assetLoc: 'BAG',
+  assetCodeValue: 'AGBAG00352'
+}
+{
+  verifiedByEmp: '15683',
+  verifiedByName: 'Tushar Verma',
+  verifiedByLoc: null,
+  assetLoc: 'BSI',
+  assetCodeValue: 'GEBSI00160'
+}
+{
+  verifiedByEmp: '15377',
+  verifiedByName: 'Abhimanyu Kumar',
+  verifiedByLoc: null,
+  assetLoc: 'BAGN',
+  assetCodeValue: 'CWBAGN00347'
+}
+{
+  verifiedByEmp: '15377',
+  verifiedByName: 'Abhimanyu Kumar',
+  verifiedByLoc: null,
+  assetLoc: 'BAGN',
+  assetCodeValue: 'TPBAGN00348'
+}
+{
+  verifiedByEmp: '15377',
+  verifiedByName: 'Abhimanyu Kumar',
+  verifiedByLoc: null,
+  assetLoc: 'BAGN',
+  assetCodeValue: 'RABAGN00349'
+}
+{
+  verifiedByEmp: '15377',
+  verifiedByName: 'Abhimanyu Kumar',
+  verifiedByLoc: null,
+  assetLoc: 'BAGN',
+  assetCodeValue: 'VCBAGN00350'
+}
+{
+  verifiedByEmp: '15377',
+  verifiedByName: 'Abhimanyu Kumar',
+  verifiedByLoc: null,
+  assetLoc: 'BAGN',
+  assetCodeValue: 'WBBAGN00351'
+}
+{
+  verifiedByEmp: '15377',
+  verifiedByName: 'Abhimanyu Kumar',
+  verifiedByLoc: null,
+  assetLoc: 'DDU',
+  assetCodeValue: 'AMDDU00378'
+}
+{
+  verifiedByEmp: '15377',
+  verifiedByName: 'Abhimanyu Kumar',
+  verifiedByLoc: null,
+  assetLoc: 'DDU',
+  assetCodeValue: 'HLDDU00169'
+}
+{
+  verifiedByEmp: '15377',
+  verifiedByName: 'Abhimanyu Kumar',
+  verifiedByLoc: null,
+  assetLoc: 'DDU',
+  assetCodeValue: 'SPDDU00379'
+}
+{
+  verifiedByEmp: '15377',
+  verifiedByName: 'Abhimanyu Kumar',
+  verifiedByLoc: null,
+  assetLoc: 'DDU',
+  assetCodeValue: 'WBDDU00380'
+}
+{
+  verifiedByEmp: '15377',
+  verifiedByName: 'Abhimanyu Kumar',
+  verifiedByLoc: null,
+  assetLoc: 'DDU',
+  assetCodeValue: 'VCDDU00172'
+}
+{
+  verifiedByEmp: '16012',
+  verifiedByName: 'Ashok Kumar Parewa',
+  verifiedByLoc: null,
+  assetLoc: 'BAG',
+  assetCodeValue: 'AMBAG00148'
+}
+{
+  verifiedByEmp: '16012',
+  verifiedByName: 'Ashok Kumar Parewa',
+  verifiedByLoc: null,
+  assetLoc: 'BAG',
+  assetCodeValue: 'BTBAG00354'
+}
+{
+  verifiedByEmp: '16012',
+  verifiedByName: 'Ashok Kumar Parewa',
+  verifiedByLoc: null,
+  assetLoc: 'BAG',
+  assetCodeValue: 'CWBAG00149'
+}
+{
+  verifiedByEmp: '16012',
+  verifiedByName: 'Ashok Kumar Parewa',
+  verifiedByLoc: null,
+  assetLoc: 'BAG',
+  assetCodeValue: 'DPBAG00355'
+}
+{
+  verifiedByEmp: '16012',
+  verifiedByName: 'Ashok Kumar Parewa',
+  verifiedByLoc: null,
+  assetLoc: 'BAG',
+  assetCodeValue: 'DCBAG00356'
+}
+{
+  verifiedByEmp: '16012',
+  verifiedByName: 'Ashok Kumar Parewa',
+  verifiedByLoc: null,
+  assetLoc: 'BAG',
+  assetCodeValue: 'GEBAG00150'
+}
+{
+  verifiedByEmp: '16012',
+  verifiedByName: 'Ashok Kumar Parewa',
+  verifiedByLoc: null,
+  assetLoc: 'BAG',
+  assetCodeValue: 'HCBAG00357'
+}
+{
+  verifiedByEmp: '12378',
+  verifiedByName: 'Hariom Swami',
+  verifiedByLoc: null,
+  assetLoc: 'JOB',
+  assetCodeValue: 'AMJOB00179'
+}
+{
+  verifiedByEmp: '16012',
+  verifiedByName: 'Ashok Kumar Parewa',
+  verifiedByLoc: null,
+  assetLoc: 'BAG',
+  assetCodeValue: 'TPBAG00360'
+}
+{
+  verifiedByEmp: '12378',
+  verifiedByName: 'Hariom Swami',
+  verifiedByLoc: null,
+  assetLoc: 'JOB',
+  assetCodeValue: 'CWJOB00180'
+}
+{
+  verifiedByEmp: '12378',
+  verifiedByName: 'Hariom Swami',
+  verifiedByLoc: null,
+  assetLoc: 'JOB',
+  assetCodeValue: 'TPJOB00382'
+}
+{
+  verifiedByEmp: '16012',
+  verifiedByName: 'Ashok Kumar Parewa',
+  verifiedByLoc: null,
+  assetLoc: 'BAG',
+  assetCodeValue: 'TPBAG00361'
+}
+{
+  verifiedByEmp: '12378',
+  verifiedByName: 'Hariom Swami',
+  verifiedByLoc: null,
+  assetLoc: 'JOB',
+  assetCodeValue: 'RAJOB00183'
+}
+{
+  verifiedByEmp: '16012',
+  verifiedByName: 'Ashok Kumar Parewa',
+  verifiedByLoc: null,
+  assetLoc: 'BAG',
+  assetCodeValue: 'TPBAG00362'
+}
+{
+  verifiedByEmp: '16012',
+  verifiedByName: 'Ashok Kumar Parewa',
+  verifiedByLoc: null,
+  assetLoc: 'BAG',
+  assetCodeValue: 'TPBAG00363'
+}
+{
+  verifiedByEmp: '12378',
+  verifiedByName: 'Hariom Swami',
+  verifiedByLoc: null,
+  assetLoc: 'JOB',
+  assetCodeValue: 'VCJOB00184'
+}
+{
+  verifiedByEmp: '16012',
+  verifiedByName: 'Ashok Kumar Parewa',
+  verifiedByLoc: null,
+  assetLoc: 'BAG',
+  assetCodeValue: 'HJBAG00358'
+}
+{
+  verifiedByEmp: '16012',
+  verifiedByName: 'Ashok Kumar Parewa',
+  verifiedByLoc: null,
+  assetLoc: 'BAG',
+  assetCodeValue: 'HJBAG00359'
+}
+{
+  verifiedByEmp: '12378',
+  verifiedByName: 'Hariom Swami',
+  verifiedByLoc: null,
+  assetLoc: 'JOB',
+  assetCodeValue: 'WBJOB00185'
+}
+{
+  verifiedByEmp: '16012',
+  verifiedByName: 'Ashok Kumar Parewa',
+  verifiedByLoc: null,
+  assetLoc: 'BAG',
+  assetCodeValue: 'MWBAG00364'
+}
+{
+  verifiedByEmp: '16012',
+  verifiedByName: 'Ashok Kumar Parewa',
+  verifiedByLoc: null,
+  assetLoc: 'BAG',
+  assetCodeValue: 'PBBAG00365'
+}
+{
+  verifiedByEmp: '16012',
+  verifiedByName: 'Ashok Kumar Parewa',
+  verifiedByLoc: null,
+  assetLoc: 'BAG',
+  assetCodeValue: 'RABAG00153'
+}
+{
+  verifiedByEmp: '16012',
+  verifiedByName: 'Ashok Kumar Parewa',
+  verifiedByLoc: null,
+  assetLoc: 'BAG',
+  assetCodeValue: 'SPBAG00366'
+}
+{
+  verifiedByEmp: '16012',
+  verifiedByName: 'Ashok Kumar Parewa',
+  verifiedByLoc: null,
+  assetLoc: 'BAG',
+  assetCodeValue: 'TCBAG00367'
+}
+{
+  verifiedByEmp: '16012',
+  verifiedByName: 'Ashok Kumar Parewa',
+  verifiedByLoc: null,
+  assetLoc: 'BAG',
+  assetCodeValue: 'VCBAG00154'
+}
+{
+  verifiedByEmp: '16012',
+  verifiedByName: 'Ashok Kumar Parewa',
+  verifiedByLoc: null,
+  assetLoc: 'BAG',
+  assetCodeValue: 'WBBAG00155'
+}
+{
+  verifiedByEmp: '12829',
+  verifiedByName: 'Santosh Kumar Yogi',
+  verifiedByLoc: null,
+  assetLoc: 'KTLN',
+  assetCodeValue: 'AGKTLN00385'
+}
+{
+  verifiedByEmp: '12829',
+  verifiedByName: 'Santosh Kumar Yogi',
+  verifiedByLoc: null,
+  assetLoc: 'KTLN',
+  assetCodeValue: 'AMKTLN00386'
+}
+{
+  verifiedByEmp: '12829',
+  verifiedByName: 'Santosh Kumar Yogi',
+  verifiedByLoc: null,
+  assetLoc: 'KTLN',
+  assetCodeValue: 'BTKTLN00387'
+}
+{
+  verifiedByEmp: '12829',
+  verifiedByName: 'Santosh Kumar Yogi',
+  verifiedByLoc: null,
+  assetLoc: 'KTLN',
+  assetCodeValue: 'CWKTLN00388'
+}
+{
+  verifiedByEmp: '12829',
+  verifiedByName: 'Santosh Kumar Yogi',
+  verifiedByLoc: null,
+  assetLoc: 'KTLN',
+  assetCodeValue: 'HCKTLN00390'
+}
+{
+  verifiedByEmp: '12829',
+  verifiedByName: 'Santosh Kumar Yogi',
+  verifiedByLoc: null,
+  assetLoc: 'KTLN',
+  assetCodeValue: 'TPKTLN00391'
+}
+{
+  verifiedByEmp: '12829',
+  verifiedByName: 'Santosh Kumar Yogi',
+  verifiedByLoc: null,
+  assetLoc: 'KTLN',
+  assetCodeValue: 'HJKTLN00389'
+}
+{
+  verifiedByEmp: '12829',
+  verifiedByName: 'Santosh Kumar Yogi',
+  verifiedByLoc: null,
+  assetLoc: 'KTLN',
+  assetCodeValue: 'TIKTLN00392'
+}
+{
+  verifiedByEmp: '12829',
+  verifiedByName: 'Santosh Kumar Yogi',
+  verifiedByLoc: null,
+  assetLoc: 'KTLN',
+  assetCodeValue: 'VCKTLN00393'
+}
+{
+  verifiedByEmp: '12829',
+  verifiedByName: 'Santosh Kumar Yogi',
+  verifiedByLoc: null,
+  assetLoc: 'KTLN',
+  assetCodeValue: 'WBKTLN00394'
+}
+{
+  verifiedByEmp: '15253',
+  verifiedByName: 'Vishnu Kumar Kumawat',
+  verifiedByLoc: null,
+  assetLoc: 'KRNL',
+  assetCodeValue: 'AMKRNL00397'
+}
+{
+  verifiedByEmp: '15253',
+  verifiedByName: 'Vishnu Kumar Kumawat',
+  verifiedByLoc: null,
+  assetLoc: 'KRNL',
+  assetCodeValue: 'CWKRNL00398'
+}
+{
+  verifiedByEmp: '15253',
+  verifiedByName: 'Vishnu Kumar Kumawat',
+  verifiedByLoc: null,
+  assetLoc: 'KRNL',
+  assetCodeValue: 'TPKRNL00400'
+}
+{
+  verifiedByEmp: '15253',
+  verifiedByName: 'Vishnu Kumar Kumawat',
+  verifiedByLoc: null,
+  assetLoc: 'KRNL',
+  assetCodeValue: 'HJKRNL00399'
+}
+{
+  verifiedByEmp: '15253',
+  verifiedByName: 'Vishnu Kumar Kumawat',
+  verifiedByLoc: null,
+  assetLoc: 'KRNL',
+  assetCodeValue: 'RAKRNL00401'
+}
+{
+  verifiedByEmp: '15253',
+  verifiedByName: 'Vishnu Kumar Kumawat',
+  verifiedByLoc: null,
+  assetLoc: 'KRNL',
+  assetCodeValue: 'SPKRNL00402'
+}
+{
+  verifiedByEmp: '15253',
+  verifiedByName: 'Vishnu Kumar Kumawat',
+  verifiedByLoc: null,
+  assetLoc: 'KRNL',
+  assetCodeValue: 'TIKRNL00403'
+}
+{
+  verifiedByEmp: '15253',
+  verifiedByName: 'Vishnu Kumar Kumawat',
+  verifiedByLoc: null,
+  assetLoc: 'KRNL',
+  assetCodeValue: 'VCKRNL00404'
+}
+{
+  verifiedByEmp: '15253',
+  verifiedByName: 'Vishnu Kumar Kumawat',
+  verifiedByLoc: null,
+  assetLoc: 'KRNL',
+  assetCodeValue: 'WBKRNL00405'
+}
+{
+  verifiedByEmp: 'A2740',
+  verifiedByName: 'Pranvir Singh',
+  verifiedByLoc: null,
+  assetLoc: 'AOI',
+  assetCodeValue: 'N3AOITP006'
+}
+{
+  verifiedByEmp: 'A2740',
+  verifiedByName: 'Pranvir Singh',
+  verifiedByLoc: null,
+  assetLoc: 'AOI',
+  assetCodeValue: 'N3AOITP005'
+}
+{
+  verifiedByEmp: 'A2740',
+  verifiedByName: 'Pranvir Singh',
+  verifiedByLoc: null,
+  assetLoc: 'AOI',
+  assetCodeValue: 'N3AOIMW002'
+}
+{
+  verifiedByEmp: 'A2740',
+  verifiedByName: 'Pranvir Singh',
+  verifiedByLoc: null,
+  assetLoc: 'AOI',
+  assetCodeValue: 'N3AOIDP002'
+}
+{
+  verifiedByEmp: 'A2740',
+  verifiedByName: 'Pranvir Singh',
+  verifiedByLoc: null,
+  assetLoc: 'AOI',
+  assetCodeValue: 'N3AOIPI001'
+}
+{
+  verifiedByEmp: 'A2740',
+  verifiedByName: 'Pranvir Singh',
+  verifiedByLoc: null,
+  assetLoc: 'AOI',
+  assetCodeValue: 'N3AOIPB002'
+}
+{
+  verifiedByEmp: '16232',
+  verifiedByName: 'Pawan Kumar Yadav',
+  verifiedByLoc: null,
+  assetLoc: 'KTL',
+  assetCodeValue: 'AGKTL00193'
+}
+{
+  verifiedByEmp: '16232',
+  verifiedByName: 'Pawan Kumar Yadav',
+  verifiedByLoc: null,
+  assetLoc: 'KTL',
+  assetCodeValue: 'AMKTL00194'
+}
+{
+  verifiedByEmp: '16232',
+  verifiedByName: 'Pawan Kumar Yadav',
+  verifiedByLoc: null,
+  assetLoc: 'KTL',
+  assetCodeValue: 'BCKTL00395'
+}
+{
+  verifiedByEmp: '16232',
+  verifiedByName: 'Pawan Kumar Yadav',
+  verifiedByLoc: null,
+  assetLoc: 'KTL',
+  assetCodeValue: 'CWKTL00195'
+}
+{
+  verifiedByEmp: '16232',
+  verifiedByName: 'Pawan Kumar Yadav',
+  verifiedByLoc: null,
+  assetLoc: 'KTL',
+  assetCodeValue: 'GEKTL00196'
+}
+{
+  verifiedByEmp: '16232',
+  verifiedByName: 'Pawan Kumar Yadav',
+  verifiedByLoc: null,
+  assetLoc: 'KTL',
+  assetCodeValue: 'TPKTL00396'
+}
+{
+  verifiedByEmp: '16232',
+  verifiedByName: 'Pawan Kumar Yadav',
+  verifiedByLoc: null,
+  assetLoc: 'KTL',
+  assetCodeValue: 'RAKTL00200'
+}
+{
+  verifiedByEmp: '16232',
+  verifiedByName: 'Pawan Kumar Yadav',
+  verifiedByLoc: null,
+  assetLoc: 'KTL',
+  assetCodeValue: 'VCKTL00201'
+}
+{
+  verifiedByEmp: '16232',
+  verifiedByName: 'Pawan Kumar Yadav',
+  verifiedByLoc: null,
+  assetLoc: 'KTL',
+  assetCodeValue: 'WBKTL00202'
+}
+{
+  verifiedByEmp: 'A2740',
+  verifiedByName: 'Pranvir Singh',
+  verifiedByLoc: null,
+  assetLoc: 'AOI',
+  assetCodeValue: 'N3AOIST001'
+}
+{
+  verifiedByEmp: 'A2740',
+  verifiedByName: 'Pranvir Singh',
+  verifiedByLoc: null,
+  assetLoc: 'AOI',
+  assetCodeValue: 'N3AOIET001'
+}
+{
+  verifiedByEmp: 'A2740',
+  verifiedByName: 'Pranvir Singh',
+  verifiedByLoc: null,
+  assetLoc: 'AOI',
+  assetCodeValue: 'N3AOIHG001'
+}
+{
+  verifiedByEmp: 'A2740',
+  verifiedByName: 'Pranvir Singh',
+  verifiedByLoc: null,
+  assetLoc: 'AOI',
+  assetCodeValue: 'N3AOIPG004'
+}
+{
+  verifiedByEmp: '15683',
+  verifiedByName: 'Tushar Verma',
+  verifiedByLoc: null,
+  assetLoc: 'BSI',
+  assetCodeValue: 'BCBSI00368'
+}
+{
+  verifiedByEmp: '15683',
+  verifiedByName: 'Tushar Verma',
+  verifiedByLoc: null,
+  assetLoc: 'BSI',
+  assetCodeValue: 'HLBSI00161'
+}
+{
+  verifiedByEmp: '15683',
+  verifiedByName: 'Tushar Verma',
+  verifiedByLoc: null,
+  assetLoc: 'BSI',
+  assetCodeValue: 'AGBSI00156'
+}

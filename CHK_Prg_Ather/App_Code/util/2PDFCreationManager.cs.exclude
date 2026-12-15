@@ -1,0 +1,1597 @@
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Web;
+using iTextSharp.text;
+using iTextSharp.text.pdf;
+using TheMessages.admin;
+using TheMessages.Code.extensions;
+
+namespace TheMessages.Code.util
+{
+    public class PDFCreationManager
+    {
+        static Font font12 = FontFactory.GetFont("Arial", 12, iTextSharp.text.Font.BOLD, iTextSharp.text.Color.BLACK);
+        static Font font10Bold = FontFactory.GetFont("Arial", 10, iTextSharp.text.Font.BOLD, iTextSharp.text.Color.BLACK);
+        static Font font10 = FontFactory.GetFont("Arial", 10, iTextSharp.text.Font.NORMAL, iTextSharp.text.Color.BLACK);
+        static Font font9 = FontFactory.GetFont("Arial", 9, iTextSharp.text.Font.NORMAL, iTextSharp.text.Color.BLACK);
+        static Font font9bold = FontFactory.GetFont("Arial", 9, iTextSharp.text.Font.BOLD, iTextSharp.text.Color.BLACK);
+        static Font font8 = FontFactory.GetFont("Arial", 8, iTextSharp.text.Font.NORMAL, iTextSharp.text.Color.BLACK);
+        static Font font8bold = FontFactory.GetFont("Arial", 8, iTextSharp.text.Font.BOLD, iTextSharp.text.Color.BLACK);
+        static Font font6bold = FontFactory.GetFont("Arial", 6, iTextSharp.text.Font.BOLD, iTextSharp.text.Color.BLACK);
+        static Font headerFont = FontFactory.GetFont("Arial", 14, iTextSharp.text.Font.BOLD, iTextSharp.text.Color.BLACK);
+
+        #region Create Order PDF
+        public static void CreateOrderPDF(db_Order order, db_Person clientPerson, db_OrderDetail[] oprods, db_Entity firm, db_Entity client)
+        {
+            Document doc = new Document(PageSize.A4, 10, 10, 30, 30);
+            MemoryStream PDFData = new MemoryStream();
+            //PdfWriter writer = PdfWriter.GetInstance(doc, new FileStream(HttpContext.Current.Request.PhysicalApplicationPath + "\\imgs\\pdf\\print.pdf", FileMode.Create));
+            PdfWriter writer = PdfWriter.GetInstance(doc, PDFData);
+            HeaderFooter PageEventHandler = new HeaderFooter();
+            //PageEventHandler.Title = "Order Code : " + order.OrderCode;
+            PageEventHandler.Title = firm.Name.ToUpper() + " " + order.OrderCode;
+            writer.PageEvent = PageEventHandler;
+            doc.Open();
+
+            PdfPTable mainTable = new PdfPTable(1);
+            mainTable.SplitLate = false;
+            mainTable.SplitRows = true;
+
+            mainTable.TotalWidth = 560F;
+            mainTable.LockedWidth = true;
+            mainTable.HorizontalAlignment = Element.ALIGN_CENTER;
+
+            #region Purchase Order Receipt Cell
+            PdfPCell purchaseOrderReceiptCell = new PdfPCell { BorderWidth = 1F, BorderColor = Color.BLACK, HorizontalAlignment = Element.ALIGN_CENTER, Padding = 5 };
+            purchaseOrderReceiptCell.AddElement(CreatePurchaseOrderReceipt());
+            mainTable.AddCell(purchaseOrderReceiptCell);
+            #endregion
+
+            #region Header Cell
+            PdfPCell headerCell = new PdfPCell { BorderWidth = 1F, BorderColor = Color.BLACK, HorizontalAlignment = Element.ALIGN_CENTER };
+            headerCell.AddElement(CreateHeader(firm.Name));
+            mainTable.AddCell(headerCell);
+            #endregion
+
+            #region Client And OrderInformation
+            PdfPCell clientInformationCell = new PdfPCell { BorderWidth = 1F, BorderColor = Color.BLACK, HorizontalAlignment = Element.ALIGN_CENTER };
+            clientInformationCell.AddElement(ClientAndOrderInformation(order, clientPerson));
+            mainTable.AddCell(clientInformationCell);
+            #endregion
+
+            #region Message
+            string message = "We are pleased to receive an order of the following products from you subject to terms and conditions mentioned herein and overleaf.";
+
+            PdfPCell messageCell = new PdfPCell { Padding = 5, PaddingLeft = 20, PaddingRight = 20, BorderWidth = 1F, BorderColor = Color.BLACK, HorizontalAlignment = Element.ALIGN_CENTER, UseAscender = true, UseDescender = true };
+            Paragraph p2 = new Paragraph(new Chunk(message, font9));
+            p2.Alignment = Element.ALIGN_LEFT;
+            messageCell.AddElement(p2);
+            mainTable.AddCell(messageCell);
+            #endregion
+
+            #region Product Info
+            float productGridHeight = 310;
+            PdfPCell productInfoCell = new PdfPCell { BorderWidth = 1F, BorderColor = Color.BLACK, HorizontalAlignment = Element.ALIGN_CENTER };
+            PdfPTable productTable = ProductInfo(oprods, productGridHeight);
+            productInfoCell.AddElement(productTable);
+            //productInfoCell.FixedHeight = productGridHeight;
+            mainTable.AddCell(productInfoCell);
+            #endregion
+
+            #region Amount Info
+            PdfPCell amountInfoCell = new PdfPCell { BorderWidth = 1F, BorderColor = Color.BLACK, HorizontalAlignment = Element.ALIGN_CENTER, UseDescender = true, UseAscender = true };
+            amountInfoCell.AddElement(AmountInfo(order));
+            mainTable.AddCell(amountInfoCell);
+            #endregion
+
+            #region FirmCustomerSignature
+            PdfPCell firmCustomerSignatureCell = new PdfPCell { FixedHeight = 70, BorderWidth = 1F, BorderColor = Color.BLACK, HorizontalAlignment = Element.ALIGN_CENTER };
+            firmCustomerSignatureCell.AddElement(FirmCustomerSignature(firm, client));
+            mainTable.AddCell(firmCustomerSignatureCell);
+            #endregion
+
+            doc.Add(mainTable);
+            doc.Close();
+            writer.Close();
+            HttpContext.Current.Response.PromptToSave(PDFData, "Order_" + order.OrderCode + ".pdf");
+        }
+
+        private static PdfPTable FirmCustomerSignature(db_Entity firm, db_Entity client)
+        {
+            float width = 560F;
+            float[] relativeWidths = {  (width / 100) * 6, (width / 100) * 22, (width / 100) * 22, 
+                                        (width/100)*10, (width/100)*10, (width/100)*10, (width/100)*10, (width/100)*10 };
+            PdfPTable table = new PdfPTable(relativeWidths);
+            table.WidthPercentage = 100F;
+
+            //Paragraph p1 = new Paragraph(new Chunk("\"Client Person\"" + Environment.NewLine + "Customer's Signature", boldFont10Bold));
+            Paragraph p1 = new Paragraph(new Chunk(client.Name, font10Bold));
+            p1.Alignment = Element.ALIGN_LEFT;
+
+            //Paragraph p2 = new Paragraph(new Chunk("\"Firm Person\"" + Environment.NewLine + "For \"Company's Name\"", boldFont10Bold));
+            Paragraph p2 = new Paragraph(new Chunk(firm.Name, font10Bold));
+            p2.Alignment = Element.ALIGN_LEFT;
+
+
+            PdfPCell cell1 = new PdfPCell { PaddingLeft = 20, Colspan = 5, BorderWidth = 0F };
+            cell1.AddElement(new Paragraph(new Chunk(Environment.NewLine + Environment.NewLine, font8)));
+            table.AddCell(cell1);
+
+            PdfPCell cell2 = new PdfPCell { PaddingLeft = 20, Colspan = 3, BorderWidth = 0F };
+            cell2.AddElement(new Paragraph(new Chunk(Environment.NewLine + Environment.NewLine, font8)));
+            table.AddCell(cell2);
+
+            cell1 = new PdfPCell { PaddingLeft = 20, Colspan = 5, BorderWidth = 0F };
+            cell1.AddElement(p1);
+            table.AddCell(cell1);
+
+            cell2 = new PdfPCell { PaddingLeft = 20, Colspan = 3, BorderWidth = 0F };
+            cell2.AddElement(p2);
+            table.AddCell(cell2);
+
+            return table;
+        }
+
+        private static PdfPTable AmountInfo(db_Order order)
+        {
+            float width = 560F;
+            float[] relativeWidths = {  (width / 100) * 6, (width / 100) * 22, (width / 100) * 22, 
+                                        (width/100)*10, (width/100)*10, (width/100)*10, (width/100)*10, (width/100)*10 };
+            PdfPTable table = new PdfPTable(relativeWidths);
+            table.WidthPercentage = 100F;
+
+            Paragraph p1 = new Paragraph(new Chunk("Total P.O. Value (In Words):", font10Bold));
+            p1.Alignment = Element.ALIGN_LEFT;
+
+            Paragraph pInWords = new Paragraph(new Chunk(Common.AmountInWords(order.TotalPaymentAmount), font8bold));
+            pInWords.Alignment = Element.ALIGN_LEFT;
+
+            Paragraph p2 = new Paragraph(new Chunk("Total P.O. Value:", font10Bold));
+            p2.Alignment = Element.ALIGN_LEFT;
+
+            Paragraph p3 = new Paragraph(new Chunk(order.TotalPaymentAmount.ToString("n2"), font10Bold));
+            p3.Alignment = Element.ALIGN_RIGHT;
+
+
+            PdfPCell cell1 = new PdfPCell { Colspan = 5, BorderWidth = 0F, BorderWidthRight = 1F, BorderWidthBottom = 1F, UseDescender = true, UseAscender = true, PaddingTop = 4, PaddingBottom = 4 };
+            cell1.AddElement(p1);
+            cell1.AddElement(pInWords);
+            table.AddCell(cell1);
+
+            PdfPCell cell2 = new PdfPCell { Colspan = 2, BorderWidth = 0F, BorderWidthBottom = 1F, UseDescender = true, UseAscender = true, PaddingTop = 4, PaddingBottom = 4 };
+            cell2.AddElement(p2);
+            table.AddCell(cell2);
+
+            PdfPCell cell3 = new PdfPCell { BorderWidth = 0F, BorderWidthBottom = 1F, UseDescender = true, UseAscender = true, PaddingTop = 4, PaddingBottom = 4 };
+            cell3.AddElement(p3);
+            table.AddCell(cell3);
+
+            string zero = "";
+            if (order.AdvancePayment == 0)
+                zero = "Zero";
+
+            p1 = new Paragraph(new Chunk("Amount received in advance (In Words):", font10Bold));
+            Paragraph pAmountInWords = new Paragraph(new Chunk(zero + Common.AmountInWords(order.AdvancePayment), font8bold));
+            p1.Alignment = Element.ALIGN_LEFT;
+            pAmountInWords.Alignment = Element.ALIGN_LEFT;
+
+            p2 = new Paragraph(new Chunk("Amount received in advance:", font10Bold));
+            p2.Alignment = Element.ALIGN_LEFT;
+
+            p3 = new Paragraph(new Chunk(order.AdvancePayment.ToString("n2"), font10Bold));
+            p3.Alignment = Element.ALIGN_RIGHT;
+
+
+            cell1 = new PdfPCell { Colspan = 5, BorderWidth = 0F, BorderWidthRight = 1F, BorderWidthBottom = 1F, UseDescender = true, UseAscender = true, PaddingTop = 4 };
+            cell1.AddElement(p1);
+            cell1.AddElement(pAmountInWords);
+            table.AddCell(cell1);
+
+            cell2 = new PdfPCell { Colspan = 3, BorderWidth = 0F, BorderWidthBottom = 1F, UseDescender = true, UseAscender = true, PaddingTop = 4 };
+            cell2.AddElement(p2);
+            cell2.AddElement(p3);
+            table.AddCell(cell2);
+
+            p1 = new Paragraph(new Chunk("Order Description:", font10Bold));
+            p3 = new Paragraph(new Chunk(order.Description, font8));
+            p1.Alignment = Element.ALIGN_LEFT;
+
+            p2 = new Paragraph(new Chunk("Delivery Date:" + Environment.NewLine + order.OrderDeliveryDate.ToString("dd/MMM/yyyy"), font10Bold));
+            p2.Alignment = Element.ALIGN_LEFT;
+
+            cell1 = new PdfPCell { Colspan = 5, BorderWidth = 0F, BorderWidthRight = 1F, BorderWidthBottom = 0F, UseDescender = true, UseAscender = true, PaddingTop = 4, PaddingBottom = 4 };
+            cell1.AddElement(p1);
+            cell1.AddElement(p3);
+            table.AddCell(cell1);
+
+            cell2 = new PdfPCell { Colspan = 3, BorderWidth = 0F, BorderWidthBottom = 0F, UseDescender = true, UseAscender = true, PaddingTop = 4, PaddingBottom = 4 };
+            cell2.AddElement(p2);
+            table.AddCell(cell2);
+
+            return table;
+        }
+
+        private static PdfPTable ProductInfo(db_OrderDetail[] oprods, float productGridHeight)
+        {
+            float width = 560F;
+            float[] relativeWidths = {  (width / 100) * 6, (width / 100) * 22, (width / 100) * 22, 
+                                        (width/100)*9, (width/100)*10, (width/100)*11, (width/100)*9, (width/100)*11 };
+            PdfPTable table = new PdfPTable(relativeWidths);
+            table.WidthPercentage = 100F;
+
+            Paragraph p1 = new Paragraph(new Chunk("S. no.", font10Bold));
+            p1.Alignment = Element.ALIGN_CENTER;
+
+            Paragraph p2 = new Paragraph(new Chunk("Product / Product Description", font10Bold));
+            p2.Alignment = Element.ALIGN_CENTER;
+
+            Paragraph p3 = new Paragraph(new Chunk("Product Code", font10Bold));
+            p3.Alignment = Element.ALIGN_CENTER;
+
+            Paragraph p4 = new Paragraph(new Chunk("Quantity  ", font10Bold));
+            p4.Alignment = Element.ALIGN_CENTER;
+
+            Paragraph p5 = new Paragraph(new Chunk("Unit Price", font10Bold));
+            p5.Alignment = Element.ALIGN_CENTER;
+
+            Paragraph p6 = new Paragraph(new Chunk("Amount", font10Bold));
+            p6.Alignment = Element.ALIGN_CENTER;
+
+            Paragraph p7 = new Paragraph(new Chunk("VAT Amt" + Environment.NewLine + "(VAT %)", font10Bold));
+            p7.Alignment = Element.ALIGN_CENTER;
+
+            Paragraph p8 = new Paragraph(new Chunk("Amount ", font10Bold));
+            p8.Alignment = Element.ALIGN_CENTER;
+
+            float fixedHeight = 30;
+            PdfPCellProperties props = new PdfPCellProperties { Padding = 3, BorderWidth = 0F, BorderWidthBottom = 1F, BorderWidthRight = 1F, FixedHeight = fixedHeight, UseAscender = true, UseDescender = true };
+
+            PdfPCell cell = new PdfPCell();
+            cell.SetCommonPropery(props);
+            cell.AddElement(p1);
+            table.AddCell(cell);
+
+            cell = new PdfPCell();
+            cell.SetCommonPropery(props);
+            cell.AddElement(p2);
+            table.AddCell(cell);
+
+            cell = new PdfPCell();
+            cell.SetCommonPropery(props);
+            cell.AddElement(p3);
+            table.AddCell(cell);
+
+            cell = new PdfPCell();
+            cell.SetCommonPropery(props);
+            cell.AddElement(p4);
+            table.AddCell(cell);
+
+            cell = new PdfPCell();
+            cell.SetCommonPropery(props);
+            cell.AddElement(p5);
+            table.AddCell(cell);
+
+            cell = new PdfPCell();
+            cell.SetCommonPropery(props);
+            cell.AddElement(p6);
+            table.AddCell(cell);
+
+            cell = new PdfPCell();
+            cell.SetCommonPropery(props);
+            cell.AddElement(p7);
+            table.AddCell(cell);
+
+            cell = new PdfPCell();
+            cell.SetCommonPropery(props);
+            cell.BorderWidthRight = 0F;
+            cell.AddElement(p8);
+            table.AddCell(cell);
+
+            List<FakeProductList> list = new List<FakeProductList>();
+
+            foreach (var productItem in oprods)
+            {
+                decimal amount = productItem.Quantity * productItem.UnitPrice;
+                decimal vatAmount = (productItem.Vat / 100) * amount;
+                list.Add(new FakeProductList
+                {
+                    ProductName = productItem.db_Product.db_ProductCategory.ProductCategoryName,
+                    Description = productItem.db_Product.Description,
+                    ProductCode = productItem.db_Product.ProductCode,
+                    Quantity = productItem.Quantity,
+                    UnitPrice = productItem.UnitPrice,
+                    Amount = amount,
+                    VATPer = productItem.Vat,
+                    VATAmt = vatAmount,
+                    TotalAmount = amount + vatAmount
+                });
+            }
+
+            for (int i = 0; i < list.Count; i++)
+            {
+                props.FixedHeight = 0f;
+                var item = list[i];
+                cell = new PdfPCell();
+                cell.SetCommonPropery(props);
+                cell.HorizontalAlignment = Element.ALIGN_CENTER;
+                Paragraph para = new Paragraph(new Chunk((i + 1).ToString(), font10));
+                para.Alignment = Element.ALIGN_CENTER;
+                cell.AddElement(para);
+                table.AddCell(cell);
+
+                cell = new PdfPCell();
+                cell.SetCommonPropery(props);
+                cell.HorizontalAlignment = Element.ALIGN_LEFT;
+                para = new Paragraph(new Chunk(item.ProductName, font10));
+                para.Alignment = Element.ALIGN_LEFT;
+                cell.AddElement(para);
+                para = new Paragraph(new Chunk(item.Description, font8));
+                para.Alignment = Element.ALIGN_LEFT;
+                cell.AddElement(para);
+                table.AddCell(cell);
+
+                cell = new PdfPCell();
+                cell.SetCommonPropery(props);
+                cell.HorizontalAlignment = Element.ALIGN_LEFT;
+                para = new Paragraph(new Chunk(item.ProductCode, font8));
+                para.Alignment = Element.ALIGN_LEFT;
+                cell.AddElement(para);
+                table.AddCell(cell);
+
+                cell = new PdfPCell();
+                cell.SetCommonPropery(props);
+                cell.HorizontalAlignment = Element.ALIGN_CENTER;
+                para = new Paragraph(new Chunk(item.Quantity.ToString(), font10));
+                para.Alignment = Element.ALIGN_RIGHT;
+                cell.AddElement(para);
+                table.AddCell(cell);
+
+                cell = new PdfPCell();
+                cell.SetCommonPropery(props);
+                cell.HorizontalAlignment = Element.ALIGN_CENTER;
+                para = new Paragraph(new Chunk(item.UnitPrice.ToString("n2"), font10));
+                para.Alignment = Element.ALIGN_RIGHT;
+                cell.AddElement(para);
+                table.AddCell(cell);
+
+                decimal amount = item.Quantity * item.UnitPrice;
+
+                cell = new PdfPCell();
+                cell.SetCommonPropery(props);
+                cell.HorizontalAlignment = Element.ALIGN_CENTER;
+                para = new Paragraph(new Chunk(amount.ToString("n2"), font10));
+                para.Alignment = Element.ALIGN_RIGHT;
+                cell.AddElement(para);
+                table.AddCell(cell);
+
+                decimal vatAmount = (amount * item.VATPer) / 100;
+                cell = new PdfPCell();
+                cell.SetCommonPropery(props);
+                cell.PaddingRight = 3F;
+                cell.HorizontalAlignment = Element.ALIGN_CENTER;
+                if (vatAmount > 0)
+                {
+                    para = new Paragraph(new Chunk(vatAmount.ToString("n2") + Environment.NewLine + "(" + item.VATPer + "%)", font10));
+                }
+                else
+                {
+                    para = new Paragraph(new Chunk("0 (0%)", font10));
+                }
+
+                para.Alignment = Element.ALIGN_RIGHT;
+                cell.AddElement(para);
+                table.AddCell(cell);
+
+                decimal totalAmount = amount + vatAmount;
+                cell = new PdfPCell();
+                cell.SetCommonPropery(props);
+                cell.PaddingRight = 3F;
+                cell.BorderWidthRight = 0F;
+                cell.HorizontalAlignment = Element.ALIGN_CENTER;
+                para = new Paragraph(new Chunk(totalAmount.ToString("n2"), font10));
+                para.Alignment = Element.ALIGN_RIGHT;
+                cell.AddElement(para);
+                table.AddCell(cell);
+            }
+
+            float tableHeight = 0;
+
+            tableHeight = CalculatePdfPTableHeight(table, relativeWidths); //table.Rows.Count * 42;
+            for (int i = 0; i < 8; i++)
+            {
+                cell = new PdfPCell { FixedHeight = productGridHeight - tableHeight - 2, BorderWidth = 0, BorderWidthRight = 1F };
+                if (i == 7)
+                {
+                    cell.BorderWidthRight = 0F;
+                }
+                cell.HorizontalAlignment = Element.ALIGN_CENTER;
+                Paragraph px = new Paragraph(new Chunk(Environment.NewLine, font10));
+                px.Alignment = Element.ALIGN_LEFT;
+                cell.AddElement(px);
+                table.AddCell(cell);
+            }
+            return table;
+        }
+
+        private static PdfPTable CreateHeader(string firmName)
+        {
+            //string firmName = "THE MESSAGE";
+
+            Image imgLogo = Image.GetInstance(HttpContext.Current.Server.MapPath("~/imgs/pdf/logo.png"));
+            switch (firmName.Replace(" ", "").ToLower())
+            {
+                case "themessage":
+                    imgLogo = Image.GetInstance(HttpContext.Current.Server.MapPath("~/imgs/pdf/themessage.png"));
+                    break;
+                case "anubandh":
+                    imgLogo = Image.GetInstance(HttpContext.Current.Server.MapPath("~/imgs/pdf/anubandh.jpg"));
+                    break;
+                case "hariali":
+                    imgLogo = Image.GetInstance(HttpContext.Current.Server.MapPath("~/imgs/pdf/hariali.png"));
+                    break;
+                case "collageindia":
+                    imgLogo = Image.GetInstance(HttpContext.Current.Server.MapPath("~/imgs/pdf/collageindia.png"));
+                    break;
+            }
+
+            PdfPCell cell1 = new PdfPCell { BorderWidth = 0F, UseDescender = true, UseAscender = true, Padding = 3 };
+            cell1.AddElement(imgLogo);
+
+
+            PdfPTable headerTable = new PdfPTable(2);
+            headerTable.WidthPercentage = 100F;
+
+            //Chunk cellFirm = new Chunk(Environment.NewLine + Environment.NewLine + firmName + Environment.NewLine + Environment.NewLine);
+            //cellFirm.Font = FontFactory.GetFont("Arial", 20, iTextSharp.text.Font.BOLD, iTextSharp.text.Color.BLACK);
+
+            //Paragraph p = new Paragraph(cellFirm);
+            //p.Alignment = Element.ALIGN_CENTER;
+
+
+            PdfPCell cell = new PdfPCell { BorderWidth = 0F, UseDescender = true, UseAscender = true, Padding = 3 };
+            //cell.AddElement(p);
+
+            headerTable.AddCell(cell1);
+            headerTable.AddCell(cell);
+            //headerTable.AddCell(cell);
+
+            return headerTable;
+        }
+
+        private static PdfPTable CreatePurchaseOrderReceipt()
+        {
+            string purchaseOrderReceipt = "Purchase Order Receipt";
+
+            PdfPTable headerTable = new PdfPTable(1);
+            headerTable.WidthPercentage = 100F;
+
+            Chunk cellPurchaseOrderReceipt = new Chunk(purchaseOrderReceipt);
+            cellPurchaseOrderReceipt.Font = FontFactory.GetFont("Arial", 14, iTextSharp.text.Font.BOLD, iTextSharp.text.Color.BLACK);
+
+            Paragraph p = new Paragraph(cellPurchaseOrderReceipt);
+            p.Alignment = Element.ALIGN_CENTER;
+
+
+            PdfPCell cell = new PdfPCell { BorderWidth = 0F, UseAscender = true, UseDescender = true };
+            cell.AddElement(p);
+
+            headerTable.AddCell(cell);
+
+            return headerTable;
+        }
+
+        private static PdfPTable ClientAndOrderInformation(db_Order order, db_Person clientPerson)
+        {
+            PdfPTable table = new PdfPTable(3);
+            table.WidthPercentage = 100F;
+
+            Paragraph p1 = new Paragraph(new Chunk("Client Name & Address", font12));
+            p1.Alignment = Element.ALIGN_CENTER;
+
+            Paragraph p2 = new Paragraph(new Chunk("Client Person", font12));
+            p2.Alignment = Element.ALIGN_CENTER;
+
+            Paragraph p3 = new Paragraph(new Chunk("Order Details", font12));
+            p3.Alignment = Element.ALIGN_CENTER;
+
+            PdfPCell cell = new PdfPCell { BorderWidth = 0F, BorderWidthRight = 1F, UseAscender = true, UseDescender = true, Padding = 3 };
+            cell.AddElement(p1);
+            table.AddCell(cell);
+
+            cell = new PdfPCell { BorderWidth = 0F, UseAscender = true, UseDescender = true, Padding = 3 };
+            cell.AddElement(p2);
+            table.AddCell(cell);
+
+            cell = new PdfPCell { BorderWidth = 0F, BorderWidthLeft = 1F, UseAscender = true, UseDescender = true, Padding = 3 };
+            cell.AddElement(p3);
+            table.AddCell(cell);
+
+
+            Paragraph p4 = new Paragraph(new Chunk("Name : " + clientPerson.db_Entity.Name, font10Bold));
+            string address = clientPerson.db_Entity.Address + ", " + clientPerson.db_Entity.db_City.CityName + ", "
+                + clientPerson.db_Entity.db_State.StateName + "-" + clientPerson.db_Entity.PinCode + ", " + clientPerson.db_Entity.db_Country.CountryName;
+            Paragraph p5 = new Paragraph(new Chunk(address, font8));
+            p5.Alignment = Element.ALIGN_LEFT;
+            p5.IndentationLeft = 0;
+
+            cell = new PdfPCell { Rowspan = 2, BorderWidth = 0F, BorderWidthTop = 1F, BorderWidthRight = 1F, UseAscender = true, UseDescender = true, Padding = 6 };
+            cell.AddElement(p4);
+            cell.AddElement(p5);
+            table.AddCell(cell);
+
+            cell = new PdfPCell { BorderWidth = 0F, BorderWidthTop = 1F, UseAscender = true, UseDescender = true, Padding = 3 };
+            cell.AddElement(NameAndPhoneNoInfo(clientPerson));
+            table.AddCell(cell);
+
+            cell = new PdfPCell { Rowspan = 2, BorderWidth = 0F, BorderWidthTop = 1F, BorderWidthLeft = 1F, UseAscender = true, UseDescender = true, Padding = 3 };
+            cell.AddElement(OrderDetailsInfo(order));
+            table.AddCell(cell);
+
+            //cell = new PdfPCell { BorderWidth = 0F, UseAscender = true, UseDescender = true, Padding = 3 };
+            ////cell.AddElement(NameAndPhoneNoInfo());
+            //table.AddCell(cell);
+
+            return table;
+        }
+
+        private static PdfPTable OrderDetailsInfo(db_Order order)
+        {
+            PdfPTable table = new PdfPTable(new float[] { 70, 110 });
+            table.WidthPercentage = 100F;
+
+            Paragraph p1 = new Paragraph(new Chunk("Order Code : ", font10Bold));
+            p1.Alignment = Element.ALIGN_LEFT;
+
+            Paragraph p2 = new Paragraph(new Chunk("Order Date : ", font10Bold));
+            p2.Alignment = Element.ALIGN_LEFT;
+
+            Paragraph p3 = new Paragraph(new Chunk("P. O. No : ", font10Bold));
+            p1.Alignment = Element.ALIGN_LEFT;
+
+            Paragraph p4 = new Paragraph(new Chunk(order.OrderCode, font10));
+            p1.Alignment = Element.ALIGN_LEFT;
+
+            Paragraph p5 = new Paragraph(new Chunk(order.OrderDate.ToString("dd/MMM/yyyy"), font10));
+            p2.Alignment = Element.ALIGN_LEFT;
+
+            Paragraph p6 = new Paragraph(new Chunk(order.PurchaseOrderNo, font10));
+            p1.Alignment = Element.ALIGN_LEFT;
+
+            PdfPCell cell = new PdfPCell { BorderWidth = 0F, UseAscender = true, UseDescender = true, Padding = 3 };
+            cell.AddElement(p1);
+            table.AddCell(cell);
+
+            cell = new PdfPCell { BorderWidth = 0F, UseAscender = true, UseDescender = true, Padding = 3 };
+            cell.AddElement(p4);
+            table.AddCell(cell);
+
+            cell = new PdfPCell { BorderWidth = 0F, UseAscender = true, UseDescender = true, Padding = 3 };
+            cell.AddElement(p2);
+            table.AddCell(cell);
+
+            cell = new PdfPCell { BorderWidth = 0F, UseAscender = true, UseDescender = true, Padding = 3 };
+            cell.AddElement(p5);
+            table.AddCell(cell);
+
+            cell = new PdfPCell { BorderWidth = 0F, UseAscender = true, UseDescender = true, Padding = 3 };
+            cell.AddElement(p3);
+            table.AddCell(cell);
+
+            cell = new PdfPCell { BorderWidth = 0F, UseAscender = true, UseDescender = true, Padding = 3 };
+            cell.AddElement(p6);
+            table.AddCell(cell);
+
+            return table;
+        }
+
+        private static PdfPTable NameAndPhoneNoInfo(db_Person clientPerson)
+        {
+            PdfPTable table = new PdfPTable(new PdfPTable(new float[] { 48, 132 }));
+            table.WidthPercentage = 100F;
+
+            Paragraph p1 = new Paragraph(new Chunk("Name : ", font10Bold));
+            p1.Alignment = Element.ALIGN_LEFT;
+
+            Paragraph p2 = new Paragraph(new Chunk("Ph. No. : ", font10Bold));
+            p2.Alignment = Element.ALIGN_LEFT;
+
+            Paragraph p3 = new Paragraph(new Chunk(clientPerson.FirstName + " " + clientPerson.LastName, font10));
+            p1.Alignment = Element.ALIGN_LEFT;
+
+            string phoneNumbers = clientPerson.PhoneNo1.Trim();
+            phoneNumbers += "," + clientPerson.PhoneNo2.Trim();
+            phoneNumbers += "," + clientPerson.MobileNo.Trim();
+
+            if (phoneNumbers.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries).Length == 0)
+            {
+                var client = clientPerson.db_Entity;
+                phoneNumbers = client.PhoneNo1.Trim();
+                phoneNumbers += "," + client.PhoneNo2.Trim();
+                phoneNumbers += "," + client.MobileNo.Trim();
+            }
+            var phones = phoneNumbers.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+            phoneNumbers = String.Join(Environment.NewLine, phones);
+            for (int i = 0; i <= 4 - phones.Length; i++)
+            {
+                phoneNumbers += Environment.NewLine;
+            }
+            Paragraph p4 = new Paragraph(new Chunk(phoneNumbers, font8));
+            p2.Alignment = Element.ALIGN_LEFT;
+
+            PdfPCell cell = new PdfPCell { BorderWidth = 0F, UseAscender = true, UseDescender = true, Padding = 3 };
+            cell.AddElement(p1);
+            table.AddCell(cell);
+
+            cell = new PdfPCell { BorderWidth = 0F, UseAscender = true, UseDescender = true, Padding = 3 };
+            cell.AddElement(p3);
+            table.AddCell(cell);
+
+            cell = new PdfPCell { BorderWidth = 0F, UseAscender = true, UseDescender = true, Padding = 3 };
+            cell.AddElement(p2);
+            table.AddCell(cell);
+
+            cell = new PdfPCell { BorderWidth = 0F, UseAscender = true, UseDescender = true, Padding = 3 };
+            cell.AddElement(p4);
+            table.AddCell(cell);
+
+            return table;
+        }
+        #endregion
+
+        #region Create Challan PDF
+
+        public static void CreateChallanPDF(db_Order order, db_Challan challan, db_ChallanDetail[] challanDetails)
+        {
+            Document doc = new Document(PageSize.A4, 10, 10, 30, 30);
+            MemoryStream PDFData = new MemoryStream();
+            //PdfWriter writer = PdfWriter.GetInstance(doc, new FileStream(HttpContext.Current.Request.PhysicalApplicationPath + "\\imgs\\pdf\\challan.pdf", FileMode.Create));
+            PdfWriter writer = PdfWriter.GetInstance(doc, PDFData);
+            HeaderFooter PageEventHandler = new HeaderFooter();
+
+            IEntityRepository iEntity = new EntityRepository();
+            var firm = iEntity.EntityByID(order.FirmID);
+            //PageEventHandler.Title = "Order Code : " + order.OrderCode + "  Challan No : " + challan.ChallanNumber.ToString();
+            PageEventHandler.Title = firm.Name.ToUpper() + " " + order.OrderCode + " Challan No : " + challan.ChallanNumber.ToString();
+            writer.PageEvent = PageEventHandler;
+            doc.Open();
+
+            PdfPTable mainTable = new PdfPTable(1);
+            mainTable.SplitLate = false;
+            mainTable.SplitRows = true;
+
+            mainTable.TotalWidth = 560F;
+            mainTable.LockedWidth = true;
+            mainTable.HorizontalAlignment = Element.ALIGN_CENTER;
+
+            #region Header Detail Cell
+            PdfPCell headerDetailCell = new PdfPCell { BorderWidth = 1F, BorderColor = Color.BLACK, HorizontalAlignment = Element.ALIGN_CENTER };
+            headerDetailCell.AddElement(CreateChallanHeaderDetails(order, challan));
+            mainTable.AddCell(headerDetailCell);
+            #endregion
+
+            #region BillingShippingAddress
+            PdfPCell billingShippingAddressCell = new PdfPCell { BorderWidth = 1F, BorderColor = Color.BLACK, HorizontalAlignment = Element.ALIGN_CENTER };
+            billingShippingAddressCell.AddElement(BillingShippingAddress(challan));
+            mainTable.AddCell(billingShippingAddressCell);
+            #endregion
+
+            #region BlankRow
+            PdfPCell blankCell = new PdfPCell { FixedHeight = 10F, BorderWidth = 1F, BorderColor = Color.BLACK, HorizontalAlignment = Element.ALIGN_CENTER };
+            blankCell.AddElement(new Chunk(" "));
+            mainTable.AddCell(blankCell);
+            #endregion
+
+            #region ChallanProductInfo
+            float productGridHeight = 340;
+            PdfPCell challanProductInfoCell = new PdfPCell { BorderWidth = 1F, BorderColor = Color.BLACK, HorizontalAlignment = Element.ALIGN_CENTER };
+            challanProductInfoCell.AddElement(ChallanProductInfo(challanDetails, productGridHeight));
+            mainTable.AddCell(challanProductInfoCell);
+            #endregion
+
+            #region BlankRow
+            blankCell = new PdfPCell { FixedHeight = 10F, BorderWidth = 1F, BorderColor = Color.BLACK, HorizontalAlignment = Element.ALIGN_CENTER };
+            blankCell.AddElement(new Chunk(" "));
+            mainTable.AddCell(blankCell);
+            #endregion
+
+
+            #region Receiver Signature
+            blankCell = new PdfPCell { BorderWidth = 1F, BorderColor = Color.BLACK, HorizontalAlignment = Element.ALIGN_CENTER };
+            blankCell.AddElement(ReceiverSignature(order, firm));
+            mainTable.AddCell(blankCell);
+            #endregion
+
+
+            doc.Add(mainTable);
+            doc.Close();
+            writer.Close();
+            //HttpContext.Current.Response.Redirect("~/imgs/pdf/challan.pdf");
+            HttpContext.Current.Response.PromptToSave(PDFData, string.Format("Challan_{0}.pdf", challan.ChallanNumber));
+        }
+
+        private static PdfPTable ReceiverSignature(db_Order order, db_Entity firm)
+        {
+            PdfPTable table = new PdfPTable(3);
+            table.WidthPercentage = 100F;
+            PdfPCell cell1 = new PdfPCell { BorderWidth = 0F, BorderWidthRight = 1F, PaddingLeft = 10, UseAscender = true, UseDescender = true, PaddingTop = 5F };
+            IEntityRepository iEntity = new EntityRepository();
+            var client = iEntity.EntityByID(order.ClientID);
+            Paragraph para = new Paragraph(new Chunk(client.Name + Environment.NewLine + Environment.NewLine + Environment.NewLine + Environment.NewLine + Environment.NewLine + "Receiver's Signature", font9));
+            para.Alignment = Element.ALIGN_LEFT;
+            cell1.AddElement(para);
+            table.AddCell(cell1);
+
+            cell1 = new PdfPCell { BorderWidth = 0F, BorderWidthRight = 1F, PaddingLeft = 10, UseAscender = true, UseDescender = true, PaddingTop = 5F };
+            //para = new Paragraph(new Chunk("Receiver's Name" + Environment.NewLine + Environment.NewLine + "Receiver's Contact no."
+            //    + Environment.NewLine + Environment.NewLine + "Challan Received Date:" + Environment.NewLine + "\"Same as challan date\"", boldFont10));
+            para = new Paragraph(new Chunk("Receiver's Name" + Environment.NewLine + Environment.NewLine + "Receiver's Contact no."
+                + Environment.NewLine + Environment.NewLine + "Challan Received Date:" + Environment.NewLine, font9));
+            para.Alignment = Element.ALIGN_LEFT;
+            cell1.AddElement(para);
+            table.AddCell(cell1);
+
+            cell1 = new PdfPCell { BorderWidth = 0F, PaddingLeft = 10, UseAscender = true, UseDescender = true, PaddingTop = 5F };
+            //para = new Paragraph(new Chunk("For The Message" + Environment.NewLine + Environment.NewLine + Environment.NewLine + Environment.NewLine + Environment.NewLine + "Authorized Signatory", font10));
+            para = new Paragraph(new Chunk("For " + firm.Name + Environment.NewLine + Environment.NewLine + Environment.NewLine + Environment.NewLine + Environment.NewLine + "Authorized Signatory", font9));
+            para.Alignment = Element.ALIGN_LEFT;
+            cell1.AddElement(para);
+            table.AddCell(cell1);
+            table.SplitLate = false;
+            table.SplitRows = false;
+            return table;
+        }
+
+        private static PdfPTable ChallanProductInfo(db_ChallanDetail[] challanDetails, float productGridHeight)
+        {
+            float width = 560F;
+            float[] relativeWidths = { 
+                                         (width / 100) * 6F, 
+                                         (width / 100) * 69F, 
+                                         (width / 100) * 12.5F, 
+                                         //(width / 100) * 12.5F, 
+                                         //(width / 100) * 12.5F, 
+                                         (width / 100) * 12.5F
+                                    };
+            PdfPTable table = new PdfPTable(relativeWidths);
+            table.WidthPercentage = 100F;
+
+            PdfPCell cell = new PdfPCell { FixedHeight = 26, BorderWidth = 0F, BorderWidthRight = 1F, BorderWidthBottom = 1F, UseAscender = true, UseDescender = true, Padding = 3 };
+            Paragraph para = new Paragraph(new Chunk("S. no. ", font10Bold));
+            para.Alignment = Element.ALIGN_CENTER;
+            cell.AddElement(para);
+            table.AddCell(cell);
+
+            cell = new PdfPCell { BorderWidth = 0F, BorderWidthRight = 1F, BorderWidthBottom = 1F, UseAscender = true, UseDescender = true, Padding = 3 };
+            para = new Paragraph(new Chunk("Product/Product Code", font10Bold));
+            para.Alignment = Element.ALIGN_CENTER;
+            cell.AddElement(para);
+            table.AddCell(cell);
+
+            cell = new PdfPCell { BorderWidth = 0F, BorderWidthRight = 1F, BorderWidthBottom = 1F, UseAscender = true, UseDescender = true, Padding = 3 };
+            para = new Paragraph(new Chunk("Quantity", font10Bold));
+            para.Alignment = Element.ALIGN_CENTER;
+            cell.AddElement(para);
+            table.AddCell(cell);
+
+            cell = new PdfPCell { BorderWidth = 0F, BorderWidthRight = 0F, BorderWidthBottom = 1F, UseAscender = true, UseDescender = true, Padding = 3 };
+            para = new Paragraph(new Chunk("Unit Price ", font10Bold));
+            para.Alignment = Element.ALIGN_CENTER;
+            cell.AddElement(para);
+            table.AddCell(cell);
+
+            //cell = new PdfPCell { BorderWidth = 0F, BorderWidthRight = 1F, BorderWidthBottom = 1F };
+            //para = new Paragraph(new Chunk("VAT", font10Bold));
+            //para.Alignment = Element.ALIGN_CENTER;
+            //cell.AddElement(para);
+            //table.AddCell(cell);
+
+            //cell = new PdfPCell { BorderWidth = 0F, BorderWidthRight = 0F, BorderWidthBottom = 1F };
+            //para = new Paragraph(new Chunk("Value", font10Bold));
+            //para.Alignment = Element.ALIGN_CENTER;
+            //cell.AddElement(para);
+            //table.AddCell(cell);
+
+            int count = 0;
+            foreach (var cd in challanDetails)
+            {
+                count++;
+                int pOIID = cd.db_OrderDetail.ProductID;
+                int billedQuantity = cd.ChallanedQuantity;
+                decimal unitPrice = cd.db_OrderDetail.UnitPrice;
+                decimal amountWithoutTax = billedQuantity * unitPrice;
+                decimal vat = cd.db_OrderDetail.Vat;
+                decimal vatAmount = (vat * amountWithoutTax) / 100;
+                decimal totalAmount = amountWithoutTax + vatAmount;
+                string productCode = cd.db_OrderDetail.db_Product.ProductCode;
+                string productCategory = cd.db_OrderDetail.db_Product.db_ProductCategory.ProductCategoryName;
+
+                cell = new PdfPCell { BorderWidth = 0F, BorderWidthRight = 1F, BorderWidthBottom = 1F, UseAscender = true, UseDescender = true, Padding = 3 };
+                para = new Paragraph(new Chunk(count.ToString(), font10Bold));
+                para.Alignment = Element.ALIGN_CENTER;
+                cell.AddElement(para);
+                table.AddCell(cell);
+
+                cell = new PdfPCell { BorderWidth = 0F, BorderWidthRight = 1F, BorderWidthBottom = 1F, UseAscender = true, UseDescender = true, Padding = 3 };
+                para = new Paragraph(new Chunk(productCategory, font10));
+                para.Alignment = Element.ALIGN_LEFT;
+                cell.AddElement(para);
+                para = new Paragraph(new Chunk(productCode, font8));
+                para.Alignment = Element.ALIGN_LEFT;
+                cell.AddElement(para);
+                table.AddCell(cell);
+
+                cell = new PdfPCell { BorderWidth = 0F, BorderWidthRight = 1F, BorderWidthBottom = 1F, UseAscender = true, UseDescender = true, Padding = 3 };
+                para = new Paragraph(new Chunk(billedQuantity.ToString(), font10));
+                para.Alignment = Element.ALIGN_CENTER;
+                cell.AddElement(para);
+                table.AddCell(cell);
+
+                cell = new PdfPCell { BorderWidth = 0F, BorderWidthRight = 0F, BorderWidthBottom = 1F, UseAscender = true, UseDescender = true, Padding = 3 };
+                para = new Paragraph(new Chunk(unitPrice.ToString("n2"), font10));
+                para.Alignment = Element.ALIGN_CENTER;
+                cell.AddElement(para);
+                table.AddCell(cell);
+
+                //cell = new PdfPCell { BorderWidth = 0F, BorderWidthRight = 1F, BorderWidthBottom = 1F };
+                //if (vatAmount > 0)
+                //    para = new Paragraph(new Chunk(vatAmount.ToString("n2") + Environment.NewLine + "(" + vat + "%)", font10));
+                //else
+                //    para = new Paragraph(new Chunk("0 (0%)", font10));
+                //para.Alignment = Element.ALIGN_CENTER;
+                //cell.AddElement(para);
+                //table.AddCell(cell);
+
+                //cell = new PdfPCell { BorderWidth = 0F, BorderWidthRight = 0F, BorderWidthBottom = 1F };
+                //para = new Paragraph(new Chunk("  ", font10));
+                //para.Alignment = Element.ALIGN_RIGHT;
+                //cell.AddElement(para);
+                //table.AddCell(cell);
+            }
+
+            float tableHeight = 0;
+            //tableHeight = table.Rows.Count * 54;
+            tableHeight = CalculatePdfPTableHeight(table, relativeWidths);
+            if (productGridHeight > tableHeight)
+            {
+                for (int i = 0; i < table.NumberOfColumns; i++)
+                {
+                    cell = new PdfPCell { FixedHeight = productGridHeight - tableHeight - 2, BorderWidth = 0, BorderWidthRight = 1F };
+                    if (i == table.NumberOfColumns - 1)
+                    {
+                        cell.BorderWidthRight = 0F;
+                    }
+                    cell.HorizontalAlignment = Element.ALIGN_CENTER;
+                    Paragraph px = new Paragraph(new Chunk(Environment.NewLine, font10));
+                    px.Alignment = Element.ALIGN_LEFT;
+                    cell.AddElement(px);
+                    table.AddCell(cell);
+                }
+            }
+            return table;
+        }
+
+        private static PdfPTable BillingShippingAddress(db_Challan challan)
+        {
+            float width = 560F;
+            float[] relativeWidths = { 
+                                         (width / 100) * 12.5F, 
+                                         (width / 100) * 37.5F, 
+                                         (width / 100) * 12.5F, 
+                                         (width / 100) * 12.5F, 
+                                         (width / 100) * 12.5F, 
+                                         (width / 100) * 12.5F
+                                    };
+            PdfPTable table = new PdfPTable(relativeWidths);
+            table.WidthPercentage = 100F;
+
+            PdfPCell cell1 = new PdfPCell { FixedHeight = 100, Colspan = 2, BorderWidth = 0F, BorderWidthRight = 1F, UseDescender = true, UseAscender = true, Padding = 3, PaddingLeft = 25 };
+            Paragraph paraLabel = new Paragraph(new Chunk("In Favour of : ", font10Bold));
+            paraLabel.Alignment = Element.ALIGN_LEFT;
+            Paragraph paraName = new Paragraph(new Chunk(challan.InFavourOf, font10));
+            paraName.Alignment = Element.ALIGN_LEFT;
+            Paragraph paraAdd = new Paragraph(new Chunk(challan.InFavourOfAdd, font10));
+            paraAdd.Alignment = Element.ALIGN_LEFT;
+            cell1.AddElement(paraLabel);
+            cell1.AddElement(paraName);
+            cell1.AddElement(paraAdd);
+            table.AddCell(cell1);
+
+            cell1 = new PdfPCell { Colspan = 4, BorderWidth = 0F, UseDescender = true, UseAscender = true, Padding = 3, PaddingLeft = 25 };
+            paraLabel = new Paragraph(new Chunk("Ship To : ", font10Bold));
+            paraLabel.Alignment = Element.ALIGN_LEFT;
+            paraName = new Paragraph(new Chunk(challan.ShipTo, font10));
+            paraName.Alignment = Element.ALIGN_LEFT;
+            paraAdd = new Paragraph(new Chunk(challan.ShipToAdd, font10));
+            paraAdd.Alignment = Element.ALIGN_LEFT;
+            cell1.AddElement(paraLabel);
+            cell1.AddElement(paraName);
+            cell1.AddElement(paraAdd);
+            table.AddCell(cell1);
+
+            return table;
+        }
+
+        private static PdfPTable CreateChallanHeaderDetails(db_Order order, db_Challan challan)
+        {
+            float width = 560F;
+            float[] relativeWidths = { 
+                                         (width / 100) * 12.5F, 
+                                         (width / 100) * 37.5F, 
+                                         (width / 100) * 12.5F, 
+                                         (width / 100) * 12.5F, 
+                                         (width / 100) * 12.5F, 
+                                         (width / 100) * 12.5F
+                                    };
+            PdfPTable table = new PdfPTable(relativeWidths);
+            table.WidthPercentage = 100F;
+
+
+            PdfPCell headerCell = new PdfPCell { Colspan = 6, BorderWidth = 0F, BorderWidthBottom = 1F, BorderColor = Color.BLACK, HorizontalAlignment = Element.ALIGN_CENTER, UseAscender = true, UseDescender = true, Padding = 6 };
+            Paragraph headerPara = new Paragraph(new Chunk("Challan", headerFont));
+            headerPara.Alignment = Element.ALIGN_CENTER;
+            headerCell.AddElement(headerPara);
+            table.AddCell(headerCell);
+
+            //Paragraph para = new Paragraph(new Chunk("Name : " + Environment.NewLine + Environment.NewLine + Environment.NewLine + Environment.NewLine + Environment.NewLine + Environment.NewLine + Environment.NewLine + Environment.NewLine + Environment.NewLine, font10Bold));
+            //para.Alignment = Element.ALIGN_LEFT;
+
+            Image imgLogo = Image.GetInstance(HttpContext.Current.Server.MapPath("~/imgs/pdf/logo.png"));
+            IEntityRepository iEntity = new EntityRepository();
+            var firm = iEntity.EntityByID(order.FirmID);
+            switch (firm.Name.Replace(" ", "").ToLower())
+            {
+                case "themessage":
+                    imgLogo = Image.GetInstance(HttpContext.Current.Server.MapPath("~/imgs/pdf/themessage.png"));
+                    break;
+                case "anubandh":
+                    imgLogo = Image.GetInstance(HttpContext.Current.Server.MapPath("~/imgs/pdf/anubandh.jpg"));
+                    break;
+                case "hariali":
+                    imgLogo = Image.GetInstance(HttpContext.Current.Server.MapPath("~/imgs/pdf/hariali.png"));
+                    break;
+                case "collageindia":
+                    imgLogo = Image.GetInstance(HttpContext.Current.Server.MapPath("~/imgs/pdf/collageindia.png"));
+                    break;
+            }
+
+            PdfPCell cell1 = new PdfPCell { Rowspan = 4, Colspan = 2, BorderWidth = 0F, BorderWidthRight = 1F, UseAscender = true, UseDescender = true, Padding = 6 };
+            cell1.AddElement(imgLogo);
+            table.AddCell(cell1);
+
+            PdfPCell cell2 = new PdfPCell { BorderWidth = 0F, Colspan = 2, BorderWidthRight = 1F, BorderWidthBottom = 1F, UseAscender = true, UseDescender = true, Padding = 8 };
+            Paragraph para = new Paragraph(new Chunk("Challan no.: " + Environment.NewLine + challan.ChallanNumber, font10Bold));
+            para.Alignment = Element.ALIGN_CENTER;
+            cell2.AddElement(para);
+            table.AddCell(cell2);
+
+            PdfPCell cell3 = new PdfPCell { BorderWidth = 0F, Colspan = 2, BorderWidthRight = 0F, BorderWidthBottom = 1F, UseAscender = true, UseDescender = true, Padding = 8 };
+            para = new Paragraph(new Chunk("Challan Date.: " + Environment.NewLine + challan.ChallanDate.ToString("dd/MMM/yyyy"), font10Bold));
+            para.Alignment = Element.ALIGN_CENTER;
+            cell3.AddElement(para);
+            table.AddCell(cell3);
+
+            PdfPCell cellB = new PdfPCell { BorderWidth = 0F, BorderWidthRight = 1F, UseAscender = true, UseDescender = true, Padding = 6 };
+            table.AddCell(cellB);
+
+            PdfPCell cell4 = new PdfPCell { BorderWidth = 0F, Colspan = 2, BorderWidthRight = 1F, BorderWidthBottom = 1F, UseAscender = true, UseDescender = true, Padding = 8 };
+            para = new Paragraph(new Chunk("Order Code.: " + Environment.NewLine + challan.OrderCode, font10Bold));
+            para.Alignment = Element.ALIGN_CENTER;
+            cell4.AddElement(para);
+            table.AddCell(cell4);
+
+            PdfPCell cell5 = new PdfPCell { BorderWidth = 0F, Colspan = 2, BorderWidthRight = 0F, BorderWidthBottom = 1F, UseAscender = true, UseDescender = true, Padding = 8 };
+            para = new Paragraph(new Chunk("Order Date: " + Environment.NewLine + order.OrderDate.ToString("dd/MMM/yyyy"), font10Bold));
+            para.Alignment = Element.ALIGN_CENTER;
+            cell5.AddElement(para);
+            table.AddCell(cell5);
+
+            cellB = new PdfPCell { BorderWidth = 0F, BorderWidthRight = 1F, UseAscender = true, UseDescender = true, Padding = 6 };
+            table.AddCell(cellB);
+
+            PdfPCell cell6 = new PdfPCell { BorderWidth = 0F, Colspan = 2, BorderWidthRight = 1F, BorderWidthBottom = 1F, UseAscender = true, UseDescender = true, Padding = 8 };
+            para = new Paragraph(new Chunk("Mode Of Dispatch: " + Environment.NewLine + challan.ModeOfDispatch, font10Bold));
+            para.Alignment = Element.ALIGN_CENTER;
+            cell6.AddElement(para);
+            table.AddCell(cell6);
+
+            PdfPCell cell7 = new PdfPCell { BorderWidth = 0F, Colspan = 2, BorderWidthRight = 0F, BorderWidthBottom = 1F, UseAscender = true, UseDescender = true, Padding = 8 };
+            para = new Paragraph(new Chunk("Dispatch Document No.:" + Environment.NewLine + challan.DispatchDocNo, font10Bold));
+            para.Alignment = Element.ALIGN_CENTER;
+            cell7.AddElement(para);
+            table.AddCell(cell7);
+
+            cellB = new PdfPCell { BorderWidth = 0F, BorderWidthRight = 1F, UseAscender = true, UseDescender = true, Padding = 6 };
+            table.AddCell(cellB);
+
+            cell1 = new PdfPCell { BorderWidth = 0F, Colspan = 2, UseAscender = true, UseDescender = true, Padding = 6, PaddingTop = 10 };
+            para = new Paragraph(new Chunk("P. O. No.: ", font10Bold));
+            para.Alignment = Element.ALIGN_CENTER;
+            cell1.AddElement(para);
+            table.AddCell(cell1);
+
+            cell1 = new PdfPCell { BorderWidth = 0F, Colspan = 2, UseAscender = true, UseDescender = true, Padding = 6, PaddingTop = 10 };
+            para = new Paragraph(new Chunk(order.PurchaseOrderNo, font10Bold));
+            para.Alignment = Element.ALIGN_CENTER;
+            cell1.AddElement(para);
+            table.AddCell(cell1);
+
+            return table;
+        }
+
+        #endregion
+
+        #region Create Bill PDF
+
+        public static void CreateBillPDF(db_Bill bill, db_BillDetail[] billDetails)
+        {
+            Document doc = new Document(PageSize.A4, 10, 10, 30, 30);
+            MemoryStream PDFData = new MemoryStream();
+            //PdfWriter writer = PdfWriter.GetInstance(doc, new FileStream(HttpContext.Current.Request.PhysicalApplicationPath + "\\imgs\\pdf\\bill.pdf", FileMode.Create));
+            PdfWriter writer = PdfWriter.GetInstance(doc, PDFData);
+            HeaderFooter PageEventHandler = new HeaderFooter();
+            IOrderRepository iOrder = new OrderRepository();
+            IEntityRepository iEntity = new EntityRepository();
+            var firm = iEntity.EntityByID(bill.FirmID);
+
+            //PageEventHandler.Title = "Order Code : " + bill.OrderCode + "  Bill No. : " + bill.BillNumber.ToString();
+            PageEventHandler.Title = firm.Name.ToUpper() + " " + bill.OrderCode + "  Bill No. : " + bill.BillNumber.ToString();
+            writer.PageEvent = PageEventHandler;
+            doc.Open();
+
+            PdfPTable mainTable = new PdfPTable(1);
+            mainTable.SplitLate = false;
+            mainTable.SplitRows = true;
+
+            mainTable.TotalWidth = 560F;
+            mainTable.LockedWidth = true;
+            mainTable.HorizontalAlignment = Element.ALIGN_CENTER;
+
+            
+            #region Header Detail Cell
+            PdfPCell headerDetailCell = new PdfPCell { BorderWidth = 1F, BorderColor = Color.BLACK, HorizontalAlignment = Element.ALIGN_CENTER };
+            headerDetailCell.AddElement(CreateBillHeaderDetails(bill, firm.Name));
+            mainTable.AddCell(headerDetailCell);
+            #endregion
+
+            #region ClientInformation
+            PdfPCell clientInformationCell = new PdfPCell { BorderWidth = 1F, BorderColor = Color.BLACK, HorizontalAlignment = Element.ALIGN_CENTER };
+            clientInformationCell.AddElement(ClientInformation(bill));
+            mainTable.AddCell(clientInformationCell);
+            #endregion
+
+            //#region BlankRow
+            //PdfPCell blankCell = new PdfPCell { BorderWidth = 1F, BorderColor = Color.BLACK, HorizontalAlignment = Element.ALIGN_CENTER };
+            //blankCell.AddElement(new Chunk(" "));
+            //mainTable.AddCell(blankCell);
+            //#endregion
+
+            #region BillProductInfo
+            PdfPCell billProductInfoCell = new PdfPCell { BorderWidth = 1F, BorderColor = Color.BLACK, HorizontalAlignment = Element.ALIGN_CENTER };
+            billProductInfoCell.AddElement(BillProductInfo(bill, billDetails));
+            mainTable.AddCell(billProductInfoCell);
+            #endregion
+
+            #region Receiver Signature
+            PdfPCell cell = new PdfPCell { PaddingRight = 20, PaddingBottom = 10, BorderWidth = 1F, BorderColor = Color.BLACK, HorizontalAlignment = Element.ALIGN_CENTER };
+            Paragraph para = new Paragraph(new Chunk(Environment.NewLine + "For " + firm.Name + Environment.NewLine + Environment.NewLine
+                + "Authorized Signatory", font10Bold));
+            para.Alignment = Element.ALIGN_RIGHT;
+            cell.AddElement(para);
+            mainTable.AddCell(cell);
+            #endregion
+
+
+            doc.Add(mainTable);
+            doc.Close();
+            writer.Close();
+            //HttpContext.Current.Response.Redirect("~/imgs/pdf/bill.pdf");
+            HttpContext.Current.Response.PromptToSave(PDFData, string.Format("Bill_{0}.pdf", bill.BillNumber));
+        }
+
+        private static PdfPTable BillProductInfo(db_Bill bill, db_BillDetail[] billDetails)
+        {
+            float width = 560F;
+            float[] relativeWidths = { 
+                                         (width / 100) * 6F, 
+                                         (width / 100) * 44F, 
+                                         (width / 100) * 10F, 
+                                         (width / 100) * 10F, 
+                                         (width / 100) * 10F, 
+                                         (width / 100) * 10F,
+                                         (width / 100) * 10F
+                                    };
+            PdfPTable table = new PdfPTable(relativeWidths);
+            table.WidthPercentage = 100F;
+
+            PdfPCell cell = new PdfPCell { BorderWidth = 0F, BorderWidthRight = 1F, BorderWidthBottom = 1F, UseDescender = true, UseAscender = true, Padding = 3 };
+            Paragraph para = new Paragraph(new Chunk("S. no. ", font10Bold));
+            para.Alignment = Element.ALIGN_CENTER;
+            cell.AddElement(para);
+            table.AddCell(cell);
+
+            cell = new PdfPCell { BorderWidth = 0F, BorderWidthRight = 1F, BorderWidthBottom = 1F, UseDescender = true, UseAscender = true, Padding = 3 };
+            para = new Paragraph(new Chunk("Product/Product Code", font10Bold));
+            para.Alignment = Element.ALIGN_CENTER;
+            cell.AddElement(para);
+            table.AddCell(cell);
+
+            cell = new PdfPCell { BorderWidth = 0F, BorderWidthRight = 1F, BorderWidthBottom = 1F, UseDescender = true, UseAscender = true, Padding = 3 };
+            para = new Paragraph(new Chunk("Quantity", font10Bold));
+            para.Alignment = Element.ALIGN_CENTER;
+            cell.AddElement(para);
+            table.AddCell(cell);
+
+            cell = new PdfPCell { BorderWidth = 0F, BorderWidthRight = 1F, BorderWidthBottom = 1F, UseDescender = true, UseAscender = true, Padding = 3 };
+            para = new Paragraph(new Chunk("Unit Price ", font10Bold));
+            para.Alignment = Element.ALIGN_CENTER;
+            cell.AddElement(para);
+            table.AddCell(cell);
+
+            cell = new PdfPCell { BorderWidth = 0F, BorderWidthRight = 1F, BorderWidthBottom = 1F, UseDescender = true, UseAscender = true, Padding = 3 };
+            para = new Paragraph(new Chunk("Amount ", font10Bold));
+            para.Alignment = Element.ALIGN_CENTER;
+            cell.AddElement(para);
+            table.AddCell(cell);
+
+            cell = new PdfPCell { BorderWidth = 0F, BorderWidthRight = 1F, BorderWidthBottom = 1F, UseDescender = true, UseAscender = true, Padding = 3 };
+            para = new Paragraph(new Chunk("VAT/CST", font10Bold));
+            para.Alignment = Element.ALIGN_CENTER;
+            cell.AddElement(para);
+            table.AddCell(cell);
+
+            cell = new PdfPCell { BorderWidth = 0F, BorderWidthRight = 0F, BorderWidthBottom = 1F, UseDescender = true, UseAscender = true, Padding = 3 };
+            para = new Paragraph(new Chunk("Value", font10Bold));
+            para.Alignment = Element.ALIGN_CENTER;
+            cell.AddElement(para);
+            table.AddCell(cell);
+
+            int count = 0;
+            decimal _totalAmount = 0m;
+
+            foreach (var cd in billDetails)
+            {
+                count++;
+                int pOIID = cd.db_OrderDetail.ProductID;
+                int billedQuantity = cd.BilledQuantity;
+                decimal unitPrice = cd.db_OrderDetail.UnitPrice;
+                decimal amountWithoutTax = billedQuantity * unitPrice;
+                decimal vat = cd.db_OrderDetail.Vat;
+                decimal vatAmount = (vat * amountWithoutTax) / 100;
+                decimal totalAmount = amountWithoutTax + vatAmount;
+                string productCode = cd.db_OrderDetail.db_Product.ProductCode;
+                string Description = cd.db_OrderDetail.db_Product.Description;
+                string productCategory = cd.db_OrderDetail.db_Product.db_ProductCategory.ProductCategoryName;
+
+                _totalAmount += totalAmount;
+
+                cell = new PdfPCell { BorderWidth = 0F, BorderWidthRight = 1F, BorderWidthBottom = 1F, UseDescender = true, UseAscender = true, Padding = 3 };
+                para = new Paragraph(new Chunk(count.ToString(), font10Bold));
+                para.Alignment = Element.ALIGN_CENTER;
+                cell.AddElement(para);
+                table.AddCell(cell);
+
+                cell = new PdfPCell { BorderWidth = 0F, BorderWidthRight = 1F, BorderWidthBottom = 1F, UseDescender = true, UseAscender = true, Padding = 3 };
+                para = new Paragraph(new Chunk(productCategory + Description , font10));
+                para.Alignment = Element.ALIGN_LEFT;
+                cell.AddElement(para);
+
+                //para = new Paragraph(new Chunk(Description, font10));
+                //para.Alignment = Element.ALIGN_LEFT;
+                //cell.AddElement(para);
+
+                para = new Paragraph(new Chunk(productCode, font8));
+                para.Alignment = Element.ALIGN_LEFT;
+                cell.AddElement(para);
+                table.AddCell(cell);
+
+                cell = new PdfPCell { BorderWidth = 0F, BorderWidthRight = 1F, BorderWidthBottom = 1F, UseDescender = true, UseAscender = true, Padding = 3 };
+                para = new Paragraph(new Chunk(billedQuantity.ToString(), font10));
+                para.Alignment = Element.ALIGN_CENTER;
+                cell.AddElement(para);
+                table.AddCell(cell);
+
+                cell = new PdfPCell { BorderWidth = 0F, BorderWidthRight = 1F, BorderWidthBottom = 1F, UseDescender = true, UseAscender = true, Padding = 3 };
+                para = new Paragraph(new Chunk(unitPrice.ToString("n2"), font10));
+                para.Alignment = Element.ALIGN_CENTER;
+                cell.AddElement(para);
+                table.AddCell(cell);
+
+                cell = new PdfPCell { BorderWidth = 0F, BorderWidthRight = 1F, BorderWidthBottom = 1F, UseDescender = true, UseAscender = true, Padding = 3 };
+                para = new Paragraph(new Chunk(amountWithoutTax.ToString("n2"), font10));
+                para.Alignment = Element.ALIGN_CENTER;
+                cell.AddElement(para);
+                table.AddCell(cell);
+
+                cell = new PdfPCell { BorderWidth = 0F, BorderWidthRight = 1F, BorderWidthBottom = 1F, UseDescender = true, UseAscender = true, Padding = 3 };
+                if (vatAmount > 0)
+                    para = new Paragraph(new Chunk(vatAmount.ToString("n2") + Environment.NewLine + "(" + vat + "%)", font10));
+                else
+                    para = new Paragraph(new Chunk("0 (0%)", font10));
+                para.Alignment = Element.ALIGN_CENTER;
+                cell.AddElement(para);
+                table.AddCell(cell);
+
+                cell = new PdfPCell { BorderWidth = 0F, BorderWidthRight = 0F, BorderWidthBottom = 1F, UseDescender = true, UseAscender = true, Padding = 3 };
+                para = new Paragraph(new Chunk(totalAmount.ToString("n2"), font10));
+                para.Alignment = Element.ALIGN_RIGHT;
+                cell.AddElement(para);
+                table.AddCell(cell);
+            }
+
+            float tableHeight = 0;
+            //tableHeight = table.Rows.Count * 54;
+            tableHeight = CalculatePdfPTableHeight(table, relativeWidths);
+
+            for (int i = 0; i < 7; i++)
+            {
+                cell = new PdfPCell { FixedHeight = 310 - tableHeight, BorderWidth = 0, BorderWidthRight = 1F };
+                if (i == 6)
+                {
+                    cell.BorderWidthRight = 0F;
+                }
+                cell.HorizontalAlignment = Element.ALIGN_CENTER;
+                Paragraph px = new Paragraph(new Chunk(Environment.NewLine, font10));
+                px.Alignment = Element.ALIGN_LEFT;
+                cell.AddElement(px);
+                table.AddCell(cell);
+            }
+
+
+            cell = new PdfPCell { BorderWidth = 0F, BorderWidthRight = 1F, BorderWidthBottom = 1F, BorderWidthTop = 1F };
+            para = new Paragraph(new Chunk(" ", font10Bold));
+            para.Alignment = Element.ALIGN_LEFT;
+            cell.AddElement(para);
+            table.AddCell(cell);
+
+            cell = new PdfPCell { Colspan = 5, BorderWidth = 0F, BorderWidthRight = 1F, BorderWidthBottom = 1F, PaddingBottom = 5, BorderWidthTop = 1F };
+            para = new Paragraph(new Chunk("Total", font10));
+            para.Alignment = Element.ALIGN_LEFT;
+            cell.AddElement(para);
+            table.AddCell(cell);
+
+            cell = new PdfPCell { BorderWidth = 0F, BorderWidthRight = 0F, BorderWidthBottom = 1F, BorderWidthTop = 1F };
+            para = new Paragraph(new Chunk(_totalAmount.ToString("n2"), font10));
+            para.Alignment = Element.ALIGN_RIGHT;
+            cell.AddElement(para);
+            table.AddCell(cell);
+
+            cell = new PdfPCell { FixedHeight = 25, BorderWidth = 0F, BorderWidthRight = 1F, BorderWidthBottom = 1F, BorderWidthTop = 0F };
+            para = new Paragraph(new Chunk(" ", font10Bold));
+            para.Alignment = Element.ALIGN_LEFT;
+            cell.AddElement(para);
+            table.AddCell(cell);
+
+            cell = new PdfPCell { Colspan = 5, BorderWidth = 0F, BorderWidthRight = 1F, BorderWidthBottom = 1F, PaddingBottom = 5, BorderWidthTop = 0F };
+            para = new Paragraph(new Chunk("Packaging & Forwarding", font10));
+            para.Alignment = Element.ALIGN_LEFT;
+            cell.AddElement(para);
+            table.AddCell(cell);
+
+            cell = new PdfPCell { BorderWidth = 0F, BorderWidthRight = 0F, BorderWidthBottom = 1F, BorderWidthTop = 0F };
+            para = new Paragraph(new Chunk(bill.PackagingForwardingAmount.ToString("n2"), font10));
+            para.Alignment = Element.ALIGN_RIGHT;
+            cell.AddElement(para);
+            table.AddCell(cell);
+
+            //printing charges
+
+            //cell = new PdfPCell { FixedHeight = 25, BorderWidth = 0F, BorderWidthRight = 1F, BorderWidthBottom = 1F, BorderWidthTop = 0F };
+            //para = new Paragraph(new Chunk(" ", font10Bold));
+            //para.Alignment = Element.ALIGN_LEFT;
+            //cell.AddElement(para);
+            //table.AddCell(cell);
+
+            //cell = new PdfPCell { Colspan = 5, BorderWidth = 0F, BorderWidthRight = 1F, BorderWidthBottom = 1F, PaddingBottom = 5, BorderWidthTop = 0F };
+            //para = new Paragraph(new Chunk("Printing Charges(If Any)", font10));
+            //para.Alignment = Element.ALIGN_LEFT;
+            //cell.AddElement(para);
+            //table.AddCell(cell);
+
+            //cell = new PdfPCell { BorderWidth = 0F, BorderWidthRight = 0F, BorderWidthBottom = 1F, BorderWidthTop = 0F };
+            //para = new Paragraph(new Chunk(bill.PackagingForwardingAmount.ToString("n2"), font10));
+            //para.Alignment = Element.ALIGN_RIGHT;
+            //cell.AddElement(para);
+            //table.AddCell(cell);
+
+            //printing charges
+
+            cell = new PdfPCell { FixedHeight = 25, BorderWidth = 0F, BorderWidthRight = 1F, BorderWidthBottom = 0F, BorderWidthTop = 0F };
+            para = new Paragraph(new Chunk(" ", font10Bold));
+            para.Alignment = Element.ALIGN_LEFT;
+            cell.AddElement(para);
+            table.AddCell(cell);
+
+            cell = new PdfPCell { Colspan = 5, BorderWidth = 0F, BorderWidthRight = 1F, BorderWidthBottom = 0F, PaddingBottom = 5, BorderWidthTop = 0F };
+            para = new Paragraph(new Chunk("Grand Total", font10Bold));
+            para.Alignment = Element.ALIGN_LEFT;
+            cell.AddElement(para);
+            table.AddCell(cell);
+
+            cell = new PdfPCell { BorderWidth = 0F, BorderWidthRight = 0F, BorderWidthBottom = 0F, BorderWidthTop = 0F };
+            para = new Paragraph(new Chunk(bill.BillAmount.ToString("n2"), font10Bold));
+            para.Alignment = Element.ALIGN_RIGHT;
+            cell.AddElement(para);
+            table.AddCell(cell);
+
+            cell = new PdfPCell { Colspan = 7, BorderWidth = 0F, BorderWidthTop = 1F, PaddingLeft = 35, PaddingBottom = 5 };
+            para = new Paragraph(new Chunk("Amount in words:" + Environment.NewLine + Common.AmountInWords(bill.BillAmount), font10Bold));
+            para.Alignment = Element.ALIGN_LEFT;
+            cell.AddElement(para);
+            table.AddCell(cell);
+
+            return table;
+        }
+
+        private static PdfPTable ClientInformation(db_Bill bill)
+        {
+            float width = 560F;
+            float[] relativeWidths = { 
+                                         (width / 100) * 12.5F, 
+                                         (width / 100) * 37.5F, 
+                                         (width / 100) * 10F,
+                                         (width / 100) * 10F,
+                                         (width / 100) * 10F, 
+                                         (width / 100) * 10F,
+                                         (width / 100) * 10F
+                                    };
+            PdfPTable table = new PdfPTable(relativeWidths);
+            table.WidthPercentage = 100F;
+
+            PdfPCell cell1 = new PdfPCell { Colspan = 2, BorderWidth = 0F, BorderWidthRight = 1F, UseDescender = true, UseAscender = true, Padding = 3, PaddingLeft = 25 };
+            Paragraph para = new Paragraph(new Chunk("In Favour of : ", font10Bold));
+            para.Alignment = Element.ALIGN_LEFT;
+            cell1.AddElement(para);
+            para = new Paragraph(new Chunk(bill.InFavourOf, font10));
+            para.Alignment = Element.ALIGN_LEFT;
+            cell1.AddElement(para);
+            para = new Paragraph(new Chunk(bill.InFavourOfAdd, font8));
+            para.Alignment = Element.ALIGN_LEFT;
+            cell1.AddElement(para);
+
+            IEntityRepository iEntity = new EntityRepository();
+            IOrderRepository iOrder = new OrderRepository();
+            ISupplierRepository iSupplier = new SupplierRepository();
+
+            var order = iOrder.OrderByOrderNo(bill.OrderNumber, bill.FirmID, bill.YearCode);
+            var entity = iEntity.EntityByID(order.ClientID);
+
+            var vendorInfos = iSupplier.SupplierCodeBySupplierID(entity.ID);
+            string vendorCode = "";
+            if (vendorInfos.Length > 0)
+            {
+                vendorCode = vendorInfos[0].SupplierCode;
+            }
+            Paragraph paraTin = new Paragraph(new Chunk("TIN No.: ", font10Bold));
+            paraTin.SpacingBefore = 10;
+            cell1.AddElement(paraTin);
+            if (entity != null)
+                cell1.AddElement(new Chunk(entity.TinNo, font8));
+            table.AddCell(cell1);
+
+            //cell1 = new PdfPCell { Colspan = 4, BorderWidth = 0F, UseDescender = true, UseAscender = true, Padding = 3, PaddingLeft = 25 };
+            //para = new Paragraph(new Chunk("Vendor Code: ", font10Bold));
+            //para.Alignment = Element.ALIGN_LEFT;
+            //cell1.AddElement(para);
+
+            //para = new Paragraph(new Chunk(vendorCode + Environment.NewLine + Environment.NewLine, font10));
+            //para.Alignment = Element.ALIGN_LEFT;
+            //cell1.AddElement(para);
+
+            //para = new Paragraph(new Chunk("P. O. No.: ", font10Bold));
+            //para.Alignment = Element.ALIGN_LEFT;
+            //cell1.AddElement(para);
+            //para = new Paragraph(new Chunk(order.PurchaseOrderNo, font10));
+            //para.Alignment = Element.ALIGN_LEFT;
+            //cell1.AddElement(para);
+            //table.AddCell(cell1);
+
+            //Paragraph paraLabel = new Paragraph(new Chunk("In Favour of : ", font10Bold));
+            //paraLabel.Alignment = Element.ALIGN_LEFT;
+            //Paragraph paraName = new Paragraph(new Chunk(challan.InFavourOf, font10));
+            //paraName.Alignment = Element.ALIGN_LEFT;
+            //Paragraph paraAdd = new Paragraph(new Chunk(challan.InFavourOfAdd, font10));
+            //paraAdd.Alignment = Element.ALIGN_LEFT;
+            //cell1.AddElement(paraLabel);
+            //cell1.AddElement(paraName);
+            //cell1.AddElement(paraAdd);
+            //table.AddCell(cell1);
+
+            cell1 = new PdfPCell { Colspan = 5, BorderWidth = 0F, UseDescender = true, UseAscender = true, Padding = 3, PaddingLeft = 25 };
+            Paragraph paraLabel = new Paragraph(new Chunk("Ship To : ", font10Bold));
+            paraLabel.Alignment = Element.ALIGN_LEFT;
+            Paragraph paraName = new Paragraph(new Chunk(bill.InFavourOf, font10));
+            paraName.Alignment = Element.ALIGN_LEFT;
+            Paragraph paraAdd = new Paragraph(new Chunk(bill.InFavourOfAdd, font10));
+            paraAdd.Alignment = Element.ALIGN_LEFT;
+            cell1.AddElement(paraLabel);
+            cell1.AddElement(paraName);
+            cell1.AddElement(paraAdd);
+            table.AddCell(cell1);
+
+            return table;
+        }
+
+        private static PdfPTable CreateBillHeaderDetails(db_Bill bill, string firmName)
+        {
+            float width = 560F;
+            float[] relativeWidths = { 
+                                         (width / 100) * 12.5F, 
+                                         (width / 100) * 37.5F, 
+                                         (width / 100) * 10F, 
+                                         (width / 100) * 10F,
+                                         (width / 100) * 10F, 
+                                         (width / 100) * 10F,
+                                         (width / 100) * 10F
+                                    };
+            IOrderRepository iOrder = new OrderRepository();
+            ISupplierRepository iSupplier = new SupplierRepository();
+            IEntityRepository iEntity = new EntityRepository();
+
+            var order = iOrder.OrderByOrderNo(bill.OrderNumber, bill.FirmID, bill.YearCode);
+            var entity = iEntity.EntityByID(order.ClientID);
+
+            var vendorInfos = iSupplier.SupplierCodeBySupplierID(entity.ID);
+            string vendorCode = "";
+            if (vendorInfos.Length > 0)
+            {
+                vendorCode = vendorInfos[0].SupplierCode;
+            }
+
+            PdfPTable table = new PdfPTable(relativeWidths);
+            table.WidthPercentage = 100F;
+
+
+            PdfPCell headerCell = new PdfPCell { Colspan = 7, BorderWidth = 0F, BorderWidthBottom = 1F, BorderColor = Color.BLACK, HorizontalAlignment = Element.ALIGN_CENTER, UseAscender = true, UseDescender = true, Padding = 6 };
+            Paragraph headerPara = new Paragraph(new Chunk("INVOICE", headerFont));
+            headerPara.Alignment = Element.ALIGN_CENTER;
+            headerCell.AddElement(headerPara);
+            table.AddCell(headerCell);
+
+            Image imgLogo = Image.GetInstance(HttpContext.Current.Server.MapPath("~/imgs/pdf/logo.png"));
+            switch (firmName.Replace(" ", "").ToLower())
+            {
+                case "themessage":
+                    imgLogo = Image.GetInstance(HttpContext.Current.Server.MapPath("~/imgs/pdf/themessage.png"));
+                    break;
+                case "anubandh":
+                    imgLogo = Image.GetInstance(HttpContext.Current.Server.MapPath("~/imgs/pdf/anubandh.jpg"));
+                    break;
+                case "hariali":
+                    imgLogo = Image.GetInstance(HttpContext.Current.Server.MapPath("~/imgs/pdf/hariali.png"));
+                    break;
+                case "collageindia":
+                    imgLogo = Image.GetInstance(HttpContext.Current.Server.MapPath("~/imgs/pdf/collageindia.png"));
+                    break;
+            }
+            PdfPCell cell1 = new PdfPCell { Rowspan = 4, Colspan = 2, BorderWidth = 0F, BorderWidthRight = 1F };
+            cell1.AddElement(imgLogo);
+            table.AddCell(cell1);
+
+            PdfPCell cell2 = new PdfPCell { FixedHeight = 26, BorderWidth = 0F, Colspan = 3, BorderWidthRight = 1F, BorderWidthBottom = 1F, UseAscender = true, UseDescender = true, PaddingTop = 3F };
+            Paragraph para = new Paragraph(new Chunk("Invoice no.: " + Environment.NewLine + bill.BillNumber, font8bold));
+            para.Alignment = Element.ALIGN_CENTER;
+            cell2.AddElement(para);
+            table.AddCell(cell2);
+
+            PdfPCell cell3 = new PdfPCell { FixedHeight = 26, BorderWidth = 0F, Colspan = 2, BorderWidthRight = 0F, BorderWidthBottom = 1F, UseAscender = true, UseDescender = true, PaddingTop = 3F };
+            para = new Paragraph(new Chunk("Invoice Date: " + Environment.NewLine + bill.BillDate.ToString("dd/MMM/yyyy"), font8bold));
+            para.Alignment = Element.ALIGN_CENTER;
+            cell3.AddElement(para);
+            table.AddCell(cell3);
+
+            PdfPCell cellB = new PdfPCell { FixedHeight = 26, BorderWidth = 0F, BorderWidthRight = 1F, UseAscender = true, UseDescender = true, PaddingTop = 3F };
+            table.AddCell(cellB);
+
+            PdfPCell cell4 = new PdfPCell { FixedHeight = 26, BorderWidth = 0F, Colspan = 3, BorderWidthRight = 1F, BorderWidthBottom = 1F, UseAscender = true, UseDescender = true, PaddingTop = 3F };
+            para = new Paragraph(new Chunk("Order Code: " + Environment.NewLine + bill.OrderCode, font8bold));
+            para.Alignment = Element.ALIGN_CENTER;
+            cell4.AddElement(para);
+            table.AddCell(cell4);
+
+            PdfPCell cell5 = new PdfPCell { FixedHeight = 26, BorderWidth = 0F, Colspan = 2, BorderWidthRight = 0F, BorderWidthBottom = 1F, UseAscender = true, UseDescender = true, PaddingTop = 3F };
+            para = new Paragraph(new Chunk("Order Date: " + Environment.NewLine + bill.BillDate.ToString("dd/MMM/yyyy"), font8bold));
+            para.Alignment = Element.ALIGN_CENTER;
+            cell5.AddElement(para);
+            table.AddCell(cell5);
+
+            cellB = new PdfPCell { FixedHeight = 26, BorderWidth = 0F, BorderWidthRight = 1F };
+            table.AddCell(cellB);
+
+            PdfPCell cell6 = new PdfPCell { FixedHeight = 26, BorderWidth = 0F, Colspan = 3, BorderWidthRight = 1F, BorderWidthBottom = 1F, UseAscender = true, UseDescender = true, PaddingTop = 3F };
+            para = new Paragraph(new Chunk("Challan No.: " + Environment.NewLine, font8bold));
+            para.Alignment = Element.ALIGN_CENTER;
+            cell6.AddElement(para);
+
+
+            var clns = new Dictionary<int, string>();
+            var splitdata = bill.ChallanInfo.Split(new char[] { '|' }, StringSplitOptions.RemoveEmptyEntries);
+            foreach (var si in splitdata)
+            {
+                var challanData = si.Split(new char[] { '~' }, StringSplitOptions.RemoveEmptyEntries);
+                if (challanData.Length == 2)
+                    clns.Add(Convert.ToInt32(challanData[0]), challanData[1]);
+            }
+
+            foreach (var item in clns)
+            {
+                para = new Paragraph(new Chunk(item.Key + Environment.NewLine, font6bold));
+                para.Alignment = Element.ALIGN_CENTER;
+                cell6.AddElement(para);
+            }
+
+            table.AddCell(cell6);
+
+            PdfPCell cell7 = new PdfPCell { FixedHeight = 26, BorderWidth = 0F, Colspan = 2, BorderWidthRight = 0F, BorderWidthBottom = 1F, UseAscender = true, UseDescender = true, PaddingTop = 3F };
+            para = new Paragraph(new Chunk("Challan Date:" + Environment.NewLine, font8bold));
+            para.Alignment = Element.ALIGN_CENTER;
+            cell7.AddElement(para);
+
+            foreach (var item in clns)
+            {
+
+                para = new Paragraph(new Chunk(item.Value + Environment.NewLine, font6bold));
+                para.Alignment = Element.ALIGN_CENTER;
+                cell7.AddElement(para);
+
+            }
+            table.AddCell(cell7);
+            //harish
+
+            cellB = new PdfPCell { FixedHeight = 60, BorderWidth = 0F, BorderWidthRight = 1F };
+            table.AddCell(cellB);
+
+            
+            PdfPCell cell8 = new PdfPCell { FixedHeight = 60, BorderWidth = 0F, Colspan = 3, BorderWidthRight = 1F, BorderWidthBottom = 0F, UseAscender = true, UseDescender = true, PaddingTop = 3F };
+            para = new Paragraph(new Chunk("Vendor Code: " + Environment.NewLine + vendorCode, font8bold));
+            para.Alignment = Element.ALIGN_CENTER;
+            cell8.AddElement(para);
+            table.AddCell(cell8);
+
+
+            PdfPCell cell9 = new PdfPCell { FixedHeight = 60, BorderWidth = 0F, Colspan = 2, BorderWidthRight = 0F, BorderWidthBottom = 0F, UseAscender = true, UseDescender = true, PaddingTop = 3F };
+            para = new Paragraph(new Chunk("P.O No.:" + Environment.NewLine, font8bold));
+            para.Alignment = Element.ALIGN_CENTER;
+            cell9.AddElement(para);
+
+            foreach (var item in clns)
+            {
+
+                para = new Paragraph(new Chunk(order.PurchaseOrderNo + Environment.NewLine, font6bold));
+                para.Alignment = Element.ALIGN_CENTER;
+                cell9.AddElement(para);
+
+            }
+            table.AddCell(cell9);
+
+           //harish
+
+            return table;
+        }
+
+        #endregion
+
+        public static float CalculatePdfPTableHeight(PdfPTable table, float[] relativeWidths)
+        {
+            //float width = 560F;
+            //float[] relativeWidths = {  (width / 100) * 6, (width / 100) * 22, (width / 100) * 22, 
+            //                            (width/100)*9, (width/100)*10, (width/100)*11, (width/100)*9, (width/100)*11 };
+            table.SetTotalWidth(relativeWidths);
+
+            using (MemoryStream ms = new MemoryStream())
+            {
+                Document doc = new Document(PageSize.A4);
+                PdfWriter w = PdfWriter.GetInstance(doc, ms);
+
+                doc.Open();
+
+                table.WriteSelectedRows(0, table.Rows.Count, 0, 0, w.DirectContent);
+
+                doc.Close();
+                return table.TotalHeight;
+
+            }
+        }
+
+    }
+}

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Asset Verification | Prem Motors</title>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<style>
+  :root { --brand:#0b5ed7; --ok:#198754; --issue:#dc3545; --bg:#f3f5f9; --card:#fff; --line:#e3e8ef; --txt:#1f2733; --muted:#6b7685; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--txt); }
+  .app { max-width:520px; margin:0 auto; min-height:100vh; display:flex; flex-direction:column; }
+  header { background:var(--brand); color:#fff; padding:14px 18px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:5; }
+  header h1 { font-size:17px; margin:0; font-weight:600; }
+  header .who { font-size:12px; opacity:.9; }
+  main { flex:1; padding:18px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; margin-bottom:16px; box-shadow:0 1px 2px rgba(16,24,40,.04); }
+  label { display:block; font-size:13px; color:var(--muted); margin:0 0 6px; font-weight:600; }
+  input, textarea, select { width:100%; padding:13px 14px; border:1px solid var(--line); border-radius:10px; font-size:16px; background:#fff; color:var(--txt); }
+  textarea { resize:vertical; min-height:84px; }
+  button { width:100%; padding:14px; border:0; border-radius:10px; font-size:16px; font-weight:600; color:#fff; background:var(--brand); cursor:pointer; }
+  button.secondary { background:#fff; color:var(--brand); border:1px solid var(--brand); }
+  button:disabled { opacity:.55; }
+  .row { display:flex; gap:10px; }
+  .hidden { display:none !important; }
+  .banner { padding:11px 14px; border-radius:10px; font-size:14px; margin-bottom:14px; }
+  .banner.warn { background:#fff7e6; color:#8a5a00; border:1px solid #ffe2a8; }
+  .banner.info { background:#e8f1ff; color:#0b4aa2; border:1px solid #c7ddff; }
+  .banner.err  { background:#fdecea; color:#a3261b; border:1px solid #f5c2bd; }
+  .banner.good { background:#e8f6ee; color:#10663a; border:1px solid #b6e3c8; }
+  #reader { width:100%; border-radius:12px; overflow:hidden; }
+  .meta { display:flex; justify-content:space-between; padding:7px 0; border-bottom:1px dashed var(--line); font-size:15px; }
+  .meta:last-child { border-bottom:0; }
+  .meta b { color:var(--muted); font-weight:600; }
+  .pill { display:inline-block; padding:3px 10px; border-radius:999px; font-size:12px; font-weight:700; }
+  .pill.ok { background:#e8f6ee; color:var(--ok); }
+  .pill.issue { background:#fdecea; color:var(--issue); }
+  .choice { display:flex; gap:12px; margin:6px 0 4px; }
+  .choice button { flex:1; padding:16px; border:2px solid var(--line); background:#fff; color:var(--txt); font-size:16px; }
+  .choice button.sel-ok { border-color:var(--ok); background:#e8f6ee; color:var(--ok); }
+  .choice button.sel-issue { border-color:var(--issue); background:#fdecea; color:var(--issue); }
+  .check { display:flex; align-items:center; gap:10px; font-size:15px; color:var(--txt); margin-top:4px; }
+  .check input { width:20px; height:20px; }
+  .muted { color:var(--muted); font-size:13px; }
+  .center { text-align:center; }
+  .big { font-size:42px; line-height:1; margin:6px 0; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Asset Verification</h1>
+    <span class="who" id="whoami"></span>
+  </header>
+  <main>
+
+    <!-- LOGIN -->
+    <section id="loginView">
+      <div class="card">
+        <div class="banner info">Sign in with your maintenance EmpCode to start verifying assets.</div>
+        <div id="loginErr"></div>
+        <label>Employee Code</label>
+        <input id="empCode" autocomplete="username" placeholder="e.g. EMP1042" />
+        <div style="height:12px"></div>
+        <label>Password</label>
+        <input id="password" type="password" autocomplete="current-password" placeholder="Password" />
+        <div style="height:16px"></div>
+        <button id="loginBtn">Sign in</button>
+      </div>
+    </section>
+
+    <!-- SCAN -->
+    <section id="scanView" class="hidden">
+      <div id="cycleBanner"></div>
+      <div class="card">
+        <label>Scan asset QR / barcode</label>
+        <div id="reader"></div>
+        <div style="height:12px"></div>
+        <button id="startScanBtn" class="secondary">Start camera</button>
+        <div style="height:10px"></div>
+        <div class="muted center">— or enter the code manually —</div>
+        <div style="height:10px"></div>
+        <div class="row">
+          <input id="manualCode" placeholder="Asset code" />
+          <button id="manualBtn" style="width:auto; padding:13px 18px;">Go</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VERIFY -->
+    <section id="verifyView" class="hidden">
+      <div id="verifyErr"></div>
+      <div id="alreadyBanner"></div>
+      <div class="card">
+        <div class="meta"><b>Asset Code</b><span id="vAssetCode"></span></div>
+        <div class="meta"><b>Description</b><span id="vAssetDesc"></span></div>
+        <div class="meta"><b>Location</b><span id="vAssetLoc"></span></div>
+        <div class="meta"><b>Cycle</b><span id="vCycle"></span></div>
+      </div>
+      <div class="card">
+        <label>Is this asset functioning properly?</label>
+        <div class="choice">
+          <button id="okBtn" type="button">✓ OK</button>
+          <button id="issueBtn" type="button">⚠ Issue</button>
+        </div>
+        <div id="remarkWrap" class="hidden">
+          <div style="height:8px"></div>
+          <label>Remark <span style="color:var(--issue)">*</span></label>
+          <textarea id="remark" placeholder="Describe the issue found..."></textarea>
+          <label class="check"><input type="checkbox" id="raiseTicket" /> Also raise a ticket (Complaint Tracker)</label>
+        </div>
+        <div style="height:16px"></div>
+        <button id="submitBtn" disabled>Submit verification</button>
+        <div style="height:10px"></div>
+        <button id="cancelBtn" class="secondary">Scan another</button>
+      </div>
+    </section>
+
+    <!-- DONE -->
+    <section id="doneView" class="hidden">
+      <div class="card center">
+        <div class="big" id="doneIcon">✓</div>
+        <h2 id="doneTitle" style="margin:6px 0;">Verification saved</h2>
+        <p class="muted" id="doneMsg"></p>
+        <div style="height:8px"></div>
+        <button id="nextBtn">Scan next asset</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+// Backend (Node) runs on port 4000. If this page is served from the Node
+// server itself, use its origin; otherwise (e.g. VS Code Live Server :5500,
+// or opened as a file) call the Node backend on :4000 of the same host.
+const API = (location.port === "4000")
+  ? location.origin
+  : `http://${location.hostname || "localhost"}:4000`;
+let user = null, currentAsset = null, currentCycle = null, chosenStatus = null, scanner = null, scanning = false;
+
+const $ = (id) => document.getElementById(id);
+const show = (id) => $(id).classList.remove("hidden");
+const hide = (id) => $(id).classList.add("hidden");
+const banner = (el, type, msg) => { $(el).innerHTML = msg ? `<div class="banner ${type}">${msg}</div>` : ""; };
+
+// ---------- LOGIN ----------
+$("loginBtn").onclick = async () => {
+  const empCode = $("empCode").value.trim(), password = $("password").value;
+  if (!empCode || !password) return banner("loginErr","err","Enter EmpCode and password.");
+  $("loginBtn").disabled = true; $("loginBtn").textContent = "Signing in...";
+  try {
+    const r = await fetch(API + "/api/login", {
+      method:"POST", headers:{ "Content-Type":"application/json" },
+      body: JSON.stringify({ empCode, password })
+    });
+    const d = await r.json();
+    if (!d.success) throw new Error(d.error || "Login failed");
+    user = d.user;
+    $("whoami").textContent = user.userName + (user.locName ? " · " + user.locName : "");
+    hide("loginView"); show("scanView");
+    loadCycle();
+  } catch (e) { banner("loginErr","err", e.message); }
+  finally { $("loginBtn").disabled = false; $("loginBtn").textContent = "Sign in"; }
+};
+
+// ---------- CYCLE ----------
+async function loadCycle() {
+  try {
+    const d = await (await fetch(API + "/api/cycle/current")).json();
+    currentCycle = d.cycle;
+    if (!d.cycle) return banner("cycleBanner","warn","No verification cycle is defined for this month. Contact admin.");
+    const c = d.cycle;
+    const win = `${c.StartDate?.slice(0,10)} → ${c.EndDate?.slice(0,10)}`;
+    if (c.IsOpen) banner("cycleBanner","good", `<b>${c.CycleName}</b> window is OPEN (${win}).`);
+    else if (c.IsClosed) banner("cycleBanner","warn", `<b>${c.CycleName}</b> window CLOSED (${win}). Late entries are still logged.`);
+    else banner("cycleBanner","info", `<b>${c.CycleName}</b> window not yet open (${win}).`);
+  } catch(e) { banner("cycleBanner","err","Could not load cycle."); }
+}
+
+// ---------- SCANNER ----------
+$("startScanBtn").onclick = async () => {
+  if (scanning) { await stopScan(); return; }
+  scanner = new Html5Qrcode("reader");
+  try {
+    await scanner.start({ facingMode:"environment" }, { fps:10, qrbox:{width:230,height:230} },
+      (txt) => { stopScan(); lookupAsset(txt.trim()); },
+      () => {});
+    scanning = true; $("startScanBtn").textContent = "Stop camera";
+  } catch(e) { alert("Camera error: " + e); }
+};
+async function stopScan(){ try{ if(scanner&&scanning){ await scanner.stop(); await scanner.clear(); } }catch(_){} scanning=false; $("startScanBtn").textContent="Start camera"; }
+
+$("manualBtn").onclick = () => { const c=$("manualCode").value.trim(); if(c) lookupAsset(c); };
+
+// ---------- ASSET LOOKUP ----------
+async function lookupAsset(code) {
+  banner("verifyErr","",""); banner("alreadyBanner","","");
+  try {
+    const r = await fetch(API + "/api/asset/" + encodeURIComponent(code));
+    const d = await r.json();
+    if (!d.success) throw new Error(d.error || "Asset not found");
+    currentAsset = d.asset;
+    $("vAssetCode").textContent = d.asset.assetCode;
+    $("vAssetDesc").textContent = d.asset.assetDescription || "—";
+    $("vAssetLoc").textContent = d.asset.locCode || "—";
+    $("vCycle").textContent = d.cycle ? d.cycle.CycleName : "—";
+    chosenStatus = null;
+    $("okBtn").className=""; $("issueBtn").className="";
+    hide("remarkWrap"); $("remark").value=""; $("raiseTicket").checked=false;
+    $("submitBtn").disabled = true;
+    if (d.alreadyVerified) {
+      const lv = d.lastVerification;
+      banner("alreadyBanner","warn",
+        `Already verified this cycle as <b>${lv.Status}</b> by ${lv.VerifiedByName||"-"} on ${(lv.VerifiedDateTime||"").slice(0,16).replace("T"," ")}. Submitting again will add a new record.`);
+    }
+    hide("scanView"); show("verifyView");
+  } catch(e) {
+    show("scanView"); banner("cycleBanner","err", e.message);
+  }
+}
+
+// ---------- STATUS CHOICE ----------
+$("okBtn").onclick = () => { chosenStatus="OK"; $("okBtn").className="sel-ok"; $("issueBtn").className=""; hide("remarkWrap"); $("submitBtn").disabled=false; };
+$("issueBtn").onclick = () => { chosenStatus="ISSUE"; $("issueBtn").className="sel-issue"; $("okBtn").className=""; show("remarkWrap"); $("submitBtn").disabled = !$("remark").value.trim(); };
+$("remark").oninput = () => { if (chosenStatus==="ISSUE") $("submitBtn").disabled = !$("remark").value.trim(); };
+
+// ---------- SUBMIT ----------
+$("submitBtn").onclick = async () => {
+  if (!chosenStatus) return;
+  $("submitBtn").disabled = true; $("submitBtn").textContent = "Saving...";
+  const payload = {
+    assetCode: currentAsset.assetCode,
+    status: chosenStatus,
+    remark: $("remark").value.trim(),
+    raiseTicket: chosenStatus === "ISSUE" && $("raiseTicket").checked,
+
+    VerifiedByLoc: currentAsset.locCode || user.locCode || user.locName || "",
+    VerifiedBy: user.empCode || user.userCode || user.userName,
+
+    user
+};
+
+console.log("Payload:", JSON.stringify(payload, null, 2));
+
+
+  try {
+    const r = await fetch(API + "/api/verify", {
+      method:"POST", headers:{ "Content-Type":"application/json" },
+      body: JSON.stringify({
+    assetCode: currentAsset.assetCode,
+    status: chosenStatus,
+    remark: $("remark").value.trim(),
+    raiseTicket: chosenStatus === "ISSUE" && $("raiseTicket").checked,
+
+    VerifiedByLoc: currentAsset.locCode || String(user.locCode) || user.locName || "",
+
+    VerifiedBy: user.empCode || user.userCode || user.userName,
+
+    user
+})
+    });
+    const d = await r.json();
+    if (!d.success) throw new Error(d.error || "Failed");
+    hide("verifyView"); show("doneView");
+    if (chosenStatus==="OK") { $("doneIcon").textContent="✓"; $("doneIcon").style.color="var(--ok)"; $("doneTitle").textContent="Asset OK"; $("doneMsg").textContent="Verification saved."; }
+    else { $("doneIcon").textContent="⚠"; $("doneIcon").style.color="var(--issue)"; $("doneTitle").textContent="Issue logged"; $("doneMsg").textContent = d.ticketRaised ? ("Ticket #"+d.complaintIssueId+" raised in Complaint Tracker.") : "Issue recorded in audit log."; }
+  } catch(e) { banner("verifyErr","err", e.message); }
+  finally { $("submitBtn").disabled=false; $("submitBtn").textContent="Submit verification"; }
+};
+
+$("cancelBtn").onclick = () => { hide("verifyView"); show("scanView"); };
+$("nextBtn").onclick = () => { hide("doneView"); show("scanView"); };
+</script>
+</body>
+</html>
