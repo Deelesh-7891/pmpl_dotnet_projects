@@ -1,0 +1,405 @@
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeFile="GraphicalReports1.aspx.cs" Inherits="GraphicalReports" EnableEventValidation="false" %>
+
+<%@ Register assembly="AjaxControlToolkit" namespace="AjaxControlToolkit" tagprefix="cc1" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>Graphical Reports</title>
+    <script src="http://ajax.microsoft.com/ajax/jquery/jquery-1.4.2.min.js" type="text/javascript"></script>
+    <link href="../../styles/jquery.datepick.css" rel="stylesheet" type="text/css" />
+    <link href="../../styles/style.css" rel="stylesheet" type="text/css" />
+    <script src="../../js/jquery.datepick.js" type="text/javascript"></script>
+    
+    
+    <link href="StyleSheet.css" rel="stylesheet" type="text/css" />
+    <link media="screen" href= "../../Css/dhtmlcalendar.css" rel="stylesheet" />
+    <link href="../../Css/Utility.css" rel="stylesheet" type="text/css" />
+    <script src="../../js/dhtmlcalendar.js" type="text/javascript"></script>
+    <script src= "../../js/JS_Utility.js" type="text/javascript"></script>
+<style type="text/css">
+.ddl
+{
+	font-family:Times New Roman;
+	font-weight:bold;	
+	background-color:#F5FCFF; 
+}
+.tbl-tdtext
+{
+	text-align:right;
+	color:Black;
+	font-weight:bold;
+	font-family:Times New Roman;
+	font-size:14px;
+	padding:0 10px 0 0;
+	height:25px;
+	vertical-align:top;
+}
+#AlignCenter
+{
+	position:absolute;
+	top:56%;
+	left:55%;
+}
+
+</style>
+
+<script language="javascript" type="text/javascript">
+    function expand(fieldID) {
+    dataObj = document.getElementById('Report');
+    switchObj = document.getElementById('switch');
+    dataObj1 = document.getElementById('AlignCenter');
+
+if(dataObj.style.display != 'none') {
+    dataObj.style.display = 'none';
+    dataObj.style.display = 'none';
+    dataObj1.innerHTML = 'Expand';
+} 
+else {
+    dataObj.style.display = 'table';
+    dataObj1.style.display = 'table';
+    switchObj.innerHTML = 'Colleps';
+}
+}
+</script>
+
+<script type="text/javascript">
+
+    $(function() {
+    $('#txt_FromDate').datepick({ dateFormat: 'dd/mm/yyyy' });
+    $('#txt_ToDate').datepick({ dateFormat: 'dd/mm/yyyy' });
+    });
+
+
+    function load() {
+
+        Sys.WebForms.PageRequestManager.getInstance().add_endRequest(EndRequest);
+
+    }
+
+    function EndRequest() {
+
+        $(function() {
+
+        $('#txt_FromDate').datepick({ dateFormat: 'dd/mm/yyyy' });
+        $('#txt_ToDate').datepick({ dateFormat: 'dd/mm/yyyy' });
+
+        });
+
+    }
+
+        
+        
+    </script>
+
+ <%--onkeypress="return isNumberKey(event)" --%>
+</head>
+<body>
+    <form id="form1" runat="server">
+     <table width="100%" class="TBorder">
+        <tr bgcolor="#E8E7FD">
+            <td width="50%" align="right">Export:</td>
+            <td>
+                <asp:DropDownList ID="ddl_Export" runat="server">
+                    <asp:ListItem Value="0">-----Select-----</asp:ListItem>
+                    <asp:ListItem>PDF</asp:ListItem>
+                    <asp:ListItem>Excel</asp:ListItem>
+                </asp:DropDownList>
+                <asp:LinkButton ID="lbtn_Print" runat="server" onclick="lbtn_Print_Click">Export</asp:LinkButton>
+            </td>
+        </tr>
+    </table>
+    <div>
+    <asp:ScriptManager ID="ScriptManager1" runat="server" />
+    <asp:UpdatePanel ID="UpdatePanel1" runat="server">
+        <ContentTemplate>
+        <script type="text/javascript" language="javascript">
+            Sys.Application.add_load(load);
+
+            </script>
+            <table width="100%" class="TBorder">
+                <tr>
+                    <td colspan="4" class="header">Graphical Reports</td>
+                </tr>
+                <tr>
+                    <td colspan="4" class = "msgRed">
+                        <asp:Label ID="lblMsg" runat="server"></asp:Label>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="LableText">
+                        Graph Type: </td>
+                    <td class="TextAlign">
+                        <asp:DropDownList ID="ddl_GraphType" runat="server" CssClass="ddl">
+                            <asp:ListItem Value="0">----Select----</asp:ListItem>
+                            <asp:ListItem Value="Column">Bar</asp:ListItem>
+                            <asp:ListItem Value="line">Line</asp:ListItem>
+                            <asp:ListItem>Pie</asp:ListItem>
+                        </asp:DropDownList>
+                    </td>
+                    <td class="LableText">
+                        &nbsp;Heigth &amp; Width: </td>
+                    <td class="TextAlign">
+                        <asp:TextBox ID="txtCHeight" 
+                            onkeypress="return keyRestrict(event,'1234567890-')" runat="server" 
+                            Width="55px" CssClass="ddl" MaxLength="3">300</asp:TextBox>
+                        &nbsp;X&nbsp;
+                        <asp:TextBox ID="txtWidth" onkeypress="return keyRestrict(event,'1234567890-')" 
+                            runat="server" Width="55px"  CssClass="ddl" MaxLength="3">900</asp:TextBox>
+                        <span style="vertical-align:bottom; size:8">px</span></td>
+                </tr>
+                <tr>
+                    <td class="LableText">Series1 Color: </td>
+                    <td class="TextAlign">
+                        <asp:TextBox ID="txtSeriese1" runat="server" CssClass="ddl"></asp:TextBox>
+                        <cc1:ColorPickerExtender ID="txtSeriese1_ColorPickerExtender" runat="server" 
+                            Enabled="True" PopupButtonID="txtSeriese1" TargetControlID="txtSeriese1">
+                        </cc1:ColorPickerExtender>
+                      <cc1:TextBoxWatermarkExtender ID="txtSeriese1_TextBoxWatermarkExtender" 
+                    runat="server" Enabled="True"  TargetControlID="txtSeriese1" 
+                    WatermarkText="PickColor">
+                        </cc1:TextBoxWatermarkExtender>
+                    </td>
+                    <td class="LableText">
+                        Series2 Color: </td>
+                    <td class="TextAlign">
+                        <asp:TextBox ID="txtSeriese2" runat="server" CssClass="ddl"></asp:TextBox>
+                        <cc1:ColorPickerExtender ID="txtSeriese2_ColorPickerExtender" runat="server" 
+                            Enabled="True" PopupButtonID="TextBox3" TargetControlID="txtSeriese2">
+                        </cc1:ColorPickerExtender>
+                        <cc1:TextBoxWatermarkExtender ID="txtSeriese2_TextBoxWatermarkExtender" 
+                            runat="server" Enabled="True" TargetControlID="txtSeriese2" 
+                            WatermarkText="PickColor">
+                        </cc1:TextBoxWatermarkExtender>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="LableText">
+                        Series3 Color: </td>
+                    <td class="TextAlign">
+                        <asp:TextBox ID="txtSeries3" runat="server" CssClass="ddl"></asp:TextBox>
+                        <cc1:ColorPickerExtender ID="txtSeries3_ColorPickerExtender" runat="server" 
+                            Enabled="True" PopupButtonID="TextBox4" TargetControlID="txtSeries3">
+                        </cc1:ColorPickerExtender>
+                        <cc1:TextBoxWatermarkExtender ID="txtSeries3_TextBoxWatermarkExtender" 
+                            runat="server" Enabled="True" TargetControlID="txtSeries3" 
+                            WatermarkText="PickColor">
+                        </cc1:TextBoxWatermarkExtender>
+                    </td>
+                    <td id = "tdPie1" runat="server" class="LableText">Series4 Color: </td>
+                    <td id = "tdPie2" runat="server" class="TextAlign">
+                        <asp:TextBox ID="txtSeries4" runat="server" CssClass="ddl"></asp:TextBox>
+                        <cc1:ColorPickerExtender ID="txtSeries4_ColorPickerExtender" runat="server" 
+                            Enabled="True" PopupButtonID="TextBox4" TargetControlID="txtSeries4">
+                        </cc1:ColorPickerExtender>
+                        <cc1:TextBoxWatermarkExtender ID="txtSeries4_TextBoxWatermarkExtender" 
+                            runat="server" Enabled="True" TargetControlID="txtSeries4" 
+                            WatermarkText="PickColor">
+                        </cc1:TextBoxWatermarkExtender>
+                   </td>
+                </tr>
+                <tr id="trPieRow" runat="server">
+                    <td id = "tdPie5" runat="server" class="LableText">Series5 Color:</td>
+                    <td class="TextAlign">
+                        <asp:TextBox ID="txtSeries5" runat="server" CssClass="ddl"></asp:TextBox>
+                        <cc1:ColorPickerExtender ID="txtSeries5_ColorPickerExtender" runat="server" 
+                            Enabled="True" PopupButtonID="TextBox4" TargetControlID="txtSeries5">
+                        </cc1:ColorPickerExtender>
+                        <cc1:TextBoxWatermarkExtender ID="txtSeries5_TextBoxWatermarkExtender" 
+                            runat="server" Enabled="True" TargetControlID="txtSeries5" 
+                            WatermarkText="PickColor">
+                        </cc1:TextBoxWatermarkExtender>
+                    </td>
+                    <td class="LableText">Pie Depth: </td>
+                    <td class="TextAlign">
+                        <asp:TextBox ID="txtHeight" runat="server" CssClass="ddl"></asp:TextBox>
+                        <cc1:SliderExtender ID="txtHeight_SliderExtender" runat="server" 
+                            BoundControlID="txtHeightS" Enabled="True" Maximum="100" Minimum="0" 
+                            TargetControlID="txtHeight">
+                        </cc1:SliderExtender>
+                        <asp:TextBox ID="txtHeightS" runat="server" Text="0" Width="25px" 
+                            CssClass="ddl"></asp:TextBox>
+                    </td>
+                </tr>
+                <tr>
+                <td class="LableText" id = "tdPie6" runat="server">Others Color:</td>
+                    <td>
+                        <asp:TextBox ID="txtothers" runat="server" CssClass="ddl"></asp:TextBox>
+                        <cc1:ColorPickerExtender ID="txtothers_ColorPickerExtender" runat="server" 
+                            Enabled="True" PopupButtonID="TextBox4" TargetControlID="txtothers">
+                        </cc1:ColorPickerExtender>
+                        <cc1:TextBoxWatermarkExtender ID="txtothers_TextBoxWatermarkExtender" 
+                            runat="server" Enabled="True" TargetControlID="txtothers" 
+                            WatermarkText="PickColor">
+                        </cc1:TextBoxWatermarkExtender>
+                    </td>
+                    <td colspan="2">
+                        &nbsp;</td>
+                </tr>
+                <tr>
+                    <td colspan="4">
+                        <table id="Report" class="tbwidth" width="100%">
+                            <tr><td colspan="4"><hr /></td></tr>
+                            <tr>
+                            <td class="LableText">
+                                Report:</td>
+                            <td class="TextAlign">
+                        <asp:DropDownList ID="ddl_Report" runat="server" CssClass="ddl">
+                            <asp:ListItem>Performance Summary Status</asp:ListItem>
+                            <asp:ListItem>Service Request(Location)</asp:ListItem>
+                            <asp:ListItem>Store Wise Report</asp:ListItem>
+                           <%-- <asp:ListItem>Issue Type</asp:ListItem>--%>
+                            <asp:ListItem>PriorityWiseReport</asp:ListItem>
+                            <asp:ListItem>Requester Wise Report</asp:ListItem>
+                            <asp:ListItem>Service Engg. Wise Report</asp:ListItem>
+                            <%--<asp:ListItem>Ticketing Report</asp:ListItem>--%>
+                        </asp:DropDownList>
+                    </td>
+                    <td class="LableText">
+                        Status:
+                    </td>
+                    <td class="TextAlign">
+                        <asp:DropDownList ID="ddl_Status" runat="server" CssClass="ddl">
+                        </asp:DropDownList>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="LableText">
+                        Category:</td>
+                    <td class="TextAlign">
+                        <asp:DropDownList ID="ddl_Category" runat="server" CssClass="ddl">
+                        </asp:DropDownList>
+                    </td>
+                    <td class="LableText">
+                        Priority:</td>
+                    <td class="TextAlign">
+                        <asp:DropDownList ID="ddl_Priority" runat="server" CssClass="ddl">
+                        </asp:DropDownList>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="LableText">
+                        By Service Engg.:</td>
+                    <td class="TextAlign">
+                        <asp:DropDownList ID="ddl_SvcEngg" runat="server" CssClass="ddl">
+                        </asp:DropDownList>
+                    </td>
+                    <td class="LableText">
+                        By requester:</td>
+                    <td class="TextAlign">
+                        <asp:DropDownList ID="ddl_Requester" runat="server" CssClass="ddl">
+                        </asp:DropDownList>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="LableText">
+                        Location:</td>
+                    <td class="TextAlign">
+                        <asp:DropDownList ID="ddl_Location" runat="server" AutoPostBack="True" 
+                            CssClass="ddl" onselectedindexchanged="ddl_Location_SelectedIndexChanged">
+                        </asp:DropDownList>
+                    </td>
+                    <td class="LableText">
+                        Store:</td>
+                    <td class="TextAlign">
+                        <asp:DropDownList ID="ddl_Store" runat="server" CssClass="ddl">
+                        </asp:DropDownList>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="LableText">
+                        Interval:</td>
+                    <td class="TextAlign">
+                        <asp:DropDownList ID="ddl_Interval" runat="server" AutoPostBack="True" 
+                            CssClass="ddl" onselectedindexchanged="ddl_Interval_SelectedIndexChanged">
+                            <asp:ListItem Value="0">--- Select ----</asp:ListItem>
+                            <asp:ListItem Value="1">Quarter 1</asp:ListItem>
+                            <asp:ListItem Value="2">Quarter 2</asp:ListItem>
+                            <asp:ListItem Value="3">Quarter 3</asp:ListItem>
+                            <asp:ListItem Value="4">Quarter 4</asp:ListItem>
+                            <asp:ListItem Value="5">Yearly</asp:ListItem>
+                        </asp:DropDownList>
+                    </td>
+                    <td class="LableText">
+                        &nbsp;</td>
+                    <td class="TextAlign">
+                        &nbsp;</td>
+                </tr>
+                <tr>
+                    <td class="LableText">
+                        From Date:</td>
+                    <td class="TextAlign" colspan="3">
+                        <asp:TextBox ID="txt_FromDate" runat="server" CssClass="ddl"></asp:TextBox>
+                        <img ID="img_FromDate" runat="server" alt="" src="~/images/Calendar1.jpg" 
+                            visible="False" /><span 
+                            class="tbl-tdtext">&nbsp; To</span><asp:TextBox ID="txt_ToDate" runat="server" 
+                            CssClass="ddl"></asp:TextBox><img ID="img_ToDate" runat="server" alt="" 
+                            src="~/images/Calendar1.jpg" visible="False" /></td>
+                </tr>
+                            <tr>
+                                <td class="LableText">
+                                    &nbsp;</td>
+                                <td class="TextAlign" colspan="3">
+                                    &nbsp;</td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                    <!--Table-->    
+                <tr>
+                    <td colspan="4" align="center">
+                        <asp:Button ID="btnShow" runat="server" onclick="Button1_Click" Text="Show" 
+                            Width="70px" />
+                        &nbsp; &nbsp;</td>
+                </tr>
+                <tr>
+                    <td colspan="4">&nbsp;</td>
+                </tr>
+                <tr>
+                    <td colspan="4" height="5px"></td>
+                </tr>
+                <tr>
+                    <td colspan="4">
+                        <hr />
+                        <asp:Chart ID="Chart1" runat="server"  Palette="SeaGreen" Width="900px">
+                            <Series>
+                                <asp:Series Name="Series1" IsValueShownAsLabel="True" YAxisType="Secondary" 
+                                    Font="Times New Roman, 9.75pt" LabelAngle="30">
+                                </asp:Series>
+                                <asp:Series Name="Series2" Font="Times New Roman, 8.25pt" 
+                                    IsValueShownAsLabel="True">
+                                </asp:Series>
+                                <asp:Series ChartArea="ChartArea1" ChartType="Line" Name="Series3" 
+                                    IsValueShownAsLabel="True" LabelForeColor="Navy" 
+                                    XValueType="Double">
+                                </asp:Series>
+                                <asp:Series ChartArea="ChartArea1" Name="Series4">
+                                </asp:Series>
+                                <asp:Series ChartArea="ChartArea1" Name="Series5">
+                                </asp:Series>
+                            </Series>
+                            <MapAreas>
+                                <asp:MapArea Coordinates="0,0,0,0" />
+                            </MapAreas>
+                            <ChartAreas>
+                            <asp:ChartArea Name="ChartArea1" AlignmentOrientation="All">
+                            <AxisX TextOrientation="Stacked">
+                            </AxisX>
+                    <Area3DStyle IsClustered="True" LightStyle="Realistic" />
+                </asp:ChartArea>
+            </ChartAreas>
+        </asp:Chart>
+                    </td>
+                </tr>
+            </table>
+        </ContentTemplate>
+    </asp:UpdatePanel>
+    </div>
+    <div>
+    </div>
+    <p>
+        &nbsp;</p>
+    </form>
+    </body>
+</html>

@@ -1,0 +1,33 @@
+﻿.TBorder
+{
+    border:thin solid;
+}
+
+.header
+{
+    text-align:center;
+    font-weight:bold;
+    background-color:#CAE1FF;
+}
+
+.LableText
+{
+    text-align:right;
+    font-size:8;
+    font-weight:bold;
+    vertical-align:top;
+}
+
+.TextAlign
+{
+    text-align:left;
+    vertical-align:top;
+}
+
+.msgRed
+{
+    color:Red;
+    text-align:center;
+}
+
+.tbwidth{width:100%;}

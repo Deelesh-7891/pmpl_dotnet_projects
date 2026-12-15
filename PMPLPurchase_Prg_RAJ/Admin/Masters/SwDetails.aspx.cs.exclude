@@ -1,0 +1,195 @@
+﻿using System;
+using System.Collections;
+using System.Configuration;
+using System.Data;
+using System.Linq;
+using System.Web;
+using System.Web.Security;
+using System.Web.UI;
+using System.Web.UI.HtmlControls;
+using System.Web.UI.WebControls;
+using System.Web.UI.WebControls.WebParts;
+using System.Xml.Linq;
+using System.Collections.Generic;
+
+public partial class Admin_Masters_SwDetails : System.Web.UI.Page
+{
+    MyProfile myProfile;
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        //if (Session["My_Profile"] == null)
+        //{
+        //    Response.Redirect("~/Login.aspx");
+        //}
+        //myProfile = (MyProfile)Session["My_Profile"];
+        //if (myProfile == null)
+        //{
+        //    Response.Redirect("~/Login.aspx");
+        //}
+        //if (myProfile.RoleID != Constants.roleAdmin)
+        //{
+        //    Response.Redirect("~/Login.aspx");
+        //}
+        img_PoDate.Attributes.Add("onclick", "displayCalendar(" + txt_PurchDate.ClientID + ",'dd/mm/yyyy'," + txt_PurchDate.ClientID + ")");
+        img_RenewDate.Attributes.Add("onclick", "displayCalendar(" + txt_RenewDate.ClientID + ",'dd/mm/yyyy'," + txt_RenewDate.ClientID + ")");
+        img_ExpDate.Attributes.Add("onclick", "displayCalendar(" + txt_ExpDate.ClientID + ",'dd/mm/yyyy'," + txt_ExpDate.ClientID + ")");
+        if (!Page.IsPostBack)
+        {
+            fldSetAddUpdate.Visible = false;          
+            this.bindGridView();
+            clsDropDownList.FillDDL(ddl_Vendor, "VendorMaster", "VendID", "VendName");
+        }
+    }
+    #region Methods Definition
+    private void bindGridView()
+    {
+        List<SwAsset> SwAssetlist = new List<SwAsset>();
+        SwAssetComponent objSwAsset = new SwAssetComponent();
+        SwAssetlist = objSwAsset.GetSwAssetData();       
+        gv_SwDetails.DataSource = SwAssetlist;
+        gv_SwDetails.DataBind();
+        if (gv_SwDetails.Rows.Count == 0)
+        {
+            lbl_Msg.Text = "No Record Found!";
+            gv_SwDetails.Visible = false;
+        }
+        else
+        {
+            gv_SwDetails.Visible = true;
+        }
+    }
+    private void clearData()
+    {
+        txt_ExpDate.Text = string.Empty;
+        txt_NoOfInstall.Text = string.Empty;
+        txt_NoOfLicen.Text = string.Empty;
+        txt_NoOfLicen1.Text = string.Empty;
+        txt_PurchDate.Text = string.Empty;
+        txt_RenewDate.Text = string.Empty;
+        txt_SwDesc.Text = string.Empty;
+
+        txt_SwName.Text = string.Empty;
+        ddl_SwType.SelectedValue = "0";
+        Utility.SetDDLValue(ddl_Vendor, "0");
+        txt_Version.Text = string.Empty;
+      
+
+        lbtn_Add.Enabled = true;       
+        lbl_Msg.Text = string.Empty;
+        if (ViewState["ProdID"] != null)
+        {
+          ViewState["ProdID"] = null;
+        }
+    }
+    private void addupdateSwAsset(int prodid)
+    {
+        SwAsset objSwAsset = new SwAsset();
+        objSwAsset.ProdID =prodid ;
+        objSwAsset.ProdName =txt_SwName.Text.Trim();
+        objSwAsset.ProdDesc =txt_SwDesc.Text.Trim();
+        objSwAsset.Version =txt_Version.Text.Trim();
+        objSwAsset.SwType =ddl_SwType.SelectedValue;
+        objSwAsset.No_License =Convert.ToInt32(txt_NoOfLicen1.Text.Trim());
+        objSwAsset.No_Installation =Convert.ToInt32(txt_NoOfInstall.Text.Trim());
+        objSwAsset.VendID =Convert.ToInt32(ddl_Vendor.SelectedValue);
+        objSwAsset.PurchDate =txt_PurchDate.Text.Trim();
+        objSwAsset.ExpDate =txt_ExpDate.Text.Trim();
+        objSwAsset.RenewDate=txt_RenewDate.Text.Trim();
+       
+        //-----
+
+        objSwAsset.TransBy =0;
+        SwAssetComponent objSwAssetComp = new SwAssetComponent();
+        int result = objSwAssetComp.AddUpdateSwAsset(objSwAsset);
+        if (result == 1)
+        {
+            this.bindGridView();
+            this.clearData();
+            if (prodid == 0)
+                lbl_Msg.Text = "SwAsset added successfully.";
+            else
+                lbl_Msg.Text = "SwAsset updated successfully.";
+            fldSetAddUpdate.Visible = false;
+        }
+        else if (result == 2)
+        {
+            lbl_Msg.Text = "SwAsset Code already exists!";
+        }
+        else
+        {
+            lbl_Msg.Text = "SwAsset not added/updated!";
+        }
+    }
+    
+    #endregion
+    protected void gv_SwDetails_RowCreated(object sender, GridViewRowEventArgs e)
+    {
+        
+    }
+    protected void gv_SwDetails_RowDataBound(object sender, GridViewRowEventArgs e)
+    {        
+      e.Row.Cells[0].Text = Convert.ToString(e.Row.RowIndex + 1);        
+    }
+    protected void gv_SwDetails_RowDeleting(object sender, GridViewDeleteEventArgs e)
+    {
+
+    }
+    protected void gv_SwDetails_SelectedIndexChanged(object sender, EventArgs e)
+    {
+
+    }
+    protected void gv_SwDetails_PageIndexChanging(object sender, GridViewPageEventArgs e)
+    {
+
+    }
+
+    protected void lbtn_NewSwDetails_Click(object sender, EventArgs e)
+    {
+        lbl_Msg.Text = string.Empty;
+        fldSetAddUpdate.Visible = true;
+        ld.InnerHtml = "Add SwAsset";
+        this.clearData();
+
+    }
+    protected void lbtn_Add_Click(object sender, EventArgs e)
+    {
+        Page.Validate();
+        if (!Page.IsValid)
+        {
+            return;
+        }
+        lbl_Msg.Text = string.Empty;
+        // Add new SwAsset
+        this.addupdateSwAsset(0);
+    }
+    protected void lbtn_Cancel_Click(object sender, EventArgs e)
+    {
+        this.clearData();
+        fldSetAddUpdate.Visible = false;
+    }
+    protected void gv_SwDetails_Sorting(object sender, GridViewSortEventArgs e)
+    {
+        if (e.SortExpression == ViewState["SortField"].ToString())
+        {
+            switch (ViewState["SortDir"].ToString())
+            {
+                case "ASC":
+                    ViewState["SortDir"] = "DESC";
+                    break;
+                case "DESC":
+                    ViewState["SortDir"] = "ASC";
+                    break;
+            }
+        }
+        else
+        {
+            ViewState["SortField"] = e.SortExpression;
+            ViewState["SortDir"] = "ASC";
+        }
+        this.bindGridView();
+    }
+    protected void txt_NoOfLicen1_TextChanged(object sender, EventArgs e)
+    {
+        txt_NoOfLicen.Text = txt_NoOfLicen1.Text;
+    }
+}

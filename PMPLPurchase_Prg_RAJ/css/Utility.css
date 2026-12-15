@@ -1,0 +1,202 @@
+﻿.AutoSearchItem
+{
+	background-color:#DCE4F9;
+	font-family:Verdana;
+	font-size:10px;
+}
+.DefaultRow
+{
+	background-color:Silver;
+}
+.HighlightRow 
+{
+	background-color:#719DDB;
+	font-family:Verdana;
+	font-size:9px;	
+}
+.tdDashbpard
+{
+	text-align:center;
+	font-family:Verdana, Geneva, sans-serif;
+	font-size:10px;	
+	font-weight:bold;
+}
+
+.tdDashbpardChart
+{
+	text-align:center;
+	font-family:Verdana, Geneva, sans-serif;
+	font-size:10px;	
+	font-weight:bold;
+}
+
+.tdDashbpardChart:hover 
+{
+	cursor:pointer;
+	font-size:10px;
+	font-weight:bold;
+}
+
+.hrLine
+{
+	background-image:url(../Admin/images/line.gif);
+	
+}
+.tbl-tdtext
+{
+	text-align:right;
+	color:Black;
+	font-weight:bold;
+	font-family:Verdana, Geneva, sans-serif;
+	font-size:14px;
+	padding:0 10px 0 0;
+	height:25px;
+	vertical-align:top;
+}
+
+.tblBorder
+{
+	text-align:center;
+	font-family:Verdana, Geneva, sans-serif;
+	font-size:16px;	
+	font-weight:bold;
+	color:white;
+	padding:4px;
+	background-color:#1082a5;
+	margin-bottom:2px;
+}
+
+.ddl
+{
+	    font-family:Verdana, Geneva, sans-serif;
+	font-weight:bold;	
+	background-color:#F5FCFF; 
+}
+
+.msg
+{
+	text-align:center;
+	font-size:14px;
+	color:Red;
+	font-weight:bold;
+}
+
+.button
+{
+	text-align:center;
+	font-size:14px;
+	font-weight:bold;
+	    font-family:Verdana, Geneva, sans-serif;
+}
+
+.tbl
+{
+	border-style:solid;
+	border-width:1px;
+	border-color:Black;
+}
+
+.cr_width
+{
+	width:5px;
+}
+
+
+/*....................New Id/Classes writter By Rahul............................*/
+#Div_button{
+	border:solid 5px #1082a5;
+	width:600px;
+	font-family:Verdana, Geneva, sans-serif;
+	font-size:12px;
+	margin-left:auto;
+	margin-right:auto;
+	background-color:White;
+	}
+	
+td{}
+
+  .style5
+        {
+            padding-left: 6px;
+            padding-right: 6px;
+            padding-bottom: 5px;
+            padding-top: 5px;
+            font-family:Verdana, Geneva, sans-serif;
+	        font-size:12px;
+            
+        }
+        .style6
+        {
+            height: 30px;
+            width: 34px;
+        }
+  body
+  {
+      background-color:#999;}
+      
+      
+  .TBorder
+  {
+    border:solid 5px #1082a5;
+	font-family:Verdana, Geneva, sans-serif;
+	font-size:12px;
+	width:900px;
+	margin-left:auto;
+	margin-right:auto;
+	background-color:white;}
+	
+	.graph-head
+  {
+	font-family:Verdana, Geneva, sans-serif;
+	font-size:16px;
+	background-color:#1082a5;
+	width:100%;
+	text-align:center;}
+	
+	.ddl
+{
+	font-family:Verdana, Geneva, sans-serif;
+	font-size:11px;	
+	background-color:#fff;
+	width:180px;
+	font-weight:normal;
+	color:Black;
+}
+form
+{
+    margin:0px;
+    padding:0px;}
+#gdv_Report
+{
+    font-family:Verdana, Geneva, sans-serif;
+	font-size:11px;}
+	
+	 .graphtxt
+  {
+	font-family:Verdana, Geneva, sans-serif;
+	font-size:12px;
+	width:290px;
+	background-color:white;
+	padding:5px;}
+	
+.layer1 {
+margin: 0;
+padding: 0;
+width: 500px;
+}
+ 
+.heading {
+margin: 1px;
+color: #fff;
+padding: 3px 10px;
+cursor: pointer;
+position: relative;
+background-color:#1082a5;
+font-weight:bold;
+text-align:right;
+}
+.content {
+padding: 5px 10px;
+background-color:white;
+}
+p { padding: 5px 0; }

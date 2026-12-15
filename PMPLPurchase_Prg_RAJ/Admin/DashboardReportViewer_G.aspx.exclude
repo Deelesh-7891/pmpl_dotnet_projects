@@ -1,0 +1,77 @@
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeFile="DashboardReportViewer_G.aspx.cs"
+    Inherits="Admin_DashboardReportViewer" %>
+
+<%@ Register Assembly="CrystalDecisions.Web, Version=10.5.3700.0, Culture=neutral, PublicKeyToken=692fbea5521e1304"
+    Namespace="CrystalDecisions.Web" TagPrefix="CR" %>
+<link href="../Css/style.css" rel="stylesheet" type="text/css" />
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>Dashboard Report Viewer</title>
+    <style type="text/css">
+        .style1
+        {
+            width: 100%;
+        }
+        *
+        {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <form id="form1" runat="server">
+    <div>
+        <table class="style1">
+            <tr>
+                <td colspan="3" align="center">
+                    <asp:Label ID="lblMsg" runat="server" Font-Bold="True" Font-Size="10pt" 
+                        ForeColor="#FF3300"></asp:Label>
+                </td>
+            </tr>
+            <tr>
+                <td align="right" colspan="3" valign="top"></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td align="right">
+                    <asp:DropDownList ID="ddl_Export" runat="server">
+                        <asp:ListItem Value="0">-----Select-----</asp:ListItem>
+                        <asp:ListItem>PDF</asp:ListItem>
+                        <asp:ListItem>Excel</asp:ListItem>
+                    </asp:DropDownList>
+                    <asp:LinkButton ID="lbtn_Print" runat="server" OnClick="lbtn_Print_Click">Export</asp:LinkButton>
+                </td>
+                <td>
+                    &nbsp;</td>
+            </tr>
+            <tr>
+                <td>
+                    &nbsp;
+                </td>
+                <td align="center">
+                    <asp:Chart ID="ChComn" runat="server" CssClass="tdDashbpardChart">
+                        <Series>
+                            <asp:Series Name="Series1">
+                            </asp:Series>
+                        </Series>
+                        <ChartAreas>
+                            <asp:ChartArea Name="ChartArea1">
+                            </asp:ChartArea>
+                        </ChartAreas>
+                    </asp:Chart>
+                </td>
+                <td>
+                    &nbsp;
+                </td>
+            </tr>
+            <tr>
+                <td colspan="3">
+                    &nbsp;
+                </td>
+            </tr>
+        </table>
+    </div>
+    </form>
+</body>
+</html>

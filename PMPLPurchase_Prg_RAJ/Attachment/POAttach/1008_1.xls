@@ -1,0 +1,37 @@
+<xml version>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+  xmlns:x="urn:schemas- microsoft-com:office: excel"
+ xmlns:ss="urn:schemas-microsoft-com: office:spreadsheet">
+ <Styles>
+ <Style ss:ID="Default" ss:Name="Normal">
+ <Alignment ss:Horizontal="Left" ss:Vertical="Bottom"/>
+ <Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/> <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/> <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/></Borders>
+ <Font/>
+ <Interior/>
+ <NumberFormat/>
+ <Protection/>
+ </Style>
+ 
+ <<Style ss:ID="BoldColumn">
+ <Alignment ss:Horizontal="Left" ss:Vertical="Bottom"/>
+ <Font x:Family="Swiss" ss:Bold="1"/>
+ </Style>
+ <Style ss:ID="StringLiteral">
+ <NumberFormat ss:Format="@"/>
+ </Style>
+ <Style ss:ID="Decimal">
+ <NumberFormat ss:Format="0.0000"/>
+ </Style>
+ <Style ss:ID="Integer">
+ <NumberFormat ss:Format="0"/>
+ </Style>
+ <Style ss:ID="DateLiteral">
+ <NumberFormat ss:Format="mm/dd/yyyy;@"/>
+ </Style>
+ <Style ss:ID="s28">
+<Alignment ss:Horizontal="Left" ss:Vertical="Top" ss:ReadingOrder="LeftToRight" ss:WrapText="1"/>
+<Font x:CharSet="1" ss:Size="9" ss:Color="#808080" ss:Underline="Single"/>
+<Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/> </Style>
+</Styles>
+ <Worksheet ss:Name="Sheet1"><Table><Row><Cell ss:StyleID="BoldColumn"><Data ss:Type="String">AssetType</Data></Cell><Cell ss:StyleID="BoldColumn"><Data ss:Type="String">SerialNumber</Data></Cell><Cell ss:StyleID="BoldColumn"><Data ss:Type="String">AssetDescription</Data></Cell><Cell ss:StyleID="BoldColumn"><Data ss:Type="String">AssetValue</Data></Cell><Cell ss:StyleID="BoldColumn"><Data ss:Type="String">DateofPurchase</Data></Cell><Cell ss:StyleID="BoldColumn"><Data ss:Type="String">Remarks</Data></Cell></Row><Row><Cell ss:StyleID="StringLiteral"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="StringLiteral"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="StringLiteral"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="StringLiteral"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="StringLiteral"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="StringLiteral"><Data ss:Type="String"></Data></Cell></Row></Table> </Worksheet><Worksheet ss:Name="Sheet2"><Table><Row><Cell ss:StyleID="BoldColumn"><Data ss:Type="String">AssetType</Data></Cell><Cell ss:StyleID="BoldColumn"><Data ss:Type="String">AssetDescription</Data></Cell></Row><Row><Cell ss:StyleID="StringLiteral"><Data ss:Type="String">1</Data></Cell><Cell ss:StyleID="StringLiteral"><Data ss:Type="String">Mobile</Data></Cell></Row></Table> </Worksheet></Workbook>

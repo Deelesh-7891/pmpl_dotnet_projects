@@ -1,0 +1,96 @@
+﻿.AutoSearchItem
+{
+	background-color:#DCE4F9;
+	font-family:Verdana;
+	font-size:10px;
+}
+.DefaultRow
+{
+	background-color:Silver;
+}
+.HighlightRow 
+{
+	background-color:#719DDB;
+	font-family:Verdana;
+	font-size:9px;	
+}
+.tdDashbpard
+{
+	text-align:center;
+	font-family:Times New Roman;
+	font-size:12px;	
+	font-weight:bold;
+}
+
+.tdDashbpard:hover 
+{
+	text-align:center;
+	color:green;
+	font-family:Times New Roman;
+	font-size:12px;
+	font-weight:bold;
+	background-color:#A9BCF5;
+}
+
+.hrLine
+{
+	background-image:url(../Admin/images/line.gif);
+	
+}
+.tbl-tdtext
+{
+	text-align:right;
+	color:Black;
+	font-weight:bold;
+	font-family:Times New Roman;
+	font-size:14px;
+	padding:0 10px 0 0;
+	height:25px;
+	vertical-align:top;
+}
+
+.tblBorder
+{
+	text-align:center;
+	font-family:Times New Roman;
+	font-size:18px;	
+	font-weight:bold;
+	color:white;
+}
+
+.ddl
+{
+	font-family:Times New Roman;
+	font-weight:bold;	
+	background-color:#F5FCFF; 
+}
+
+.msg
+{
+	text-align:center;
+	font-size:14px;
+	color:Red;
+	font-weight:bold;
+}
+
+.button
+{
+	text-align:center;
+	font-size:14px;
+	font-weight:bold;
+	font-family:Times New Roman;
+}
+
+.tbl
+{
+	border-style:solid;
+	border-width:1px;
+	border-color:Black;
+}
+
+.cr_width
+{
+	width:5px;
+}
+
+

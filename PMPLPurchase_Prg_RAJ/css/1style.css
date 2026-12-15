@@ -1,0 +1,918 @@
+body,html{margin:0px; padding:0px; font-family:Arial, Helvetica, sans-serif; background:url(../images/topRwBg.jpg) 0 0 repeat-x;}
+
+h1, h2, h3, h4, h5, h6, p, dl, dt, dd, ul, li, ol, header, footer, aside, section, nav, article{margin:0px; padding:0px; list-style:none;}
+
+a{text-decoration:none;}
+a:hover{text-decoration:underline;}
+a img {border:0px;}
+
+.float_left{float:left;}
+.float_right{float:left;}
+.clear{clear:both;}
+
+.mainWrapper{width:1000px; margin:0 auto;}
+
+.topSection{width:1000px; height:25px;}
+.topSectionLeft{float:left; font-size:11px; color:#FFFFFF; line-height:25px;}
+.topSectionLeft span{color:#efbc01;}
+
+.topSectionRight{float:right; text-align:right; color:#FFFFFF; line-height:25px; font-size:11px;}
+
+.topLink{float:right; margin:0 21px 0 0; text-align:right;}
+.topLink a{color:#FFFFFF;}
+.topLink span{padding:0 7px;}
+
+.Hiring{float:right; color:#efbc01;}
+.Hiring a{color:#efbc01;}
+
+
+.topHeader{margin:0px; padding:0px; width:100%; float:left;}
+.logo{background:url(../images/logo.png) 0 0 no-repeat; width:262px; height:53px; display:block; float:left; text-indent:-9999px; margin:16px 0 0 0;}
+
+.searchSection{width:448px; float:left; margin:36px 0 0 151px;}
+.searchCatBox{float:left; width:120px; height:30px; border:solid 1px #d3d3d3; border-radius:3px 0px 0 3px; -moz-border-radius:3px 0px 0 3px; -webkit-border-radius:3px 0px 0 3px; background:#FFFFFF;}
+.searchCatBox select{width:114px; height:20px; border:0; background:transparent; font:12px Arial, Helvetica, sans-serif; color:#838383; margin:5px 0 0 0; padding:0 0 0 5px;}
+.searchKeyBox{float:left; width:287px; height:30px; border-top:solid 1px #d3d3d3; border-bottom:solid 1px #d3d3d3;}
+.searchKeyBox input[type="text"]{width:288px; height:30px; border:0px; padding:0px 13px; background:transparent; font:12px/30px Arial, Helvetica, sans-serif; color:#838383; background:#FFFFFF;}
+
+.searchBtn{background:url(../images/searchBtn.jpg) 0 0 no-repeat; width:39px; height:32px; border:0px; cursor:pointer;}
+
+
+
+.topHeaderRightBox{float:right; width:138px; margin:8px 0 7px 0;}
+.phone{background:url(../images/phoneIcon.jpg) right center no-repeat; font-family:"Microsoft Sans Serif", Arial; font-size:18px; color:#404040; padding:0; width:100%; float:left;} 
+
+.topMyCart{background:url(../images/cartBaket.png) 6px 6px no-repeat #efbc01; width:105px; height:30px; border-radius:3px; -moz-border-radius:3px; -webkit-border-radius:3px; margin:6px 0 0 0; font:bold 12px/30px Arial, Helvetica, sans-serif; color:#FFFFFF; padding:0 0 0 33px; float:left;}
+.topMyCart a{color:#FFFFFF;}
+.topMyCart a:hover{color:#FFFFFF; text-decoration:none;}
+.topMyCart a span{color:#e40015;}
+
+
+
+nav{background:#001251; width:1000px; height:32px; border-radius:3px; -moz-border-radius:3px; -webkit-border-radius:3px; float:left; margin:12px 0 0 0;}
+nav ul{margin:0px; padding:0px;}
+nav ul li{margin:0px; padding:0px 22px; padding:0px 22px; float:left; border-left:solid 1px #002195; border-right:solid 1px #000000; font-size:12px; line-height:32px; cursor:pointer;}
+nav ul li:first-child{border-left:none; padding:0px 22px; border-radius:3px 0px 0px 3px; -moz-border-radius:3px 0px 0px 3px; -webkit-border-radius:3px 0px 0px 3px; background:#efbc01; }
+nav ul li:first-child a{ color:#001251; text-decoration:none; text-shadow:1px 1px 1px #fff;}
+nav ul li:last-child{border-right:none; padding:0px 23px 0 23px; border-radius:0px 3px 3px 0px; -moz-border-radius:0px 3px 3px 0px; -webkit-border-radius:0px 3px 3px 0px;}
+nav ul li a{color:#eaeaea; text-shadow:1px 1px 1px #000;}
+nav ul li:hover, nav ul li.active{background:#efbc01;}
+nav ul li:hover a, nav ul li.active a{color:#001251; text-decoration:none; text-shadow:1px 1px 1px #fff;}
+
+
+
+.MainHeader{width:1000px; float:left; margin:12px 0 0 0;}
+.BannerImg{width:761px; height:390px; padding:1px; position:relative; z-index:1; float:left;} /*background color change*/
+
+ul.BannerPaging{margin:0px auto; padding:0px; position:absolute; left:0px; right:0px; bottom:10px; width: 50px;}
+ul.BannerPaging li{margin:0px 2px 0 0; padding:0px; float:left;}
+ul.BannerPaging li a{background:#48bf2f; width:8px; height:8px; display:block;}
+ul.BannerPaging li a:hover, ul.BannerPaging li.active a{background:#001251;}
+
+
+.todayDeal{width:219px; float:right;}
+.todayDeal h1{width:219px; height:31px; font:bold 14px/31px Arial, Helvetica, sans-serif; color:#FFFFFF; text-indent:10px;
+background: #44c4ea; /* Old browsers */
+background: -moz-linear-gradient(top, #44c4ea 0%, #2ba2de 100%); /* FF3.6+ */
+background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#44c4ea), color-stop(100%,#2ba2de)); /* Chrome,Safari4+ */
+background: -webkit-linear-gradient(top, #44c4ea 0%,#2ba2de 100%); /* Chrome10+,Safari5.1+ */
+background: -o-linear-gradient(top, #44c4ea 0%,#2ba2de 100%); /* Opera 11.10+ */
+background: -ms-linear-gradient(top, #44c4ea 0%,#2ba2de 100%); /* IE10+ */
+background: linear-gradient(to bottom, #44c4ea 0%,#2ba2de 100%); /* W3C */
+}
+
+.todayDealContent{width:206px; height:244px; background:#f5f5f5; border-left:solid 1px #e2e2e2; border-right:solid 1px #e2e2e2; border-bottom:solid 1px #e2e2e2; padding:6px 6px 6px 5px; position:relative; z-index:1; float:left;}
+.todayDealProduct{background:#FFFFFF; width:206px; height:210px; float:left;}
+.todayDealProduct h2{font:bold 12px Arial, Helvetica, sans-serif; color:#001251; background:url(../images/shadowLine.png) center bottom no-repeat; text-align:center; padding:8px 0 15px 0;}
+.todayDealProduct h2 a{color:#001251;}
+
+.todayDealPrice{width:206px; height:34px; text-align:center; background:#dfdfdf; font:bold 18px/34px Arial, Helvetica, sans-serif; color:#3fb126; float:left;}
+.todayDealPrice span{background:url(../images/currencySign.png) 0 center no-repeat; padding:0 0 0 15px;}
+
+.productThumb{width:206px; height:165px; text-align:center; vertical-align:middle; display:table-cell;}
+
+.leftArrow{background:url(../images/leftArrow.png) 0 0 no-repeat; width:22px; height:37px; display:block; position:absolute; left:0px; top:89px; z-index:2;}
+.rightArrow{background:url(../images/rightArrow.png) 0 0 no-repeat; width:22px; height:37px; display:block; position:absolute; right:0px; top:89px; z-index:3;}
+
+
+
+
+.promisesBg{
+background:url(../images/promiseBg.jpg) 0 0 repeat-x;
+
+border:solid 1px #cacaca; height:58px; width:973px; padding:0 0 0 25px;
+border-radius:3px; -moz-border-radius:3px; -webkit-border-radius:3px; float:left; margin:16px 0 0 0;
+position:relative; z-index:2;
+
+}
+
+.PromiseBatch{background:url(../images/promisesImg.png) 0 0 no-repeat; width:76px; height:68px; position:absolute; left:8px; top:-5px;}
+.middleContent{width:1000px; float:left; margin:21px 0 0 0;}
+
+
+.firstCatbox{width:1000px; float:left;}
+.firstCatbox h1{font:bold 18px Arial, Helvetica, sans-serif; color:#091d64; border-bottom:solid 1px #d6d6d6; padding:0 0 5px 0; position:relative; z-index:2; margin:0 0 16px 0;}
+.firstCatbox h1 span.productNumb{color:#48bf2f;}
+
+span.hadingArrow{background:url(../images/hadingArrow.jpg) 0 0 no-repeat; width:10px; height:6px; position:absolute; left:24px; bottom:-6px;}
+
+a.viewMoreProduct{background:#efbc01; height:24px; padding:0 7px; font:11px/24px Arial, Helvetica, sans-serif; color:#091d64; text-shadow:1px 1px 1px #fff; display:block; float:right; border-radius:3px 3px 0px 0; -moz-border-radius:3px 3px 0px 0; -webkit-border-radius:3px 3px 0px 0; position:absolute; z-index:3; right:0px; bottom:0px;}
+
+.productList{width:207px; height:222px; border:solid 1px #f1f1f1; float:left; padding:8px; margin:0 31px 31px 0; /*-webkit-box-shadow: -1px 0px 6px rgba(0, 0, 0, 0.11); -moz-box-shadow:    -1px 0px 6px rgba(0, 0, 0, 0.11); box-shadow:         -1px 0px 6px rgba(0, 0, 0, 0.11);*/}
+.productList:hover{border:solid 1px #c8c8c8; cursor:pointer;}
+.ProductListThumb{width:207px; height:161px; text-align:center; vertical-align:middle; display:table-cell;}
+.productList h2{font:12px Arial, Helvetica, sans-serif; color:#3b3b3b; border-top:solid 1px #f4f4f4; border-bottom:solid 1px #f4f4f4; text-align:center; padding:5px 0 6px 0;}
+.productList h2 a{color:#3b3b3b;}
+.ProductInfo{width:207px;}
+.productPrice{background:url(../images/currencySignYellow.png) 0 center no-repeat; font:bold 18px Arial, Helvetica, sans-serif; color:#eeb60a; padding:0 0 0 17px; float:left; margin:11px 0 0 14px;}
+
+a.AddCart{background:#eeeeee; width:70px; height:22px; font:11px/22px Arial, Helvetica, sans-serif; color:#7c7c7c; text-shadow:1px 1px 1px #fff; display:block; float:right; text-align:center; margin:12px 10px 0 0; border-radius:3px; -moz-border-radius:3px; -webkit-border-radius:3px;}
+
+
+
+
+.AdBannerStart{width:1000px; margin-bottom:26px; float:left;}
+.centerAd{margin:0 50px 0 47px;}
+
+footer{width:1000px; float:left; margin-top:20px;}
+.shopBrand{width:1000px; height:74px; border-bottom:solid 1px #d6d6d6;} /*Css Change*/
+.shopBrandTitle{font:bold 18px/59px Arial, Helvetica, sans-serif; color:#4c4c4c; float:left; width:1000px; background:url(../images/shopBrand.jpg) 0 0 no-repeat; height:9px;}/*Css Change*/
+.brandImage{float:left; width:1000px; height:65px;} /*Css Change*/
+.brandImage img{float:left; margin:0 0 0 44px;}
+
+
+
+
+.footerLink{width:1000px; float:left; margin:13px 0 0 0;}
+
+.HelpDesk{width:241px; float:left; font:11px/18px Arial, Helvetica, sans-serif; color:#001251;}
+.HelpDesk h1{width:241px; font-weight:bold; font-size:11px;}
+.HelpDesk a{color:#001251;}
+
+.width191{width:191px !important;}
+.width251{width:251px !important;}
+
+
+.MakePayment{width:235px; float:right; font:11px/18px Arial, Helvetica, sans-serif; color:#001251; margin-bottom:24px;}
+.MakePayment h1{width:235px; font-weight:bold; font-size:11px;}
+.MakePayment ul{width:235px;}
+.MakePayment ul li{float:left; margin:0 5px 0 0;}
+.MakePayment a{color:#001251;}
+.MakePayment p{width:235px; float:left;}
+
+.securePaymentLogo{width:235px; float:left; margin:14px 0 3px 0;}
+
+.MarL16{margin-left:16px;}
+.MarR12{margin-right:12px;}
+
+.copyRight{width:1000px; float:left; height:30px; border-top:solid 1px #d6d6d6; border-bottom:solid 1px #d6d6d6; margin:0 0 30px 0;}
+
+.Policies{width:auto; float:left; font:11px/30px Arial, Helvetica, sans-serif; color:#001251;}
+.Policies h1{width:auto; font-weight:bold; font-size:11px; float:left;}
+.Policies ul{width:auto; float:left;}
+.Policies ul li{width:auto; float:left; padding:0 2px;}
+.Policies a{color:#001251;}
+
+
+.KeepTouch{width:auto; float:right; font:11px/30px Arial, Helvetica, sans-serif; color:#001251;}
+.KeepTouch h1{width:auto; font-weight:bold; font-size:11px; float:left; margin:0 4px 0 0;}
+.KeepTouch ul{width:auto; float:left;}
+.KeepTouch ul li{width:auto; float:left; padding:5px 2px 0;}
+
+.copyright{font:11px/30px Arial, Helvetica, sans-serif; color:#001251; float:left; margin:0 0 0 274px;}
+
+
+/*****************Product Listing Css********************/
+.Bradcrumbs{width:1000px; float:left; margin:0 0 13px 0;}
+.Bradcrumbs ul{width:100%; float:left;}
+.Bradcrumbs ul li{width:auto; float:left; font:12px Arial, Helvetica, sans-serif; color:#424242; padding:0 5px 0 0;}
+.Bradcrumbs ul li span{color:#ff0000;}
+.Bradcrumbs ul li a{color:#424242;}
+
+.innerMiddle{padding-bottom:20px;}
+
+.leftWrapper{width:228px; float:left;}
+.leftWrapper h1{background:url(../images/refineSearchBg.jpg) 0 0 no-repeat; width:228px; height:31px; float:left; font:bold 14px/31px Arial, Helvetica, sans-serif; color:#ffffff; text-indent:9px;}
+
+.leftBox{width:228px; float:left; margin:0 0 20px 0;}
+.leftBox h2{font:bold 14px/31px Arial, Helvetica, sans-serif; color:#001251; background:#f1f1f1; width:226px; height:31px; border-left:solid 1px #cecece; border-right:solid 1px #cecece; text-indent:9px; float:left;}
+
+.leftBoxContetn{width:220px; border-left:solid 1px #cecece; border-right:solid 1px #cecece; border-bottom:solid 1px #cecece; float:left; padding:12px 3px 10px;}
+.leftBoxContetn ul{width:220px; float:left;}
+.leftBoxContetn ul li{width:220px; float:left; font:12px Arial, Helvetica, sans-serif; color:#001251;}
+.leftBoxContetn ul li p{width:215px; float:left; border-bottom:solid 1PX #f1f1f1; padding:0 0 0 5px;}
+.leftBoxContetn ul li.active p{width:215px; float:left; background:#f1f1f1;}
+.leftBoxContetn ul li.active ul{margin:5px 0 0 29px; width:191px; float:left;}
+.leftBoxContetn ul li.active ul li{width:191px; float:left; font-size:11px; line-height:21px;}
+.leftBoxContetn ul li.active ul li a{color:#001251;}
+
+
+.PriceRefine{width:220px; text-align:center; float:left; font:12px Arial, Helvetica, sans-serif; color:#010101; margin:10px 0;}
+.PriceRefine strong{color:#eeb60a; font-weight:bold;}
+
+.sliderBg{background:url(../images/sliderBg.png) 0 0 no-repeat; width:209px; height:9px; margin:0 auto 15px; clear:both; position:relative; z-index:2;}
+.SliderGreenBg{background:url(../images/sliderGreenBg.png) 0 0 no-repeat; width:207px; height:7px; position:absolute; z-index:3; left:1px; top:1px;}
+.sliderThumbLeft{background:url(../images/sliderThumb.png) 0 0 no-repeat; width:15px; height:15px; display:block; position:absolute; left:0px; top:-3px; z-index:4;}
+.sliderThumbRight{background:url(../images/sliderThumb.png) 0 0 no-repeat; width:15px; height:15px; display:block; position:absolute; right:50px; top:-3px; z-index:4;}
+
+
+.MarBNone{margin-bottom:0px !important;}
+
+
+.RightWraper{width:740px; float:right;}
+.ListingSearchBox{width:740px; float:left;}
+
+.innerHeaderAd{width:740px; float:left; margin:0 0 37px 0;}
+
+.ListingHading{/*border-bottom:solid 1px #d6d6d6;*/ width:740px; padding:0 0 5px 0px; position:relative; z-index:3; float:left; margin:0 0 0px 0;}
+.ListingHading h3{float:left; font:bold 12px Arial, Helvetica, sans-serif; color:#001251; margin:0 10px 0 0;}
+.ListingHading ul{width:auto; float:left; padding:2px 0 0 0;}
+.ListingHading ul li{width:auto !important; float:left; background:url(../images/filterSelectBg.jpg) 0 0 repeat-x; height:16px !important; border:solid 1px #e0e0e0; border-radius:3px; -moz-border-radius:3px; -webkit-border-radius:3px; padding:0 5px !important; font:11px/16px Arial, Helvetica, sans-serif; color:#6b6b6b; margin:0 10px 0 0;}
+.ListingHading ul li a{color:#6b6b6b; padding:0 0px 0 5px;}
+.ListingHading ul li a:hover{text-decoration:none;}
+span.innnerhadingArrow{background:url(../images/hadingArrow.jpg) 0 0 no-repeat; width:10px; height:6px; position:absolute; left:47px; bottom:-6px;}
+
+.sort{width:91px; height:22px; border:solid 1px #abadb3; float:right; font:11px/22px Arial, Helvetica, sans-serif; color:#6b6b6b; padding:2px 0 2px 0;}
+
+
+.innerproductList{width:217px; height:252px; border:solid 1px #f6f6f6; float:left; padding:8px; margin:0 16px 16px 0;}
+.innerproductList:hover{border:solid 1px #e0e0e0;}
+.innerProductListThumb{width:217px; height:181px; text-align:center; vertical-align:middle; display:table-cell;}
+.innerproductList h2{font:12px Arial, Helvetica, sans-serif; color:#3b3b3b; border-top:solid 1px #f4f4f4; border-bottom:solid 1px #f4f4f4; text-align:center; padding:5px 0 6px 0;}
+.innerproductList h2 a{color:#3b3b3b;}
+
+.MarRB16{margin:0 16px 16px 0 !important;}
+
+.MarT17{margin-top:17px !important;}
+.MarT18{margin-top:18px !important;}
+
+.MarRNone{margin-right:0px !important;}
+
+
+.pagingBox{width:740px; float:left;}
+.pagingBox ul{float:right; font:11px Arial, Helvetica, sans-serif; color:#c2c2c2;}
+.pagingBox ul li{float:left; margin:0 0 0 2px;}
+.pagingBox ul li a{color:#001251; background:url(../images/pagingBg.jpg) 0 0 repeat-x; height:17px; display:block; line-height:17px; border:solid 1px #e0e0e0; padding:0 6px;}
+.pagingBox ul li a:hover, .pagingBox ul li.active a{color:#ffffff; background:url(../images/pagingGreenBg.jpg) 0 0 repeat-x; border:solid 1px #48bf2f; text-decoration:none;}
+.pagingBox ul li span{background:url(../images/pagingBg.jpg) 0 0 repeat-x; height:17px; display:block; line-height:17px; border:solid 1px #e0e0e0; padding:0 6px;}
+
+
+
+/**--------------------Product Detail Css-------------------*/
+.productDtlBox{width:1000px; float:left;}
+
+.dtlBoxFirst{width:1000px; float:left;}
+
+.productGallery{width:508px; height:422px; border:solid 1px #d8d8d8; float:left;}
+.BigImg{width:422px; height:422px; border-right:solid 1px #d8d8d8; text-align:center; float:left;}
+.GalleryImgThumb{width:85px; height:405px; margin:6px 0 0 0; float:left;}
+
+.TopArrow{background:url(../images/topArrow.jpg) 0 0 no-repeat; width:20px; height:17px; display:block; margin:0 auto;}
+.BotArrow{background:url(../images/bottomArrow.jpg) 0 0 no-repeat; width:20px; height:17px; display:block; margin:0 auto;}
+.ThumbBox{height:371px; width:85px; overflow:hidden;}
+.ThumbBox ul{margin:0px; padding:0px;}
+.ThumbBox ul li{margin:14px auto 0px; padding:0px; width:74px; height:74px; border:solid 1px #d8d8d8;}
+
+.productInfoBox{width:470px; float:right;}
+.SocialBox{width:468px; float:left; background:url(../images/socialBoxBg.jpg) 0 0 repeat-x; height:62px; border:solid 1px #cecece;}
+.likeBox{width:111px; height:55px; border-right:solid 1px #e8e8e8; font:11px Arial, Helvetica, sans-serif; color:#606060; text-align:center; padding:7px 0 0 0; float:left;}
+.likeBox p{margin:5px 0 0 0;}
+
+.CollectiondBox{width:130px; height:55px; border-right:solid 1px #e8e8e8; font:11px Arial, Helvetica, sans-serif; color:#606060; text-align:center; padding:7px 0 0 0; float:left;}
+.CollectiondBox p{margin:5px 0 0 0;}
+
+
+.ShareBox{width:225px; height:55px; font:11px Arial, Helvetica, sans-serif; color:#606060; text-align:center; padding:7px 0 0 0; float:left;}
+.ShareBox p{margin:5px 0 0 0;}
+
+.MarR7{margin-right:7px;}
+.MarL7{margin-left:7px;}
+.height30{height:30px;}
+
+.productDtlRight{width:442px; height:338px; border:solid 1px #cecece; float:left; margin:9px 0 0 0; padding:11px 13px 0;}
+.productDtlRight h4{font:normal 18px Arial, Helvetica, sans-serif; color:#001251; width:442px; float:left; margin:0 0 6px 0;}
+
+.productDtlRight dl{width:442px; float:left; margin:0 0 6px 0;}
+.productDtlRight dl dt{width:147px; float:left; font:12px Arial, Helvetica, sans-serif; color:#424242;}
+.productDtlRight dl dd{width:295px; float:left; font:12px Arial, Helvetica, sans-serif; color:#001251;}
+.productDtlRight dl dd select{font:11px Arial, Helvetica, sans-serif; color:#9c9c9c; height:22px; border:solid 1px #abadb3; padding:2px 2px 2px 2px;}
+.productDtlRight dl dd span{color:#fda027;}
+
+.PadT5{padding-top:5px !important;}
+.MarT4{margin-top:4px !important;}
+.MarB10{margin-bottom:10px !important;}
+
+.ProductPriceBox{width:442px; float:left; background:url(../images/dotLine.jpg) 0 0 repeat-x; margin:7px 0 0 0; padding:10px 0 0 0;}
+.savePrice{float:left; width:208px; height:49px; background:url(../images/vertLine.jpg) right 0 repeat-y; padding:6px 0 0 6px; font:12px/24px Arial, Helvetica, sans-serif; color:#424242;}
+.savePrice p{width:208px;}
+.savePrice p font{text-decoration:line-through; font:12px/24px Arial, Helvetica, sans-serif;}
+.savePrice p span{width:80px; float:left;}
+
+.offerPrice{width:228px; float:left; text-align:center;}
+.offerPrice h5{width:228px; font:bold 12px Arial, Helvetica, sans-serif; color:#424242; float:left; margin:0 0 3px 0;}
+.offerPrice h6{width:228px; font:bold 18px Arial, Helvetica, sans-serif; color:#eeb60a; float:left; margin:0 0 2px 0;}
+.offerPrice h6 span{background:url(../images/currencySignYellow.png) 0 center no-repeat; padding:0 0 0 17px;}
+.offerPrice p{width:228px; font:11px Arial, Helvetica, sans-serif; color:#424242; float:left;}
+
+.BuyNowBox{background:url(../images/dotLine.jpg) 0 0 repeat-x; width:442px; float:left; margin:9px 0 0 0; padding:18px 0 0 0;}
+
+.YouMayCall{float:left; background:url(../images/phoneIconLeft.jpg) 0 0 no-repeat; height:19px; padding:0 0 0 25px; font:11px/19px Arial, Helvetica, sans-serif; color:#424242; margin:19px 0 0 0;}
+
+.YouMayCall a{color:#001251; text-decoration:underline;}
+.YouMayCall a:hover{text-decoration:none;}
+
+.BuyNowBtn{float:right;}
+.BuyNowBtn input[type="button"]{background:url(../images/buyNowBtn.png) 0 0 no-repeat; width:117px; height:38px; cursor:pointer; border:0px;}
+.BuyNowBtn input[type="button"]:hover{background:url(../images/buyNowBtn.png) 0 -38px no-repeat;}
+
+
+.DtlTabBox{width:978px; border:solid 1px #cecece; padding:20px; float:left; margin:61px 0 0 0; position:relative; z-index:5;}
+.DtlTab{width:1000px; position:absolute; left:-1px; top:-35px; z-index:4;}
+.DtlTab ul{width:1000px; float:left;}
+.DtlTab ul li{width:auto; float:left; margin:0 1px 0 0;}
+.DtlTab ul li a{background:url(../images/tabBg.jpg) 0 0 repeat-x; height:25px; display:block; border-left:solid 1px #cecece; border-right:solid 1px #cecece; border-top:solid 1px #cecece; font:bold 12px Arial, Helvetica, sans-serif; color:#000000; padding:8px 19px 0 19px;}
+.DtlTab ul li a:hover, .DtlTab ul li.active a{background:#fff; height:26px; text-decoration:none;}
+
+
+.TabDtlContent{width:978px; float:left; font:12px Arial, Helvetica, sans-serif; color:#333333;}
+.TabDtlContent h4{width:978px; float:left; font-weight:bold; margin:0 0 13px 0; font-size:12px;}
+.TabDtlContent ul{width:967px; float:left; padding:0 0 0 11px; margin:0 0 14px 0;}
+
+
+
+/************************Login Css Start****************************/
+
+.blackTransBg{background:url(../images/blackTrans.png) 0 0 repeat; width:100%; height:100%; position:fixed; z-index:9998; left:0px; top:0px;}
+.LoginBoxBg{background:url(../images/loginBg.jpg) 0 0 repeat #fff; border:solid 8px #606060; padding:11px 20px 20px; width:674px; position:absolute; z-index:9999; left:0px; right:0px;  top:170px; margin:0 auto; border-radius:10px; -moz-border-radius:10px; -webkit-border-radius:10px;}
+.LoginBoxBg h1{font:bold 18px Arial, Helvetica, sans-serif; color:#091d64; border-bottom:solid 1px #d6d6d6; padding:0 0 11px 0; position:relative; z-index:6; width:674px; float:left;}
+
+.closeIcon{background:url(../images/closeIcon.png) 0 0 no-repeat; width:15px; height:14px; display:block; position:absolute; z-index:8; right:4px; top:3px;}
+
+.loginContent{width:674px; float:left; padding:11px 0 0 0;}
+.loginFormBox{width:279px;}
+.loginFormBox h5{font:bold 12px Arial, Helvetica, sans-serif; color:#091d64; width:279px; float:left; margin:0 0 9px 0;}
+.loginFormBox dl{width:700px; float:left; margin:6px 0 10px 0;}
+.loginFormBox dl dt{width:117px; float:left; text-align:left; padding:0 0 0 5px; font:12px/28px Arial, Helvetica, sans-serif; color:#091d64;}
+.loginFormBox dl dd{width:530px; float:left;}
+.loginFormBox dl dd input[type="text"], .loginFormBox dl dd input[type="password"]{width:201px; height:16px; border:solid 1px #e2e2e2; font:12px Arial, Helvetica, sans-serif; color:#6f6f6f; padding:5px;}
+.loginFormBox dl dd input[type="checkbox"]{margin:0px 5px 0 0;}
+
+.keepLogin{font:11px Arial, Helvetica, sans-serif; color:#6f6f6f; width:213px; float:left;}
+
+.LoginSubmitBox{width:213px; float:left; margin:10px 0 0 0;}
+.LoginBtn{float:left;}
+.LoginBtn input[type="button"]{background:url(../images/loginBtn.png) 0 0 no-repeat; width:87px; height:38px; cursor:pointer; border:0px;}
+.LoginBtn input[type="button"]:hover{background:url(../images/loginBtn.png) 0 -38px no-repeat;}
+
+.forgotPass{float:right; font:11px/38px Arial, Helvetica, sans-serif; color:#091d64;}
+.forgotPass a{color:#091d64;}
+
+.createAccount{width:274px; font:12px Arial, Helvetica, sans-serif; color:#606060; margin:13px 0 0 0; float:left; padding:0 0 0 5px;}
+.createAccount a{color:#091d64;}
+
+.loginSep{background:url(../images/sep.png) 0 0 no-repeat; width:51px; height:168px; float:left; margin:6px 0 0 37px;}
+
+.MarT16{margin-top:16px !important;}
+
+.signUpHadingTxt{font:14px Arial, Helvetica, sans-serif; color:#606060; padding:0 0 0 5px;}
+.registerBg{background:url(../images/registerBg.jpg) 0 0 no-repeat; width:993px; height:486px; float:left;}
+
+.signUpBox{width:386px; float:left; margin:20px 0 0 16px;}
+.chooseSignup{width:386px; float:left;}
+.chooseSignup dl{margin:0px; padding:0px; width:386px; float:left;}
+.chooseSignup dl dt{margin:0px; padding:0px; width:173px; float:left; font:bold 12px Arial, Helvetica, sans-serif; color:#091d64;}
+.chooseSignup dl dd{margin:0px; padding:0px; width:203px; float:left; font:bold 12px Arial, Helvetica, sans-serif; color:#091d64;}
+
+.signUpForm{width:386px; float:left; margin:30px 0 0 10px;}
+.signUpForm dl{width:386px; float:left; margin:0 0 13px 0;}
+.signUpForm dl dt{width:121px; float:left; margin:0 4px 0 0; font:12px Arial, Helvetica, sans-serif; color:#091d64; padding:7px 0 0 0; text-align:right;}
+.signUpForm dl dt span{color:#fe0000;}
+.signUpForm dl dd{width:261px; float:left; margin:0; font:12px Arial, Helvetica, sans-serif; color:#091d64;}
+.signUpForm dl dd input[type="text"], .signUpForm dl dd input[type="password"], .signUpForm dl dd input[type="file"]{width:211px; float:left; margin:0; height:26px; border:solid 1px #e2e2e2;}
+
+
+.PadT7{padding-top:5px !important;}
+
+.termsLink{width:261px;}
+.termsLink a{color:#091d64; text-decoration:underline;}
+.termsLink a:hover{color:#091d64; text-decoration:none;}
+
+
+.RegisterBtn{float:left;}
+.RegisterBtn input[type="button"]{background:url(../images/registerBtn.png) 0 0 no-repeat; width:210px; height:38px; cursor:pointer; border:0px;}
+.RegisterBtn input[type="button"]:hover{background:url(../images/registerBtn.png) 0 -38px no-repeat;}
+
+.subHading{font:bold 12px Arial, Helvetica, sans-serif; color:#091d64; padding:6px 0 5px 125px; float:left;}
+
+
+/*----------------------My Account Css-----------------------*/
+
+.myAccountWraper{width:1000px; float:left; margin:10px 0 0 0;}
+
+.myAccountLeft{width:176px; float:left;}
+.myAccountLeft h1{background:url(../images/refineSearchBg.jpg) 0 0 no-repeat; height:31px; width:176px; font:bold 14px/31px Arial, Helvetica, sans-serif; color:#ffffff; text-indent:7px;}
+.AccountLeftBox{width:174px; border-left:solid 1px #cecece; border-right:solid 1px #cecece; border-bottom:solid 1px #cecece; padding:0px 0 0 0; float:left;}
+
+.AccountLeftBox h2{font:bold 14px/31px Arial, Helvetica, sans-serif; color:#001251; height:31px; width:174px; background:#f8f8f8; text-indent:7px; margin:8px 0 5px 0; float:left;}
+
+.AccountLeftBox ul{ width:163px; float:left; margin:0 0px 0 5px;}
+.AccountLeftBox ul li{ width:158px; float:left; margin:0; padding:3px 0px 6px 5px; font:12px Arial, Helvetica, sans-serif; color:#001251; border-bottom:solid 1px #f1f1f1;}
+.AccountLeftBox ul li a{color:#001251;}
+
+
+
+
+
+
+.myAccountRight{width:801px; float:right;}
+.alertInfo{width:790px; height:29px; background:#fffcf0; border:solid 1px #efbc01; padding:6px 0 0 9px; font:12px/25px Arial, Helvetica, sans-serif; color:#313131; margin:0 0 12px 0;}
+.alertInfo a{color:#001251; text-decoration:underline;}
+.alertInfo a:hover{color:#001251; text-decoration:none;}
+.alertInfo img{margin-right:10px;}
+
+.accountWelcomeMsg{width:743px; background:#f8f8f8; padding:25px 26px 24px 32px; float:left;}
+.accountWelcomeMsg h1{font:bold 18px Arial, Helvetica, sans-serif; color:#001251; line-height:18px;}
+.accountWelcomeMsg p{font:normal 14px Arial, Helvetica, sans-serif; color:#868686; line-height:18px;}
+
+a.startShoppinBtn{background:url(../images/startShoping.png) 0 0 no-repeat; width:210px; height:38px; cursor:pointer; border:0px; display:block; float:right;}
+a.startShoppinBtn:hover{background:url(../images/startShoping.png) 0 -38px no-repeat;}
+
+
+.myAccountTable{width:801px; float:left; margin:10px 0 0 0;}
+.myAccountTable h1{font:bold 18px Arial, Helvetica, sans-serif; color:#091d64; border-bottom:solid 1px #d6d6d6; padding:0 0 5px 0; position:relative; z-index:2; margin:0 0 16px 0;}
+.myAccountTable h1 span.productNumb{color:#48bf2f;}
+
+
+.tableContent{font:12px Arial, Helvetica, sans-serif; color:#474747; border:solid 1px #cccccc;}
+.tableHading{font:bold 12px Arial, Helvetica, sans-serif; color:#474747; background:#daf0f8; padding:0 17px;}
+.colContent{border-bottom:solid 1px #cccccc; padding:0 17px;}
+.colContentRight{border-right:solid 1px #cccccc;}
+.colContent span{color:#001251;}
+
+
+
+/*---------------------------------31-01-2013 Css---------------------------------------------*/
+
+/**********About us css**********/
+.aboutUsArea{width:993px; height:auto; float:left;}
+.aboutUsArea h2{font:bold 18px Arial, Helvetica, sans-serif; color:#efbc01; margin:30px 0 0 0; width:100%; float:left;}
+
+.abtCmpny{width:993px; float:left; height:auto; font:12px/18px Arial, Helvetica, sans-serif; color:#434343; text-align:justify;}
+.abtCmpny p{margin:0px; padding:0px;}
+.abtCmpny p strong{color:#001251;}
+.abtCmpny p img{margin:0px 0 10px 10px; padding:0px;}
+
+
+.CmpnyMangment{width:993px; float:left; height:auto; font:12px/18px Arial, Helvetica, sans-serif; color:#434343; text-align:justify; margin:38px 0 0 0;}
+.CmpnyMangment h2{background:url(../images/cmpnyManagmentBg.jpg) 0 0 repeat-x; height:29px; border:solid 1px #d6d6d6; width:981px; font:14px/29px Arial, Helvetica, sans-serif; color:#091d64; font-weight:normal; padding:0 0 0 10px; position:relative; z-index:2; margin:0 0 14px 0;}
+
+.downBlueArrow{background:url(../images/downBlueArrow.png) 0 0 no-repeat; width:17px; height:15px; position:absolute; right:20px; top:7px; z-index:2;}
+
+.CmpnyMangment p img{margin:0px 0 10px 10px; padding:0px;}
+
+.CmpnyMangment dl{width:993px; float:left; margin:0px 0 20px 0; padding:0px;}
+.CmpnyMangment dl dt{width:124px; float:left; margin:0px; padding:0px;}
+.CmpnyMangment dl dt div{width:124px; float:left; padding:0px; background:url(../images/photoFrame.jpg) 0 0 no-repeat; height:144px; text-align:center; padding:7px 0 0 0;}
+.CmpnyMangment dl dt div img{width:102px; height:110px; border:solid 1px #b5b5b5;}
+.CmpnyMangment dl dt div h3{font:italic 9px Arial, Helvetica, sans-serif; color:#efbc01; margin:11px 0 0 0; text-transform:uppercase;}
+
+.CmpnyMangment dl dd{width:859px; float:left; margin:0px; padding:0px 0 0 10px;}
+.CmpnyMangment dl dd h4{font:bold 12px Arial, Helvetica, sans-serif; color:#48bf2f; margin:7px 0 20px 0;}
+
+.CmpnyMangment ol{line-height:30px; margin:0px 0 0 0; width:100%; float:left;}
+
+
+.shopigCart{font:11px/22px Arial, Helvetica, sans-serif; color:#545454; float:right; background:url(../images/cartIcon.png) 0 0 no-repeat; padding:0 0 0 25px;}
+.shopigCart a{color:#545454;}
+.Protaction{width:113px; margin:6px 0 0 0; float:right; text-align:right;}
+
+.cashDelivery{width:993px; float:left; margin:20px 0 0 0; padding:0 0 10px 0;}
+.cashDelivery h3{background:url(../images/checkIcon.jpg) 0 0 no-repeat; padding:0 0 20px 20px; font:bold 14px Arial, Helvetica, sans-serif; color:#48bf2f;}
+.cashDelivery p{font:12px/18px Arial, Helvetica, sans-serif; color:#434343; text-align:justify;}
+.cashDelivery p img{margin:0px 10px 10px 0px; padding:0px;}
+.cashDelivery p a{color:#016396;}
+
+.cashDelivery ul{width:993px; float:left; margin:10px 0 0 0; padding:0px; font:12px/22px Arial, Helvetica, sans-serif; color:#434343;}
+.cashDelivery ul li{width:975px; float:left; margin:0px; padding:0px 0 0 18px; background:url(../images/rightArrowBlue.jpg) 0 8px no-repeat;}
+.cashDelivery ul li a{color:#003793;}
+
+
+.faq{width:993px; float:left; margin:20px 0 0 0; padding:0 0 10px 0;}
+.faq h3{padding:0 0 10px 0px; font:bold 14px Arial, Helvetica, sans-serif; color:#656565; border-bottom:solid 1px #d6d6d6; margin:0 0 10px 0;}
+.faq p{font:12px/18px Arial, Helvetica, sans-serif; color:#434343; text-align:justify;}
+.faq p img{margin:0px 10px 10px 0px; padding:0px;}
+.faq p a{color:#016396;}
+
+.faq ul{width:993px; float:left; margin:10px 0 0 0; padding:0px; font:12px/22px Arial, Helvetica, sans-serif; color:#434343;}
+.faq ul li{width:975px; float:left; margin:0px; padding:0px 0 0 18px; background:url(../images/rightArrowBlue.jpg) 0 8px no-repeat;}
+.faq ul li a{color:#003793;}
+
+
+.tblHdBg{background:url(../images/tableHadBg.jpg) 0 0 repeat-x; height:36px; vertical-align:middle; font:bold 12px Arial, Helvetica, sans-serif; padding:0 0 0 10px;}
+
+.tblContent{font:14px Arial, Helvetica, sans-serif; margin:20px 0 0 0;}
+
+.postDelivery{width:100%; float:left; margin:20px 0 0 0;}
+.postDelivery img{border:solid 1px #c8c8c8; padding:2px;}
+
+
+.deliveryBoxBg{background:#fff; height:108px; width:954px; float:left; padding:14px; font:12px Arial, Helvetica, sans-serif; color:#434343;}
+
+.deliveryBoxBg{width:954px; float:left;}
+.deliveryBoxBg dl{width:963px; float:left; margin:19px 0 0 0;}
+.deliveryBoxBg dl dt{width:88px; float:left; line-height:28px;}
+.deliveryBoxBg dl dd{width:875px; float:left;}
+.deliveryBoxBg dl dd input[type="text"]{width:211px; height:26px; float:left; border:solid 1px #e2e2e2;}
+.deliveryBoxBg dl dd input[type="button"]{background:url(../images/submitBtn.jpg) 0 0 no-repeat transparent; width:87px; height:26px; border:0px; cursor:pointer; float:left; margin:1px 0 0 8px;}
+.deliveryBoxBg dl dd input[type="button"]:hover{background:url(../images/submitBtn.jpg) 0 -26px no-repeat transparent;}
+
+.pinCodeBox{width:963px; float:left; margin:13px 0 0 0;}
+.pinCodeBox p{float:left; font:14px/32px Arial, Helvetica, sans-serif; color:#091d64;}
+.pinCodeBox a.continueShop{background:url(../images/continueShopBtn.jpg) 0 0 no-repeat; width:141px; height:32px; display:block; float:right; cursor:pointer;}
+.pinCodeBox a.continueShop:hover{background:url(../images/continueShopBtn.jpg) 0 -32px no-repeat;}
+
+
+.ShippingTopInfo{width:963px; float:left; font:14px/22px Arial, Helvetica, sans-serif; color:#001251; margin:10px 0 20px 0;}
+.ShippingTopInfo ul{width:963px; float:left;}
+.ShippingTopInfo ul li{width:auto; float:left; background:url(../images/checkIcon.jpg) 0 2px no-repeat; padding:0 35px 0 25px;}
+
+
+.terms{width:993px; float:left; margin:20px 0 0 0; padding:0 0 10px 0;}
+.terms h3{padding:0 0 10px 0px; font:bold 16px Arial, Helvetica, sans-serif; color:#091d64;}
+.terms p{font:12px/18px Arial, Helvetica, sans-serif; color:#434343; text-align:justify;}
+.terms p img{margin:0px 10px 10px 0px; padding:0px;}
+.terms p a{color:#016396;}
+
+.terms ul{width:993px; float:left; margin:10px 0 0 0; padding:0px; font:12px/22px Arial, Helvetica, sans-serif; color:#434343;}
+.terms ul li{width:975px; float:left; margin:0px; padding:0px 0 0 18px; background:url(../images/rightArrowBlue.jpg) 0 8px no-repeat;}
+.terms ul li a{color:#003793;}
+
+
+.Security dl{width:993px; float:left; margin:0 0 10px 0;}
+.Security dl dt{width:991px; float:left; background:url(../images/cmpnyManagmentBg.jpg) 0 0 repeat-x; height:29px; border:solid 1px #d6d6d6; font:bold 16px/29px Arial, Helvetica, sans-serif; color:#091d64;}
+.Security dl dt a{width:971px; color:#091d64; margin:0 auto; display:block; background:url(../images/downBlueArrow.png) right 7px no-repeat;}
+.Security dl dt a:hover, .Security dl dt.active a{background:url(../images/upBlueArrow.png) right 7px no-repeat; text-decoration:none;}
+.Security dl dd{width:993px; float:left; padding:10px 0 0 0;}
+
+.Security dl dd h3{padding:0 0 10px 0px; font:bold 16px Arial, Helvetica, sans-serif; color:#091d64;}
+.Security dl dd p{font:12px/18px Arial, Helvetica, sans-serif; color:#434343; text-align:justify;}
+.Security dl dd p img{margin:0px 10px 10px 0px; padding:0px;}
+.Security dl dd p a{color:#016396;}
+
+.Security dl dd ul{width:993px; float:left; margin:10px 0 0 0; padding:0px; font:12px/22px Arial, Helvetica, sans-serif; color:#434343;}
+.Security dl dd ul li{width:975px; float:left; margin:0px; padding:0px 0 0 18px; background:url(../images/rightArrowBlue.jpg) 0 8px no-repeat;}
+.Security dl dd ul li a{color:#003793;}
+
+
+.helpDeskBox{width:993px; float:left; margin:20px 0 0 0;}
+.helpDeskBg{background:url(../images/cmpnyManagmentBg.jpg) 0 0 repeat-x; height:29px; border:solid 1px #d6d6d6; font:normal 14px/29px Arial, Helvetica, sans-serif; color:#091d64; margin:0 0 31px 0;}
+.helpDeskBg h4{float:left; font-weight:normal; padding:0 0px 0 10px;}
+.helpDeskBg h5{float:right; font-weight:normal; font:12px/29px "Comic Sans MS"; color:#434343; padding:0 10px 0 0;}
+
+
+.MailBox{width:330px; float:left;}
+.MailBox ul{width:100%; float:left; background:url(../images/dashLine.jpg) 0 0 repeat-x;}
+.MailBox ul li{width:100%; float:left; font:12px/18px Arial, Helvetica, sans-serif; color:#aeaeae; text-align:center; background:url(../images/dashLine.jpg) 0 bottom repeat-x; padding:5px 0 11px 0;}
+.MailBox ul li a{color:#aeaeae;}
+.MailBox ul li p{color:#efbc01;}
+
+.MailImgBox{width:638px; float:left; background:url(../images/contactBg.jpg) 0 0 no-repeat; height:187px; margin:0 0 0 25px; padding:20px 0 0 0;}
+
+.mailBoxFirst{width:212px; float:left;}
+.mailBoxFirst a{font:12px/20px Arial, Helvetica, sans-serif; color:#0044b4; text-align:center;}
+.mailBoxFirst p{font:12px/20px Arial, Helvetica, sans-serif; color:#404040; text-align:center;}
+.mailBoxFirst span{font:12px/20px Arial, Helvetica, sans-serif; color:#48bf2f; font-weight:bold; text-align:center;}
+
+.PadT10{padding-top:10px;}
+
+.CustomerSupportForm{width:993px; float:left; margin:51px 0 0 0;}
+.CustomerSupportForm h4{background:url(../images/headPhone.jpg) 0 0 no-repeat; padding:0 0 5px 40px; font:14px/34px Arial, Helvetica, sans-serif; color:#434343; margin:0 0 25px 0; border-bottom:solid 1px #E9E9E9;}
+
+.CustomerSupportForm dl{width:993px; float:left; margin:0 0 10px 0;}
+.CustomerSupportForm dl dt{width:184px; float:left; font:12px/28px Arial, Helvetica, sans-serif; color:#434343; text-align:right; margin:0 10px 0 0px;}
+.CustomerSupportForm dl dd{width:799px; float:left; font:12px/28px Arial, Helvetica, sans-serif; color:#091d64;}
+.CustomerSupportForm dl dd select{width:210px; height:32px; font:12px/28px Arial, Helvetica, sans-serif; color:#091d64; border:solid 1px #7f9db9; padding:3px;}
+.CustomerSupportForm dl dd input[type="text"]{width:206px; height:24px; font:12px/28px Arial, Helvetica, sans-serif; color:#091d64; border:solid 1px #7f9db9; padding:3px;}
+.CustomerSupportForm dl dd textarea{width:632px; height:60px; font:12px/28px Arial, Helvetica, sans-serif; color:#091d64; border:solid 1px #7f9db9; padding:3px; resize:none;}
+		.CustomerSupportForm dl dd input[type="file"]{width:211px; height:23px; font:12px/28px Arial, Helvetica, sans-serif; color:#091d64; border:solid 1px #7f9db9; padding:3px;}
+.CustomerSupportForm dl dd p{font:11px Arial, Helvetica, sans-serif; color:#6f6f6f;}
+
+.submitBtn{background:url(../images/submitNewBtn.jpg) 0 0 no-repeat; width:120px; height:38px; cursor:pointer; border:0px;}
+.submitBtn:hover{background:url(../images/submitNewBtn.jpg) 0 -38px no-repeat;}
+
+.KnookDoorForm{width:993px; float:left; margin:20px 0 0 0;}
+.KnookDoorForm h4{background:url(../images/knookDoor.jpg) 0 0 no-repeat; padding:0 0 5px 40px; font:14px Arial, Helvetica, sans-serif; color:#434343; margin:0 0 25px 0; border-bottom:solid 1px #E9E9E9;}
+.KnookDoorForm h4 strong{font:bold 14px Arial, Helvetica, sans-serif; color:#48bf2f;}
+
+/*New Css 15-02-2013*/
+.bigbanner{position:absolute; top:25px; left:0px; right:0px; margin:0 auto; z-index:-50;  text-align:center; background:url(../images/bannerImgNew.jpg) center top no-repeat; height:519px;}
+
+.addBanner{width:199px; float:right;}
+
+
+.brandImage ul{width:1000px; float:left; height:65px; list-style:none; margin:0px; padding:0px;}
+.brandImage ul li{width:auto; float:left; height:65px; background:url(../images/sepVertLine.jpg) right center no-repeat; padding:0 14px 0 0; margin:0 13px 0 0; list-style:none;}
+.brandImage ul li img{margin:13px 0 0 0;}
+
+.lastCellMarnone{margin:0px !important; padding:0px !important; background:none !important;}
+.tv_icon{background:url(../images/tv_icon.jpg) 0 5px no-repeat; padding:0 0 0 20px;}
+
+.FullWraper{width:1000px; float:right;}
+.FullinnerHeaderAd{width:1000px; float:left; margin:0 0 20px 0;}
+
+.FullListingSearchBox{width:1000px; float:left;}
+
+.FullListingHading{border-bottom:solid 1px #d6d6d6; width:1000px; padding:0 0 5px 0px; position:relative; z-index:3; float:left; margin:0 0 16px 0;}
+.FullListingHading h3{float:left; font:bold 18px Arial, Helvetica, sans-serif; color:#001251; margin:0 10px 0 0; text-transform:uppercase;}
+.FullListingHading ul{width:auto; float:left;}
+.FullListingHading ul li{width:113px; float:left; height:24px; padding:0; font:11px/16px Arial, Helvetica, sans-serif; color:#6b6b6b; margin:0 8px 0 0;}
+.FullListingHading ul li select{width:113px; float:left; height:24px; padding:2px; font:11px/16px Arial, Helvetica, sans-serif; color:#6b6b6b; margin:0;}
+
+.FullinnerproductList{width:207px; height:292px; border:solid 1px #eaeaea; float:left; padding:8px; margin:0 31px 31px 0; /*-webkit-box-shadow: -1px 0px 6px rgba(0, 0, 0, 0.11); -moz-box-shadow:    -1px 0px 6px rgba(0, 0, 0, 0.11); box-shadow:         -1px 0px 6px rgba(0, 0, 0, 0.11);*/ position:relative; cursor:pointer;}
+.FullinnerproductList:hover{border:solid 1px #c8c8c8;}
+.FullinnerproductListThumb{width:207px; height:213px; text-align:center; vertical-align:middle; display:table-cell;}
+.FullinnerproductList h2{font:12px Arial, Helvetica, sans-serif; color:#3b3b3b; border-top:solid 1px #f4f4f4; border-bottom:solid 1px #f4f4f4; text-align:center; padding:5px 0 6px 0;}
+.FullinnerproductList h2 a{color:#3b3b3b;}
+
+.produtOfferPer{background:#f4f4f4; height:18px; width:100%; float:left;}
+.offerPriceNew{float:left; padding:0 0 0 8px; font:12px/18px Arial, Helvetica, sans-serif; color:#868686; text-decoration:line-through;}
+.offerPerchantage{background:url(../images/offerPerchantage.png) 0 0 no-repeat; width:59px; height:17px; float:right; font:bold 11px/17px Arial, Helvetica, sans-serif; color:#fff; padding:0 0 0 20px;}
+
+.MarT9{margin-top:9px !important;}
+.MarT10{margin-top:10px !important;}
+
+.width1000{width:1000px;}
+
+.getExtra{width:225px; float:left; text-align:center;}
+.getExtra h2{width:225px; float:left; font:16px Arial, Helvetica, sans-serif; color:#5e5e5e; margin:2px 0 0 0;}
+.getExtra h2 span{font-size:18px; font-weight:bold; color:#fe0000;}
+
+.getExtra h3{width:225px; float:left; font:14px Arial, Helvetica, sans-serif; color:#606060; margin:8px 0 0 0;}
+.getExtra h3 span{font-weight:bold; color:#48bf2f;}
+
+
+
+/*----------------------19-02-2013---------------------*/
+.aboutCheckBox{width:1000px; float:left;}
+.aboutCheckBox h1{font:bold 16px Arial, Helvetica, sans-serif; color:#091d64; border-bottom:solid 1px #d6d6d6; padding:0 0 5px 0; position:relative; z-index:2; margin:0 0 16px 0;}
+
+
+.aboutCheckBox h1 span.productNumb{color:#48bf2f;}
+.MarR15{margin-right:15px;}
+
+.aboutInfoBox{width:1000px; float:left; margin:10px 0 0 0;}
+
+.aboutSubHading h6{height:auto; border-bottom:solid 1px #e9e9e9; width:968px; font:bold 14px/29px Arial, Helvetica, sans-serif; color:#656565; padding:0 0 3px 23px; position:relative; z-index:2; margin:0 0 14px 0; background:url(../images/checkNewIcon.png) 0 4px no-repeat;}
+
+.aboutInfo{width:489px; float:left;}
+
+.greenBox{background:url(../images/greenBox.png) 0 0 no-repeat; width:200px; height:285px; float:left; margin:3px 0 0 3px; font:11px/15px Arial, Helvetica, sans-serif; color:#FFFFFF; padding:14px 20px 0 30px;}
+
+.orangeBox{background:url(../images/oraneBox.png) 0 0 no-repeat; width:200px; height:285px; float:left; margin:3px 0 0 3px; font:11px/15px Arial, Helvetica, sans-serif; color:#FFFFFF; padding:14px 20px 0 30px;}
+
+.grayBox{background:url(../images/grayBox.png) 0 0 no-repeat; width:200px; height:285px; float:left; margin:3px 0 0 3px; font:11px/15px Arial, Helvetica, sans-serif; color:#FFFFFF; padding:14px 30px 0 20px;}
+
+.pinkBox{background:url(../images/pinkBox.png) 0 0 no-repeat; width:200px; height:285px; float:left; margin:3px 0 0 3px; font:11px/15px Arial, Helvetica, sans-serif; color:#FFFFFF; padding:14px 30px 0 20px;}
+
+.blueBox{background:url(../images/blueBox.png) 0 0 no-repeat; width:200px; height:285px; float:left; margin:3px 0 0 3px; font:11px/15px Arial, Helvetica, sans-serif; color:#FFFFFF; padding:14px 20px 0 30px;}
+
+
+.orangeRightBox{background:url(../images/orangeRightBox.png) 0 0 no-repeat; width:200px; height:285px; float:left; margin:3px 0 0 3px; font:11px/15px Arial, Helvetica, sans-serif; color:#FFFFFF; padding:14px 30px 0 20px;}
+
+
+.text16{font-size:16px !important;}
+
+.MailImgBoxNew{width:993px; float:left; height:auto; margin:0 0 0 0px; padding:0px 0 31px 0;}
+
+.mailBoxFirstNew{width:331px; float:left;}
+.mailBoxFirstNew a{font:12px/20px Arial, Helvetica, sans-serif; color:#0044b4; text-align:center;}
+.mailBoxFirstNew p{font:12px/20px Arial, Helvetica, sans-serif; color:#404040; text-align:center;}
+.mailBoxFirstNew span{font:12px/20px Arial, Helvetica, sans-serif; color:#48bf2f; font-weight:bold; text-align:center;}
+
+.MailBoxNew{width:993px; float:left; background:url(../images/dashLine.jpg) 0 0 repeat-x;}
+.MailBoxNew ul{width:100%; float:left; background:url(../images/dashLine.jpg) 0 bottom repeat-x;}
+.MailBoxNew ul li{width:33%; float:left; text-align:center; padding:30px 0 35px 0;}
+.MailBoxNew ul li a{color:#aeaeae;}
+.MailBoxNew ul li p{color:#efbc01;}
+
+.mapBox{width:988px; float:left; padding-bottom:20px;}
+.mapBox h5{font:bold 11px Arial, Helvetica, sans-serif; color:#5a5957; margin:0 0 25px 0;}
+
+.mapLeftBox{float:left; width:264px;}
+.mapLftHadingBg{background:#efd160; width:254px; height:25px; font:bold 12px/25px Arial, Helvetica, sans-serif; color:#252525; padding:0 5px;}
+
+.mapLeftBox ul{width:264px; float:left;}
+.mapLeftBox ul li{width:244px; float:left; background:url(../images/mapIcon.jpg) 0 5px no-repeat; padding:5px 0 0px 20px; font:bold 11px/18px Arial, Helvetica, sans-serif; color:#252525;}
+.mapLeftBox ul li span{font:normal 11px Arial, Helvetica, sans-serif; color:#777777;}
+
+.mapLeftBox ul li div.nearKM{font:normal 8px Arial, Helvetica, sans-serif; color:#7f7f7f; text-align:right; width:245px; float:right; background:url(../images/mapSepLine.jpg) 0 center no-repeat;}
+
+
+
+
+.mapRightBox{float:right;}
+
+.text11{font-size:11px;}
+
+.internetBanking{font:bold 12px Arial, Helvetica, sans-serif; color:#434343; border-left:solid 1px #f0f0f0; border-top:solid 1px #f0f0f0; border-right:solid 1px #a0a0a0; border-bottom:solid 1px #a0a0a0;}
+.internetBanking a{color:#434343;}
+
+.internetBankingColBrdr{border-right:solid 1px #f0f0f0; border-bottom:solid 1px #f0f0f0; border-left:solid 1px #a0a0a0; border-top:solid 1px #a0a0a0;}
+
+.GreenTxt{color:#45be2c !important;}
+.GrayTxt{color:#656565 !important;}
+
+.tblContentBorder{border-left:solid 1px #f0f0f0; border-top:solid 1px #f0f0f0; border-right:solid 1px #a0a0a0; border-bottom:solid 1px #a0a0a0;}
+
+.ShippingTopInfoNew{width:1000px; float:left; font:16px/22px Arial, Helvetica, sans-serif; color:#646464; margin:10px 0 20px 0;}
+.ShippingTopInfoNew ul{width:1000px; float:left;}
+.ShippingTopInfoNew ul li{width:auto; float:left; background:url(../images/checkNewIcon.png) 0 2px no-repeat; padding:0 26px 0 25px;}
+
+
+.PadRNone{padding-right:0px !important;}
+
+.CustomerProtection{width:1000px; float:left;}
+
+.DashVline{background:url(../images/dashVLine.jpg) right 0 repeat-y;}
+.DashHLine{background:url(../images/dashHLine.jpg) 0 bottom repeat-x;}
+
+.PadB10{padding-bottom:10px;}
+
+.protectionTxt h7{font:bold 14px Arial, Helvetica, sans-serif; color:#656565; padding:0 0 10px 0; width:100%; float:left;}
+.protectionTxt p{font:normal 12px/18px Arial, Helvetica, sans-serif; color:#656565; text-align:justify; width:100%; float:left;}
+
+
+.videoBox{width:1000px; float:left;}
+
+.quoteList{width:1000px; float:left; margin:25px 0 0 0;}
+.Pad20{padding:20px;}
+
+.quoteText h3{font:bold 14px/21px Arial, Helvetica, sans-serif; color:#081c64;}
+.quoteText h4{font:normal 14px/21px Arial, Helvetica, sans-serif; color:#081c64;}
+.quoteText p{font:normal 12px/18px Arial, Helvetica, sans-serif; color:#434343; margin:5px 0 5px 0; text-align:justify;}
+
+.aboutSubHadingNew p{font:normal 12px Arial, Helvetica, sans-serif; color:#434343; margin:0 0 20px 0;}
+
+.registerBgNew{background:url(../images/registerNewBg.jpg) 0 0 no-repeat; width:1000px; height:529px; float:left;}
+.signUpBoxNew{width:382px; float:right; margin:35px 46px 0 0px;}
+.chooseSignupNew{width:386px; float:left;}
+.chooseSignupNew dl{margin:0px; padding:0px; width:386px; float:left;}
+.chooseSignupNew dl dt{margin:0px; padding:0px; width:173px; float:left; font:bold 12px Arial, Helvetica, sans-serif; color:#091d64;}
+.chooseSignupNew dl dd{margin:0px; padding:0px; width:203px; float:left; font:bold 12px Arial, Helvetica, sans-serif; color:#091d64; text-align:right;}
+
+.signUpFormNew{width:386px; float:left; margin:20px 0 0 10px;}
+.signUpFormNew dl{width:386px; float:left; margin:0 0 13px 0;}
+.signUpFormNew dl dt{width:121px; float:left; margin:0 4px 0 0; font:bold 12px Arial, Helvetica, sans-serif; color:#434343; padding:7px 0 0 0; text-align:right;}
+.signUpFormNew dl dt span{color:#fe0000;}
+.signUpFormNew dl dd{width:261px; float:left; margin:0; font:bold 12px Arial, Helvetica, sans-serif; color:#434343;}
+.signUpFormNew dl dd input[type="text"], .signUpFormNew dl dd input[type="password"], .signUpFormNew dl dd input[type="file"]{width:242px; float:left; margin:0; height:24px; border:solid 1px #7f9db9;}
+
+.signUpFormNew dl dd select{width:242px; float:left; margin:0; height:32px; border:solid 1px #7f9db9; padding:2px;}
+
+.MarTNone{margin-top:0px;}
+
+.subHadingNew{font:bold 12px Arial, Helvetica, sans-serif; color:#8b8b8b; padding:6px 0 5px 0px; float:left;}
+
+.offerBox{background:url(../images/offerBox.png) 0 0 no-repeat; width:16px; height:56px; position:absolute; left:10px; top:-4px;}
+
+.GreenPin{background:url(../images/mapPin.jpg) 0 5px no-repeat !important;}
+.GreenPinB{background:url(../images/mapPinB.jpg) 0 5px no-repeat !important; height:30px;}
+
+.text12{font-size:12px;}
+
+.PadL10{padding-left:10px;}
+
+ul.MarTNone{margin-top:0px !important;}
+
+.bgNone{background:none !important;}
+
+.MapIcon1{background-image:url(../images/mapIcon1.jpg) !important;}
+
+
+
+/*------------------------03-03-2013--------------------------*/
+
+.MyAccountNav{width:1000px; float:left; height:33px; border-top:solid 1px #d6d6d6; border-bottom:solid 1px #d6d6d6;}
+.MyAccountNav ul{width:1000px; float:left; font:12px/21px Arial, Helvetica, sans-serif; color:#434343;}
+.MyAccountNav ul li{width:auto; float:left; text-align:center; padding:0 39px; border-right:solid 1px #d6d6d6; height:21px; margin:6px 0 0 0;}
+.MyAccountNav ul li a{color:#434343;}
+.MyAccountNav ul li:last-child{border-right:0;}
+
+
+.myAccountMsg{width:1000px; float:left;}
+.myAccountMsg h2{font:bold 12px Arial, Helvetica, sans-serif; color:#64646; margin:0px 0 10px 0; padding:0px;}
+.myAccountMsg p{font:normal 12px/18px Arial, Helvetica, sans-serif; color:#434343; margin:0px; padding:0px;}
+
+
+.myAccountLeftNew{width:646px; float:left;}
+.myAcntLftTbl{width:644px; float:left; border:solid 1px #eeeeee; position:relative; padding:0px 0 15px 0; margin:30px 0 0 0;}
+.myAcntLftTbl h1{font:bold 12px Arial, Helvetica, sans-serif; color:#48bf2f; position:absolute; left:15px; top:-9px; background:#fff; padding:0px 5px 0px 5px;}
+a.viewAllTxt{font:12px Arial, Helvetica, sans-serif; color:#04839a; text-decoration:underline; float:right; padding:6px 10px 0 0;}
+a.viewAllTxt:hover{text-decoration:none;}
+.myAcntBg{background:#f8f8f8; font:bold 12px Arial, Helvetica, sans-serif; color:#808080; text-transform:uppercase;}
+.TblbdrRht{border-right:solid 1px #e4e4e4;}
+
+.myAcntTblTxt{font:12px Arial, Helvetica, sans-serif; color:#808080; margin:14px 0 0 0; width:100%; float:left;}
+
+
+.myAccountRightNew{width:328px; float:right; margin:30px 0 0 0;}
+.myAcntLftTbl2nd{width:326px; float:left; border:solid 1px #eeeeee; position:relative; padding:0px 0 15px 0; margin:0px 0 21px 0;}
+.myAcntLftTbl2nd h1{font:bold 12px Arial, Helvetica, sans-serif; color:#48bf2f; position:absolute; left:15px; top:-9px; padding:0px 5px 0px 5px; background:#fff;}
+
+.myAcntTblTxtNew{font:12px Arial, Helvetica, sans-serif; color:#808080; margin:5px 0 0 0; width:100%; float:left;}
+.lineHeight25{line-height:25px;}
+
+.careerBanner{width:1000px; float:left; background:url(../images/careerBannerBg.jpg) 0 0 no-repeat; height:284px; position:relative; z-index:5; margin:18px 0 16px 0;}
+.careerBannerLft{width:auto; float:left;}
+.careerBannerLft ul{width:55px; float:left; margin:55px 0 0 14px;}
+.careerBannerLft ul li{width:55px; float:left; height:46px; position:relative; padding:3px 0 0 0; margin:0 0 7px 0;}
+.careerBannerLft ul li a{display:block;}
+.careerBannerLft ul li:hover span, .careerBannerLft ul li.current span{background:url(../images/bannerImgFrame.png) 0 0 no-repeat; width:55px; height:49px; position:absolute; cursor:pointer;}
+
+.cameraMan{background:url(../images/cameraMan.png) 0 0 no-repeat; width:317px; height:362px; position:absolute; left:92px; top:-18px;}
+
+.careerBannerRht{width:572px; float:right; padding:56px 23px 0 0;}
+
+
+.careerBox{width:1000px; float:left;}
+.careerBox h1{font:bold 14px Arial, Helvetica, sans-serif; color:#646464; border-bottom:solid 1px #d6d6d6; padding:0 0 10px 0;  margin:0 0 16px 0; text-transform:uppercase;}
+
+.careerArea{width:993px; height:auto; float:left;}
+.careerArea h2{font:bold 18px Arial, Helvetica, sans-serif; color:#efbc01; margin:30px 0 0 0; width:100%; float:left;}
+
+.careerCmpny{width:993px; float:left; height:auto; font:12px/18px Arial, Helvetica, sans-serif; color:#434343; text-align:justify; margin:0 0 15px 0;}
+.careerCmpny p{margin:0px; padding:0px;}
+.careerCmpny p strong{color:#001251;}
+.careerCmpny p img{margin:0px 0 10px 10px; padding:0px;}
+.careerCmpny p a{color:#001251; text-decoration:underline;}
+.careerCmpny p a:hover{text-decoration:none;}
+
+.careerCmpny ol{margin:0px 0 10px 0; padding:0px; width:100%; float:left;}
+.careerCmpny ol li{width:331px; float:left; color:#04839a; font:bold 12px/22px Arial, Helvetica, sans-serif;}
+
+.careerCmpny ul{margin:0px 0 10px 0; padding:0px; width:100%; float:left;}
+.careerCmpny ul li{width:900px; float:left; color:#434343; font:12px/22px Arial, Helvetica, sans-serif; background:url(../images/rightArrowBlue.jpg) 0 8px no-repeat; padding:0 0 0 18px;}
+
+
+.careerSubHading h6{height:auto; width:968px; font:bold 14px/29px Arial, Helvetica, sans-serif; color:#656565; padding:0 0 3px 23px; position:relative; z-index:2; margin:10px 0 0px 0; background:url(../images/checkNewIcon.png) 0 4px no-repeat;}
+
+.careerCmpny dl{width:1000px; float:left; margin:0px 0 10px 0; padding:0px;}
+.careerCmpny dl dt{width:67px; float:left; margin:0px 16px 0 0; padding:0px; background:#efbc01; height:19px; font:bold 12px/19px Arial, Helvetica, sans-serif; color:#fff; text-align:center;}
+.careerCmpny dl dd{width:917px; float:left; margin:0px; padding:0px;}
+
+.currentOpeningTxt{width:1000px; float:left; font:12px/18px Arial, Helvetica, sans-serif; color:#434343; margin:0 0 30px 0;}
+.currentOpeningTxt p.greentText{color:#48bf2f; font-weight:bold; margin:0 0 14px 0;}
+
+.currentOpeningTxt td{padding-left:10px;}
+.currentOpeningTxt td p{padding:10px 0;}
+.currentOpeningTxt td p strong{color:#949494;}
+.currentOpeningTxt td h4{color:#949494;}
+
+.currentOpeningTxt td ul{margin:0 0 10px 0;}
+
+
+.bottomCareerInfo{font:12px/41px Arial, Helvetica, sans-serif; color:#434343; height:41px; width:980px; background:#f6f6f6; float:left; padding:0 0 0px 20px; margin:0px 0 15px 0;}
+
+.careerTopBtn{float:right; margin:-60px 0 0 0;}
+.careerTopBtn a{background:#4e4e4e; border:solid 2px #171717; height:29px; font:14px/29px Arial, Helvetica, sans-serif; color:#fff; padding:0 10px; float:right; margin:0 10px 0 0;}
+
+
+.QuoteBox{background:url(../images/quoteBg_one.png) 0 0 no-repeat; width:1000px; height:auto; float:left;}
+.quoteLftBox{width:412px; float:left;}
+
+.HadingBox{width:402px; height:96px; float:left;}
+.HadingBox h1{font:bold 18px Arial, Helvetica, sans-serif; color:#fff; margin:32px 0 0 15px; padding:0px; border:0px; float:left; width:auto;}
+.HadingBox h2{font:normal 14px Arial, Helvetica, sans-serif; color:#fff; margin:37px 0 0 15px; padding:0px; border:0px; float:right; width:auto;}
+
+.quoteContentBox{width:392px; float:left; margin:0 0 0 10px;}
+
+.quoteTxt{font:bold 16px/15px Arial, Helvetica, sans-serif; color:#b5b5b5; width:100%; float:left;}
+
+.quoteContentBox p{width:100%; float:left; font:12px/18px Arial, Helvetica, sans-serif; color:#434343; text-align:justify; margin:0px; padding:0px;
+}
+
+
+.quoteRhtBox{width:412px; float:right;}
+.HadingBoxRht{width:402px; height:96px; float:left;}
+.HadingBoxRht h1{font:bold 18px Arial, Helvetica, sans-serif; color:#fff; margin:32px 15px 0 0; padding:0px; border:0px; float:right; width:auto;}
+.HadingBoxRht h2{font:normal 14px Arial, Helvetica, sans-serif; color:#fff; margin:37px 15px 0 0; padding:0px; border:0px; float:left; width:auto;}
+
+.quoteContentBoxRht{width:392px; float:right; margin:0 20px 0 0px;}
+
+.quoteContentBoxRht p{width:100%; float:left; font:12px/18px Arial, Helvetica, sans-serif; color:#434343; text-align:justify; margin:0px; padding:0px;
+}
+
+.SecondBox{background:url(../images/quoteBg_tw.png) 0 0 no-repeat !important;}
+.ThrdBox{background:url(../images/quoteBg_three.png) 0 0 no-repeat !important;}
+
+.registerBgNewCustomer{background:url(../images/registerNewBgCustomer.jpg) 0 0 no-repeat; width:1000px; height:529px; float:left;}
+
+.currentOpeningTxt table{border-left:solid 1px #EDEDED; border-right:solid 1px #EDEDED; border-top:solid 1px #EDEDED;}
+.currentOpeningTxt table td.first{border-right:solid 1px #EDEDED; border-bottom:solid 1px #EDEDED;}
+.currentOpeningTxt table td.second{border-right:0; border-bottom:solid 1px #EDEDED;}
+
+.currentOpeningTxt table td table{border:0;}
+.currentOpeningTxt table td table td{border:0;}
+
+
+

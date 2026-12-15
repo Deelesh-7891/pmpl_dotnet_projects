@@ -1,0 +1,2314 @@
+﻿using System;
+using System.Collections;
+using System.Configuration;
+using System.Data;
+using System.Linq;
+using System.Web;
+using System.Web.Security;
+using System.Web.UI;
+using System.Web.UI.HtmlControls;
+using System.Web.UI.WebControls;
+using System.Web.UI.WebControls.WebParts;
+using System.Xml.Linq;
+using System.Web.UI.DataVisualization.Charting;
+using System.Collections.Generic;
+using System.Drawing;
+using System.IO;
+//using Microsoft.Office.Interop.Excel;
+using System.Text;
+using iTextSharp.text.pdf;
+using iTextSharp.text;
+//using Microsoft.Office.Core;
+
+using DocumentFormat.OpenXml;
+using DocumentFormat.OpenXml.Packaging;
+using DocumentFormat.OpenXml.Spreadsheet;
+using DocumentFormat.OpenXml.Drawing.Spreadsheet;
+
+public partial class GraphicalReports : System.Web.UI.Page
+{
+    MyProfile myProfile;
+    List<string> list = new List<string>();
+    string ShowLabel = string.Empty;
+    StringBuilder sbCond1 = new StringBuilder();
+    StringBuilder sbCond2 = new StringBuilder();
+    StringBuilder sbCond3 = new StringBuilder();
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        if (Session["My_Profile"] == null)
+        {
+            Response.Redirect("~/Login.aspx");
+        }
+        myProfile = (MyProfile)Session["My_Profile"];
+        if (myProfile == null)
+        {
+            Response.Redirect("~/Login.aspx");
+        }
+        if (myProfile.RoleID != Constants.roleAdmin)
+        {
+            Response.Redirect("~/Login.aspx");
+        }
+        if (!IsPostBack)
+        {
+            tdPie1.Visible = false;
+            tdPie2.Visible = false;
+            trPieRow.Visible = false;
+            myProfile = (MyProfile)Session["My_Profile"];
+            ViewState["UID"] = myProfile.UserID;
+
+            BindDropDown();
+            img_FromDate.Attributes.Add("onclick", "displayCalendar(" + txt_FromDate.ClientID + ",'dd/mm/yyyy'," + txt_FromDate.ClientID + ")");
+            img_ToDate.Attributes.Add("onclick", "displayCalendar(" + txt_ToDate.ClientID + ",'dd/mm/yyyy'," + txt_ToDate.ClientID + ")");
+         }
+    }
+    private void BindDropDown()
+    {
+        ViewState["flag"] = 0;
+        string sqlQry_req = "SELECT (empname + ' ' +  (CASE WHEN person1MN is not null then person1MN else ' ' end) + ' ' + (CASE WHEN person1LN is not null then person1LN else ' ' end)) AS 'ID',(empname + ' ' +  (CASE WHEN person1MN is not null then person1MN else ' ' end) + ' ' + (CASE WHEN person1LN is not null then person1LN else ' ' end)) + ' ( '+ EmpCode+' )' AS 'Name' FROM UserMaster order by [Name]";
+        clsDropDownList.FillDDL(ddl_Requester, sqlQry_req);
+        clsDropDownList.FillDDLAll(ddl_Category, Constants.tblCategory, "CatID", "Category");
+        clsDropDownList.FillDDLAll(ddl_Priority, Constants.tblPriority, "PrID", "PrName");
+        clsDropDownList.FillDDLAll(ddl_Location, Constants.tblLocation, "LocID", "LocName");
+        clsDropDownList.FillDDLAll(ddl_Status, Constants.tblStatus, "StatusID", "StatusName");
+        string sqlQry = "SELECT (empname + ' ' +  (CASE WHEN person1MN is not null then person1MN else ' ' end) + ' ' + (CASE WHEN person1LN is not null then person1LN else ' ' end)) AS 'ID',(empname + ' ' +  (CASE WHEN person1MN is not null then person1MN else ' ' end) + ' ' + (CASE WHEN person1LN is not null then person1LN else ' ' end)) + ' ( '+ EmpCode+' )' AS 'Name' FROM UserMaster WHERE RoleID='" + Constants.roleSvcEngineer + "'"; //"SELECT UserID AS 'ID',EmpName AS 'Name' FROM UserMaster WHERE RoleID='" + Constants.roleSvcEngineer + "'";
+        clsDropDownList.FillDDL(ddl_SvcEngg, sqlQry);
+        ddl_Store.Items.Insert(0, new System.Web.UI.WebControls.ListItem("---- Select ----", "0"));
+    }
+    private StringBuilder ShowLabelValue()
+    {
+        // Category
+        if (ddl_Category.SelectedIndex > 0)
+        {
+            sbCond3.Append(" CATEGORY : " + ddl_Category.SelectedItem.Text + " ");
+
+        }
+        // Status
+        if (ddl_Status.SelectedIndex > 0)
+        {
+            sbCond3.Append(" STATUS : " + ddl_Status.SelectedItem.Text + " ");
+
+        }
+        // Priority
+        if (ddl_Priority.SelectedIndex > 0)
+        {
+            sbCond3.Append(" PRIORITY : " + ddl_Priority.SelectedItem.Text + " ");
+
+        }
+        // Service Engg.
+        if (ddl_SvcEngg.SelectedIndex > 0)
+        {
+            sbCond3.Append(" SERVICE ENGG. : " + ddl_SvcEngg.SelectedItem.Text + " ");
+
+        }
+        // requester
+        if (ddl_Requester.SelectedIndex > 0)
+        {
+            sbCond3.Append(" REQUESTER : " + ddl_Requester.SelectedItem.Text + " ");
+
+        }
+        // Location
+        if (ddl_Location.SelectedIndex > 0)
+        {
+            sbCond3.Append(" LOCATION : " + ddl_Location.SelectedItem.Text + " ");
+
+        }
+        //Store
+        if (ddl_Store.SelectedIndex > 0)
+        {
+            sbCond3.Append(" STORE : " + ddl_Store.SelectedItem.Text + " ");
+
+        }
+        // From date
+        if (txt_FromDate.Text != string.Empty)
+        {
+            DateTime dtFrom = Convert.ToDateTime(Cls_ValidateDate.Validate_DateConCat(txt_FromDate.Text));
+            sbCond3.Append(" " + dtFrom.ToString("MMM-yyyy"));
+
+        }
+        // To date
+        if (txt_ToDate.Text != string.Empty)
+        {
+            DateTime dtTo = Convert.ToDateTime(Cls_ValidateDate.Validate_DateConCat(txt_ToDate.Text));
+            sbCond3.Append(" to " + dtTo.ToString("MMM-yyyy"));
+        }
+        //ViewState["A1"] = sbCond1;
+        //ViewState["A2"] = sbCond2;
+
+        return sbCond3;
+    }
+    protected void Button1_Click(object sender, EventArgs e)
+    {
+        if (ddl_GraphType.SelectedIndex == 0)
+        {
+            lblMsg.Text = "Please select graph type";
+            return;
+        }
+        CommonBindChart();
+     }    
+    private void filldata()
+    {
+        bool bCond = false;
+        StringBuilder sbCond = new StringBuilder();
+        if (ddl_Status.SelectedIndex > 0)
+        {
+            if (bCond)
+            {
+                sbCond.Append(" WHERE ReqStatusName='" + ddl_Status.SelectedItem + "'");
+            }
+            else
+            {
+                sbCond.Append(" WHERE ReqStatusName='" + ddl_Status.SelectedItem + "'");
+                bCond = true;
+            }
+
+        }
+        if (ddl_Category.SelectedIndex > 0)
+        {
+            if (bCond)
+            {
+                sbCond.Append(" AND CatID='" + ddl_Category.SelectedValue + "'");
+            }
+            else
+            {
+                sbCond.Append(" WHERE CatID='" + ddl_Category.SelectedValue + "'");
+                bCond = true;
+            }
+        }      
+        if (ddl_Priority.SelectedIndex > 0)
+        {
+            if (bCond)
+            {
+                sbCond.Append(" AND PrID='" + ddl_Priority.SelectedValue + "'");
+            }
+            else
+            {
+                sbCond.Append(" WHERE PrID='" + ddl_Priority.SelectedValue + "'");
+                bCond = true;
+            }
+        }
+        if (ddl_SvcEngg.SelectedIndex > 0)
+        {
+            if (bCond)
+            {
+                sbCond.Append(" AND AssignedToName='" + ddl_SvcEngg.SelectedValue.ToString() + "'");
+            }
+            else
+            {
+                sbCond.Append(" WHERE AssignedToName='" + ddl_SvcEngg.SelectedValue.ToString() + "'");
+                bCond = true;
+            }
+        }
+        if (ddl_Requester.SelectedIndex > 0)
+        {
+            if (bCond)
+            {
+                sbCond.Append(" AND RequesterName='" + ddl_Requester.SelectedValue.ToString() + "'");
+            }
+            else
+            {
+                sbCond.Append(" WHERE RequesterName='" + ddl_Requester.SelectedValue.ToString() + "'");
+                bCond = true;
+            }
+        }
+        if (ddl_Location.SelectedIndex > 0)
+        {
+            if (bCond)
+            {
+                sbCond.Append(" AND LocID='" + ddl_Location.SelectedValue + "'");
+            }
+            else
+            {
+                sbCond.Append(" WHERE LocID='" + ddl_Location.SelectedValue + "'");
+                bCond = true;
+            }
+        }
+        if (ddl_Store.SelectedIndex > 0)
+        {
+            if (bCond)
+            {
+                sbCond.Append(" AND StoreID='" + ddl_Store.SelectedValue + "'");
+            }
+            else
+            {
+                sbCond.Append(" WHERE StoreID='" + ddl_Store.SelectedValue + "'");
+                bCond = true;
+            }
+        }
+        if (txt_FromDate.Text != string.Empty)
+        {
+            if (bCond)
+            {
+                sbCond.Append(" AND CreatedON>='" + Cls_ValidateDate.Validate_DateConCat(txt_FromDate.Text.Trim()) + "'");
+            }
+            else
+            {
+                sbCond.Append(" WHERE CreatedON>='" + Cls_ValidateDate.Validate_DateConCat(txt_FromDate.Text.Trim()) + "'");
+                bCond = true;
+            }
+        }
+        if (txt_ToDate.Text != string.Empty)
+        {
+            if (bCond)
+            {
+                sbCond.Append(" AND CreatedON<='" + Cls_ValidateDate.Validate_DateConCat(txt_ToDate.Text.Trim()) + "'");
+            }
+            else
+            {
+                sbCond.Append(" WHERE CreatedON<='" + Cls_ValidateDate.Validate_DateConCat(txt_ToDate.Text.Trim()) + "'");
+                bCond = true;
+            }
+        }
+        //sbCond.Append(" ORDER BY ");
+
+        DataSet ds = new DataSet();
+        DataTable dt1 = new System.Data.DataTable();
+        if (ddl_Report.SelectedItem.Text == "Performance Summary Status")
+        {
+            // tp=1 for Other and tp=0 for not other
+            int tp = 1;
+            
+            //if (ddl_Category.SelectedIndex != 0 || ddl_SvcEngg.SelectedIndex != 0 || ddl_Requester.SelectedIndex != 0 || ddl_Store.SelectedIndex != 0 || ddl_Status.SelectedIndex != 0)
+            if (ddl_Category.SelectedIndex != 0 )
+            { tp = 0; }
+            else
+            { tp = 1; }
+
+            if (sbCond.ToString() == string.Empty)
+            {
+                //sbCond = sbCond.Append("WHERE ReqStatusName='CLOSED'");
+                tp = 1;
+            }
+            //ds = cls_dumy.GetSvcReportcrptData(sbCond, tp);
+            
+
+            dt1 = cls_dumy.GetDataTable(sbCond, tp);
+            //Chart1.Series["Series1"].Points.DataBindXY(ds.Tables[0].DefaultView, "catname", ds.Tables[0].DefaultView, "srid");
+            //Chart1.Series["Series2"].Points.DataBindXY(dt1.DefaultView, "catname", dt1.DefaultView, "srid");
+            //Chart1.Series["Series3"].Points.DataBindXY(dt1.DefaultView, "catname", dt1.DefaultView, "srid1");
+
+            Chart1.Series["Series1"].Points.DataBindXY(dt1.DefaultView, "catname", dt1.DefaultView, "srid");
+            Chart1.Series["Series2"].Points.DataBindXY(dt1.DefaultView, "catname", dt1.DefaultView, "closed");
+            Chart1.Series["Series3"].Points.DataBindXY(dt1.DefaultView, "catname", dt1.DefaultView, "srid1");
+            Chart1.Series["Series4"].Points.DataBindXY(dt1.DefaultView, "catname", dt1.DefaultView, "pending");
+            Chart1.Series["Series5"].Points.DataBindXY(dt1.DefaultView, "catname", dt1.DefaultView, "assigned");
+
+            Chart1.DataBind();
+            DynamicLegend("Performance Summary Status");
+            this.Title = "Performance Summary Status";
+            
+        }
+        else if (ddl_Report.SelectedItem.Text == "Requester Wise Report")
+        {
+            // tp=1 for Other and tp=0 for not other
+            int tp = 0;
+            
+            
+            if (ddl_Requester.SelectedIndex != 0)
+            { tp = 0; }
+            else
+            { tp =1; }
+
+            if (sbCond.ToString() == string.Empty)
+            {
+                //sbCond = sbCond.Append("WHERE ReqStatusName='CLOSED'");
+                tp = 1;
+            }
+
+            //ds = cls_dumy.GetSvcRequesterReport(sbCond, tp);
+            dt1 = cls_dumy.GetDataTableRequester(sbCond, tp);
+            Chart1.Series["Series1"].Points.DataBindXY(dt1.DefaultView, "requestername", dt1.DefaultView, "srid");
+            //Chart1.Series["Series2"].Points.DataBindXY(dt1.DefaultView, "requestername", dt1.DefaultView, "srid");
+            //Chart1.Series["Series3"].Points.DataBindXY(dt1.DefaultView, "requestername", dt1.DefaultView, "srid1");
+            Chart1.DataBind();
+            DynamicLegend("Requester Wise Report");
+            this.Title = "Requester Wise Report";
+        }
+        else if (ddl_Report.SelectedItem.Text == "Service Engg. Wise Report")
+        {
+            dt1 = cls_dumy.GetDataTableSvcEngg(sbCond);
+            Chart1.Series["Series1"].Points.DataBindXY(dt1.DefaultView, "svcenggname", dt1.DefaultView, "Closed");
+            Chart1.Series["Series2"].Points.DataBindXY(dt1.DefaultView, "svcenggname", dt1.DefaultView, "pending");
+            Chart1.Series["Series3"].Points.DataBindXY(dt1.DefaultView, "svcenggname", dt1.DefaultView, "assigned");
+            Chart1.DataBind();
+            DynamicLegend("Service Engg. Wise Report");
+            this.Title = "Service Engg. Wise Report";
+        }
+        else if (ddl_Report.SelectedItem.Text == "Service Request(Location)")
+        {                
+            dt1 = cls_dumy.GetDataTableLocation(sbCond);
+            Chart1.Series["Series1"].Points.DataBindXY(dt1.DefaultView, "locname", dt1.DefaultView, "Closed");
+            Chart1.Series["Series2"].Points.DataBindXY(dt1.DefaultView, "locname", dt1.DefaultView, "pending");
+            Chart1.Series["Series3"].Points.DataBindXY(dt1.DefaultView, "locname", dt1.DefaultView, "assigned");
+            Chart1.DataBind();
+            DynamicLegend("Service Request(Location)");
+            this.Title = "Service Request(Location)";
+        }
+        else if (ddl_Report.SelectedItem.Text =="Store Wise Report")
+        {           
+            dt1 = cls_dumy.GetDataTableStore(sbCond);
+            Chart1.Series["Series1"].Points.DataBindXY(dt1.DefaultView, "StoreName", dt1.DefaultView, "Closed");
+            Chart1.Series["Series2"].Points.DataBindXY(dt1.DefaultView, "StoreName", dt1.DefaultView, "pending");
+            Chart1.Series["Series3"].Points.DataBindXY(dt1.DefaultView, "StoreName", dt1.DefaultView, "assigned");
+            Chart1.DataBind();
+            DynamicLegend("Store Wise Report");
+            this.Title = "Store Wise Report";
+        }
+        else if (ddl_Report.SelectedItem.Text == "PriorityWiseReport")
+        {
+            dt1 = cls_dumy.GetDataTablePriority(sbCond);
+            Chart1.Series["Series1"].Points.DataBindXY(dt1.DefaultView, "monthname", dt1.DefaultView, "HIGH");
+            Chart1.Series["Series2"].Points.DataBindXY(dt1.DefaultView, "monthname", dt1.DefaultView, "MEDIUM");
+            Chart1.Series["Series3"].Points.DataBindXY(dt1.DefaultView, "monthname", dt1.DefaultView, "LOW");
+            Chart1.DataBind();
+            DynamicLegend("PriorityWiseReport");
+            this.Title = "PriorityWiseReport";
+        }
+
+    }
+    protected void ddl_Location_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        ddl_Store.Items.Clear();
+        if (ddl_Location.SelectedIndex > 0)
+        {
+            this.bindStoreDDL();
+        }
+        ddl_Store.Items.Insert(0, new System.Web.UI.WebControls.ListItem("---- Select ----", "0"));
+    }
+    protected void ddl_Interval_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        int year = DateTime.Today.Year;
+        int quarter = Convert.ToInt32(ddl_Interval.SelectedValue);
+        DateTime firstdate_quarter = new DateTime();
+        DateTime lastdate_quarter = new DateTime();
+
+        if (ddl_Interval.SelectedIndex == 0)
+        {
+            txt_FromDate.Text = string.Empty;
+            txt_ToDate.Text = string.Empty;
+        }
+        else
+        {
+            if (Convert.ToInt32(ddl_Interval.SelectedValue) != 5)
+            {
+                firstdate_quarter = Utility.GetStartOfQuarter(year, quarter);
+                txt_FromDate.Text = firstdate_quarter.ToString("dd/MM/yyyy");
+
+                lastdate_quarter = Utility.GetEndOfQuarter(year, quarter);
+                txt_ToDate.Text = lastdate_quarter.ToString("dd/MM/yyyy");
+            }
+            else
+            {
+                txt_FromDate.Text = Utility.GetStartOfYear(year).ToString("dd/MM/yyyy");
+                txt_ToDate.Text = Utility.GetEndOfYear(year).ToString("dd/MM/yyyy");
+            }
+        }
+    }
+    private void bindStoreDDL()
+    {
+        DataSet dsStore = new DataSet();
+        int locId = Convert.ToInt32(ddl_Location.SelectedValue);
+        dsStore = InventoryDB.GetStoreList(locId);
+        if (dsStore != null && dsStore.Tables[0].Rows.Count > 0)
+        {
+            ddl_Store.DataSource = dsStore;
+            ddl_Store.DataTextField = "StoreName";
+            ddl_Store.DataValueField = "StoreID";
+            ddl_Store.DataBind();
+        }
+    }
+    protected void Export_Click(object sender, EventArgs e)
+    {
+        using (MemoryStream ms = new MemoryStream()) 
+        { 
+            Chart1.SaveImage(ms, ChartImageFormat.Bmp);
+            Bitmap bm = new Bitmap(ms);
+            //Clipboard.SetImage(bm); 
+        } 
+    }
+    protected void Imgbtn_pdf_Click(object sender, ImageClickEventArgs e)
+    {
+        var doc = new Document();
+        var pdf = Server.MapPath("PDF/Chart1.pdf");
+        PdfWriter.GetInstance(doc, new FileStream(pdf, FileMode.Create));
+        doc.Open();
+        //doc.Add(new Paragraph("Dashboard"));
+        var image = iTextSharp.text.Image.GetInstance(Chart());//Image.GetInstance(Chart());
+        image.ScalePercent(60f);
+        //image.SetAbsolutePosition(0, 0);
+        doc.Add(image);
+        doc.Close();
+
+        string strPath = "./PDF/Chart1.pdf";
+        Response.Redirect(strPath);
+      }
+    private Byte[] Chart()
+    {
+        CommonBindChart();
+        using (var chartimage = new MemoryStream())
+        {
+            Chart1.SaveImage(chartimage, ChartImageFormat.Png);
+            //ExportToExcel(chartimage.GetBuffer());
+            return chartimage.GetBuffer();
+        }
+    }
+    private void DynamicLegend(string rtype)
+    {
+        if (rtype == "Performance Summary Status")
+        {
+            #region Legend Properties For Performance Summary
+            Chart1.Legends.Add("A");
+            Chart1.Legends.Add("B");
+            Chart1.ChartAreas["ChartArea1"].AxisY2.LabelStyle.Format = "{0}%";
+            Chart1.Series["Series3"].LabelFormat = "{0}%";
+            Chart1.ChartAreas["ChartArea1"].AxisY2.Minimum = 0;
+            Chart1.ChartAreas["ChartArea1"].AxisY2.Maximum = 100;
+
+            Chart1.Series[0].LegendText = "Actual Tickets";
+            Chart1.Series[1].LegendText = "Closed Tickets";
+            Chart1.Series[3].LegendText = "pending Tickets";
+            Chart1.Series[4].LegendText = "assigned Tickets";
+            Chart1.Series[2].LegendText = "Performance in %";
+            Chart1.Series["Series1"].YAxisType = AxisType.Primary;
+            Chart1.Series["Series3"].YAxisType = AxisType.Secondary;
+            Chart1.Legends[0].Docking = Docking.Bottom;//.Left;//.Bottom;
+            Chart1.Legends[0].Alignment = System.Drawing.StringAlignment.Center;//.Near;//.Center;
+            #endregion
+            DynamicSetTitle("Performance Summary Status");
+        }
+        else if(rtype=="Service Request(Location)")
+        {           
+            #region Legend Properties
+            Chart1.Legends.Add("A");
+            Chart1.Legends.Add("B");
+            // Chart1.ChartAreas["ChartArea1"].AxisY2.LabelStyle.Format = "{0}%";
+            //Chart1.Series["Series3"].LabelFormat = "{0}%";
+            //Chart1.ChartAreas["ChartArea1"].AxisY.Minimum = 0;
+            //Chart1.ChartAreas["ChartArea1"].AxisY.Maximum = 200;
+
+            Chart1.Series[0].LegendText = "CLOSED";
+            Chart1.Series[1].LegendText = "PENDING";
+            Chart1.Series[2].LegendText = "ASSIGNED";
+            Chart1.Series[3].Enabled = false;
+            Chart1.Series[4].Enabled = false;
+            Chart1.Series[0].YAxisType = AxisType.Primary;
+            Chart1.Series[1].YAxisType = AxisType.Primary;
+            Chart1.Series[2].YAxisType = AxisType.Primary;
+            Chart1.Legends[0].Docking = Docking.Bottom;
+            Chart1.Legends[0].Alignment = System.Drawing.StringAlignment.Center;
+            #endregion
+            DynamicSetTitle("Service Request(Location)");
+        }
+        else if (rtype == "Store Wise Report")
+        {
+            #region Legend Properties
+            Chart1.Legends.Add("A");
+            Chart1.Legends.Add("B");           
+            Chart1.ChartAreas["ChartArea1"].AxisY2.Minimum = 0;
+            Chart1.ChartAreas["ChartArea1"].AxisY2.Maximum = 100;
+
+            Chart1.Series[0].LegendText = "CLOSED";
+            Chart1.Series[1].LegendText = "PENDING";
+            Chart1.Series[2].LegendText = "ASSIGNED";
+            Chart1.Series[3].Enabled = false;
+            Chart1.Series[4].Enabled = false;
+            Chart1.Series[0].YAxisType = AxisType.Primary;
+            Chart1.Series[1].YAxisType = AxisType.Primary;
+            Chart1.Series[2].YAxisType = AxisType.Primary;
+            Chart1.Legends[0].Docking = Docking.Bottom;
+            Chart1.Legends[0].Alignment = System.Drawing.StringAlignment.Center;
+            #endregion
+            DynamicSetTitle("Store Wise Report");
+        }
+        else if (rtype == "PriorityWiseReport")
+        {
+            #region Legend Properties
+            Chart1.Legends.Add("A");
+            Chart1.Legends.Add("B");
+            Chart1.ChartAreas["ChartArea1"].AxisY2.Minimum = 0;
+            Chart1.ChartAreas["ChartArea1"].AxisY2.Maximum = 100;
+
+            Chart1.Series[0].LegendText = "HIGH";
+            Chart1.Series[1].LegendText = "MEDIUM";
+            Chart1.Series[2].LegendText = "LOW";
+            Chart1.Series[3].Enabled = false;
+            Chart1.Series[4].Enabled = false;
+            Chart1.Series[0].YAxisType = AxisType.Primary;
+            Chart1.Series[1].YAxisType = AxisType.Primary;
+            Chart1.Series[2].YAxisType = AxisType.Primary;
+            Chart1.Legends[0].Docking = Docking.Bottom;
+            Chart1.Legends[0].Alignment = System.Drawing.StringAlignment.Center;
+            #endregion
+            DynamicSetTitle("PriorityWiseReport");
+        }
+        else if (rtype == "Requester Wise Report")
+        {
+            #region Legend Properties
+            Chart1.Legends.Add("A");
+            Chart1.Legends.Add("B");           
+            //Chart1.ChartAreas["ChartArea1"].AxisY.Minimum = 0;
+            //Chart1.ChartAreas["ChartArea1"].AxisY.Maximum = 100;
+
+            Chart1.Series[0].LegendText = "TOTAL TICKETS";
+            Chart1.Series[1].Enabled=false;
+            Chart1.Series[2].Enabled = false;
+            Chart1.Series[3].Enabled = false;
+            Chart1.Series[4].Enabled = false;
+            //Chart1.Series[1].LegendText = "PENDING";
+            //Chart1.Series[2].LegendText = "ASSIGNED";
+            Chart1.Series["Series1"].YAxisType = AxisType.Primary;
+            //Chart1.Series["Series3"].YAxisType = AxisType.Secondary;
+            Chart1.Legends[0].Docking = Docking.Bottom;
+            Chart1.Legends[0].Alignment = System.Drawing.StringAlignment.Center;
+            #endregion
+            DynamicSetTitle("Requester Wise Report");
+        }
+        else if (rtype == "Service Engg. Wise Report")
+        {
+            #region Legend Properties
+            Chart1.Legends.Add("A");
+            Chart1.Legends.Add("B");
+            // Chart1.ChartAreas["ChartArea1"].AxisY2.LabelStyle.Format = "{0}%";
+            //Chart1.Series["Series3"].LabelFormat = "{0}%";
+            Chart1.ChartAreas["ChartArea1"].AxisY2.Minimum = 0;
+            Chart1.ChartAreas["ChartArea1"].AxisY2.Maximum = 100;
+
+            Chart1.Series[0].LegendText = "CLOSED";
+            Chart1.Series[1].LegendText = "PENDING";
+            Chart1.Series[2].LegendText = "ASSIGNED";
+            Chart1.Series[3].Enabled = false;
+            Chart1.Series[4].Enabled = false;
+            Chart1.Series[0].YAxisType = AxisType.Primary;
+            Chart1.Series[1].YAxisType = AxisType.Primary;
+            Chart1.Series[2].YAxisType = AxisType.Primary;
+            Chart1.Legends[0].Docking = Docking.Bottom;
+            Chart1.Legends[0].Alignment = System.Drawing.StringAlignment.Center;
+            #endregion
+            DynamicSetTitle("Service Engg. Wise Report");
+        }
+    }
+    private void CommonBindChart()
+    {
+        lblMsg.Visible = false;
+        Chart1.Height = Convert.ToInt32(txtCHeight.Text);
+
+        if (ddl_GraphType.SelectedValue == "Pie")
+        {
+            if (ddl_Report.SelectedItem.Text == "Performance Summary Status")
+            {
+            tdPie1.Visible = true;
+            tdPie2.Visible = true;
+            tdPie5.Visible = true;
+            tdPie6.Visible = true;
+            trPieRow.Visible = true;
+            CreatePie();
+            }
+            else if(ddl_Report.SelectedItem.Text == "Service Request(Location)")
+            {
+                tdPie1.Visible = true;
+                tdPie2.Visible = true;
+                trPieRow.Visible = true;
+                CreatePie_Location();// CreatePie() for Location;
+            }
+            else if (ddl_Report.SelectedItem.Text == "Store Wise Report")
+            {
+                tdPie1.Visible = true;
+                tdPie2.Visible = true;
+                trPieRow.Visible = true;
+               CreatePie_Store();// CreatePie();
+            }
+            else if (ddl_Report.SelectedItem.Text == "PriorityWiseReport")
+            {
+                tdPie1.Visible = true;
+                tdPie2.Visible = true;
+                trPieRow.Visible = true;
+                CreatePie_Priority();// CreatePie();
+            }
+            else if (ddl_Report.SelectedItem.Text == "Requester Wise Report")
+            {
+                tdPie1.Visible = true;
+                tdPie2.Visible = true;
+                tdPie5.Visible = true;
+                tdPie6.Visible = true;
+                trPieRow.Visible = true;
+                CreatePie_Requester();// CreatePie();
+            }
+            else if (ddl_Report.SelectedItem.Text == "Service Engg. Wise Report")
+            {
+                tdPie1.Visible = true;
+                tdPie2.Visible = true;
+                trPieRow.Visible = true;
+                CreatePie_Svcengg();// CreatePie();
+            }
+        }
+        else
+        {
+            if (ddl_Report.SelectedItem.Text == "Performance Summary Status")
+            {
+                tdPie1.Visible = true;
+                tdPie2.Visible = true;
+                trPieRow.Visible = false;
+            }
+            else
+            {
+                tdPie1.Visible = false;
+                tdPie2.Visible = false;
+                trPieRow.Visible = false;
+            }
+            Chart1.Attributes.Add("align", "Center");
+
+            for (int i = 0; i < Chart1.Series.Count; i++)
+            {
+                Chart1.Series[i].ChartType = (SeriesChartType)Enum.Parse(typeof(SeriesChartType), ddl_GraphType.SelectedValue.ToString(), true);
+
+                if (ddl_GraphType.SelectedValue == "Column" && i == 2)
+                {
+                    if (ddl_Report.SelectedItem.Text == "Service Request(Location)")
+                    {
+                        Chart1.Series[i].ChartType = (SeriesChartType)Enum.Parse(typeof(SeriesChartType), "Column", true);
+                    }
+                    else if (ddl_Report.SelectedItem.Text == "Store Wise Report")
+                    {
+                        Chart1.Series[i].ChartType = (SeriesChartType)Enum.Parse(typeof(SeriesChartType), "Column", true);
+                    }
+                    else if (ddl_Report.SelectedItem.Text == "PriorityWiseReport")
+                    {
+                        Chart1.Series[i].ChartType = (SeriesChartType)Enum.Parse(typeof(SeriesChartType), "Column", true);
+                    }
+                    else if (ddl_Report.SelectedItem.Text == "Requester Wise Report")
+                    {
+                        Chart1.Series[i].ChartType = (SeriesChartType)Enum.Parse(typeof(SeriesChartType), "Column", true);
+                    }
+                    else if (ddl_Report.SelectedItem.Text == "Service Engg. Wise Report")
+                    {
+                        Chart1.Series[i].ChartType = (SeriesChartType)Enum.Parse(typeof(SeriesChartType), "Column", true);
+                    }
+                    else
+                    {
+                        Chart1.Series[i].ChartType = (SeriesChartType)Enum.Parse(typeof(SeriesChartType), "Line", true);
+                    }
+                }
+                if (ddl_GraphType.SelectedValue == "Column" && ((i == 3) ||(1==4)))
+                {
+                    Chart1.Series[i].ChartType = (SeriesChartType)Enum.Parse(typeof(SeriesChartType), "Column", true);
+                }
+            }
+
+            Chart1.ChartAreas["ChartArea1"].Area3DStyle.Enable3D = false;
+
+            if (txtSeriese1.Text == string.Empty)
+            {
+                Chart1.Series["Series1"].Color = System.Drawing.Color.Green;
+                txtSeriese1.BackColor = System.Drawing.Color.Green;
+
+                //--------------------shiv-------------------------------------------
+                txtSeriese1.ForeColor = System.Drawing.Color.Green;
+                //--------------------shiv-------------------------------------------
+            }
+            else
+            {
+                string ccode = "#" + txtSeriese1.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                Chart1.Series["Series1"].Color = System.Drawing.ColorTranslator.FromHtml(ccode);
+                txtSeriese1.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+
+                //--------------------shiv-------------------------------------------
+                txtSeriese1.ForeColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                //--------------------shiv-------------------------------------------
+            }
+
+            if (txtSeriese2.Text == string.Empty)
+            {
+                Chart1.Series["Series2"].Color = System.Drawing.Color.Red;
+                txtSeriese2.BackColor = System.Drawing.Color.Red;
+
+                //--------------------shiv-------------------------------------------
+                txtSeriese2.ForeColor = System.Drawing.Color.Red;
+                //--------------------shiv-------------------------------------------
+            }
+            else
+            {
+                string ccode = "#" + txtSeriese2.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                Chart1.Series["Series2"].Color = System.Drawing.ColorTranslator.FromHtml(ccode);
+                txtSeriese2.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+
+                //--------------------shiv-------------------------------------------
+                txtSeriese2.ForeColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                //--------------------shiv-------------------------------------------
+            }
+
+            if (txtSeries3.Text == string.Empty)
+            {
+                Chart1.Series["Series3"].Color = System.Drawing.Color.Black;
+                txtSeries3.BackColor = System.Drawing.Color.Black;
+
+                //--------------------shiv-------------------------------------------
+                txtSeries3.ForeColor = System.Drawing.Color.Black;
+                //--------------------shiv-------------------------------------------
+            }
+            else
+            {
+                string ccode = "#" + txtSeries3.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                Chart1.Series["Series3"].Color = System.Drawing.ColorTranslator.FromHtml(ccode);
+                txtSeries3.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+
+                //--------------------shiv-------------------------------------------
+                txtSeries3.ForeColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                //--------------------shiv-------------------------------------------
+            }
+            if (txtSeries4.Text == string.Empty)
+            {
+                Chart1.Series["Series5"].Color = System.Drawing.Color.Yellow;
+                txtSeries4.BackColor = System.Drawing.Color.Yellow;
+
+                //--------------------shiv-------------------------------------------
+                txtSeries4.ForeColor = System.Drawing.Color.Yellow;
+                //--------------------shiv-------------------------------------------
+            }
+            else
+            {
+                string ccode = "#" + txtSeries4.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                Chart1.Series["Series5"].Color = System.Drawing.ColorTranslator.FromHtml(ccode);
+                txtSeries4.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+
+                //--------------------shiv-------------------------------------------
+                txtSeries4.ForeColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                //--------------------shiv-------------------------------------------
+            }
+
+            if (txtothers.Text == string.Empty)
+            {
+                Chart1.Series["Series4"].Color = System.Drawing.Color.Purple;
+                txtothers.BackColor = System.Drawing.Color.Purple;
+
+                //--------------------shiv-------------------------------------------
+                txtothers.ForeColor = System.Drawing.Color.Purple;
+                //--------------------shiv-------------------------------------------
+            }
+            else
+            {
+                string ccode = "#" + txtothers.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                Chart1.Series["Series4"].Color = System.Drawing.ColorTranslator.FromHtml(ccode);
+                txtothers.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+
+                //--------------------shiv-------------------------------------------
+                txtothers.ForeColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                //--------------------shiv-------------------------------------------
+            }
+          
+
+            Chart1.Series[0].IsValueShownAsLabel = true;
+            Chart1.Series[1].IsValueShownAsLabel = true;
+            Chart1.Series[2].IsValueShownAsLabel = true;
+            Chart1.Series[3].IsValueShownAsLabel = true;
+            Chart1.Series[4].IsValueShownAsLabel = true; 
+            Chart1.ChartAreas["ChartArea1"].AxisX.MajorGrid.Enabled = false;
+            Chart1.ChartAreas["ChartArea1"].AxisY.MajorGrid.Enabled = false;
+            Chart1.ChartAreas["ChartArea1"].AxisY2.MajorGrid.Enabled = false;
+
+            //Chart1.ChartAreas["ChartArea1"].AxisX.Title = "Categories";
+            //Chart1.ChartAreas["ChartArea1"].AxisY2.Title = "Complaints (in %)";
+            //Chart1.ChartAreas["ChartArea1"].AxisY.Title = "Complaints(in nos)";
+
+            Chart1.ChartAreas["ChartArea1"].AxisX.TextOrientation = TextOrientation.Horizontal;
+            Chart1.ChartAreas["ChartArea1"].AxisX.TitleAlignment = System.Drawing.StringAlignment.Center;
+            Chart1.ChartAreas["ChartArea1"].AxisX.TitleFont = System.Drawing.SystemFonts.IconTitleFont;
+            Chart1.ChartAreas["ChartArea1"].AxisX.TitleFont = new System.Drawing.Font("Thohma", 11, System.Drawing.FontStyle.Bold);
+            Chart1.ChartAreas["ChartArea1"].AxisY.TitleFont = new System.Drawing.Font("Thohma", 9, System.Drawing.FontStyle.Bold);
+            Chart1.ChartAreas["ChartArea1"].AxisY2.TitleFont = new System.Drawing.Font("Thohma", 9, System.Drawing.FontStyle.Bold);
+            //Chart1.Titles.Add("Performance Summary");
+            //Chart1.Titles[0].Font = new System.Drawing.Font("Thohma", 13, System.Drawing.FontStyle.Bold);
+            //Chart1.Titles[0].Alignment = System.Drawing.ContentAlignment.TopCenter;
+            //StringBuilder sbcond4 = ShowLabelValue();
+            //if (sbcond4 != null)
+            //{
+            //    Chart1.Titles.Add(sbcond4.ToString());
+            //    Chart1.Titles[1].Font = new System.Drawing.Font("Thohma", 10, System.Drawing.FontStyle.Bold);
+            //    Chart1.Titles[1].Alignment = System.Drawing.ContentAlignment.TopCenter;
+            //}
+            if (txtWidth.Text == string.Empty)
+            {
+                Chart1.Width = new Unit(1000, UnitType.Pixel);
+            }
+            else
+            {
+                Chart1.Width = Convert.ToInt32(txtWidth.Text.Trim());
+            }
+
+            filldata();
+        }
+    }
+    protected void lbtn_Print_Click(object sender, EventArgs e)
+    {
+        if (ddl_Export.SelectedItem.Text == "PDF")
+        {
+            string currrdate = System.DateTime.Now.ToString();
+            currrdate = currrdate.Replace("/", "");
+            currrdate = currrdate.Replace(":", "");
+
+            var doc = new Document();
+            if (ddl_GraphType.SelectedItem.Text == "Pie")
+            {
+                doc = new Document(new iTextSharp.text.Rectangle(PageSize.A4), 0f, 0f, 0f, 0f);
+            }
+            else
+            {
+                doc = new Document(new iTextSharp.text.Rectangle(PageSize.A4), 40f, 0f, 300f, 0f);
+            }
+            
+            var pdf = Server.MapPath(@"PDF");
+
+            var fpath = pdf + "\\" + ViewState["UID"].ToString() + "_" + currrdate + ".pdf";
+
+            PdfWriter.GetInstance(doc, new FileStream(fpath, FileMode.Create));
+            doc.Open();
+            var image = iTextSharp.text.Image.GetInstance(Chart());
+            image.ScalePercent(60f);
+
+            #region Define Table
+            //PdfPTable pdfRatingTable = new PdfPTable(2);
+            //PdfPCell pRatCell = null;
+            //pdfRatingTable.WidthPercentage = 100;
+            ////pdfRatingTable.SetWidths(new int[] { 75, 25 });
+
+            ////float NewWidth = Convert.ToInt32(txtWidth.Text);
+            ////float MaxHeight = Convert.ToInt32(txtCHeight.Text);
+            ////if (image.Width <= NewWidth)
+            ////{
+            ////    NewWidth = image.Width;
+            ////}
+
+            ////float NewHeight = image.Height * NewWidth / image.Width;
+            ////if (NewHeight > MaxHeight)
+            ////{
+            ////    NewWidth = image.Width * MaxHeight / image.Height;
+            ////    NewHeight = MaxHeight;
+            ////}
+
+            ////float ratio = image.Width / image.Height;
+            ////image.ScaleAbsolute(NewWidth, NewHeight);
+            //pRatCell = new PdfPCell(image);
+
+            //pRatCell.Border = 0;
+            ////pRatCell.PaddingLeft = 20f;
+            //pRatCell.HorizontalAlignment = Element.ALIGN_CENTER;
+            //pdfRatingTable.AddCell(pRatCell);
+
+            //pRatCell = new PdfPCell();
+            ////pRatCell.HorizontalAlignment = Element.ALIGN_LEFT;
+            //pRatCell.Border = 0;
+            //pRatCell.VerticalAlignment = Element.ALIGN_TOP;
+            //pdfRatingTable.AddCell(pRatCell);
+
+            //doc.Add(pdfRatingTable);
+            ////pRatCell.FixedHeight = 2000f;
+            ////End Table
+            #endregion
+
+            //PdfPCell c = new PdfPCell(image);
+            //c.VerticalAlignment = Element.ALIGN_MIDDLE;
+            //c.HorizontalAlignment = Element.ALIGN_CENTER;
+
+            //image.ScalePercent(60f);
+            //image.Alignment = iTextSharp.text.Image.ALIGN_BOTTOM;
+
+            doc.Add(image);
+            //doc.SetMargins(0, 0, 500, 0);
+            doc.Close();
+
+            string strPath = "./PDF/" + ViewState["UID"].ToString() + "_" + currrdate + ".pdf";
+            string strScript = "<script language=javascript type=text/javascript>window.open('" + strPath + "')</script>";
+            Page.RegisterStartupScript("page", strScript);
+            
+        }
+        else if (ddl_Export.SelectedItem.Text == "Excel")
+        {
+
+            CommonBindChart();
+
+            using (var chartimage = new MemoryStream())
+            {
+                string currrdate = System.DateTime.Now.ToString();
+                currrdate = currrdate.Replace("/", "");
+                currrdate = currrdate.Replace(":", "");
+                
+                string fpath1 = Server.MapPath(@"~/Admin/DashBoardReport/UPLD");
+                string sFile1 = Server.MapPath(@"~/Admin/DashBoardReport/EXL");
+                string fpath = fpath1 + "\\" + ViewState["UID"].ToString() + "_" + currrdate + ".png";
+                Chart1.SaveImage(fpath, ChartImageFormat.Png);
+                string ximg = chartimage.ToString();
+
+                string xpath = Server.MapPath(chartimage.ToString());
+                string sFile = sFile1 + "\\" + ViewState["UID"].ToString() + "_" + currrdate + ".xls";//@"E:\\18-10-11\ITHelpDesk\ExcelOpenXmlWithImage.xlsx";
+                if (File.Exists(sFile))
+                {
+                    File.Delete(sFile);
+                }
+                string strPath = "EXL" + "/" + ViewState["UID"].ToString() + "_" + currrdate + ".xls";
+
+                BuildWorkbook(sFile, fpath, strPath);
+            }
+        }
+        else
+        {
+        }
+    }
+    private void BuildWorkbook(string filename, string ximg, string strPath)
+    {
+        try
+        {
+            using (SpreadsheetDocument xl = SpreadsheetDocument.Create(filename, SpreadsheetDocumentType.Workbook))
+            {
+                WorkbookPart wbp = xl.AddWorkbookPart();
+                WorksheetPart wsp = wbp.AddNewPart<WorksheetPart>();
+                Workbook wb = new Workbook();
+                FileVersion fv = new FileVersion();
+                fv.ApplicationName = "Microsoft Office Excel";
+                Worksheet ws = new Worksheet();
+                SheetData sd = new SheetData();
+
+                string sImagePath = ximg;//@"E:\\Demo\Test\SupplierChart.png";
+                DrawingsPart dp = wsp.AddNewPart<DrawingsPart>();
+                ImagePart imgp = dp.AddImagePart(ImagePartType.Png, wsp.GetIdOfPart(dp));
+                using (FileStream fs = new FileStream(sImagePath, FileMode.Open))
+                {
+                    imgp.FeedData(fs);
+                }
+
+                NonVisualDrawingProperties nvdp = new NonVisualDrawingProperties();
+                nvdp.Id = 1025;
+                nvdp.Name = "Picture 1";
+                nvdp.Description = "polymathlogo";
+                DocumentFormat.OpenXml.Drawing.PictureLocks picLocks = new DocumentFormat.OpenXml.Drawing.PictureLocks();
+                picLocks.NoChangeAspect = true;
+                picLocks.NoChangeArrowheads = true;
+                NonVisualPictureDrawingProperties nvpdp = new NonVisualPictureDrawingProperties();
+                nvpdp.PictureLocks = picLocks;
+                NonVisualPictureProperties nvpp = new NonVisualPictureProperties();
+                nvpp.NonVisualDrawingProperties = nvdp;
+                nvpp.NonVisualPictureDrawingProperties = nvpdp;
+
+                DocumentFormat.OpenXml.Drawing.Stretch stretch = new DocumentFormat.OpenXml.Drawing.Stretch();
+                stretch.FillRectangle = new DocumentFormat.OpenXml.Drawing.FillRectangle();
+
+                BlipFill blipFill = new BlipFill();
+                DocumentFormat.OpenXml.Drawing.Blip blip = new DocumentFormat.OpenXml.Drawing.Blip();
+                blip.Embed = dp.GetIdOfPart(imgp);
+                blip.CompressionState = DocumentFormat.OpenXml.Drawing.BlipCompressionValues.Print;
+                blipFill.Blip = blip;
+                blipFill.SourceRectangle = new DocumentFormat.OpenXml.Drawing.SourceRectangle();
+                blipFill.Append(stretch);
+
+                DocumentFormat.OpenXml.Drawing.Transform2D t2d = new DocumentFormat.OpenXml.Drawing.Transform2D();
+                DocumentFormat.OpenXml.Drawing.Offset offset = new DocumentFormat.OpenXml.Drawing.Offset();
+                offset.X = 0;
+                offset.Y = 0;
+                t2d.Offset = offset;
+                Bitmap bm = new Bitmap(sImagePath);
+                //http://en.wikipedia.org/wiki/English_Metric_Unit#DrawingML
+                //http://stackoverflow.com/questions/1341930/pixel-to-centimeter
+                //http://stackoverflow.com/questions/139655/how-to-convert-pixels-to-points-px-to-pt-in-net-c
+                DocumentFormat.OpenXml.Drawing.Extents extents = new DocumentFormat.OpenXml.Drawing.Extents();
+                extents.Cx = (long)bm.Width * (long)((float)914400 / bm.HorizontalResolution);
+                extents.Cy = (long)bm.Height * (long)((float)914400 / bm.VerticalResolution);
+                bm.Dispose();
+                t2d.Extents = extents;
+                ShapeProperties sp = new ShapeProperties();
+                sp.BlackWhiteMode = DocumentFormat.OpenXml.Drawing.BlackWhiteModeValues.Auto;
+                sp.Transform2D = t2d;
+                DocumentFormat.OpenXml.Drawing.PresetGeometry prstGeom = new DocumentFormat.OpenXml.Drawing.PresetGeometry();
+                prstGeom.Preset = DocumentFormat.OpenXml.Drawing.ShapeTypeValues.Rectangle;
+                prstGeom.AdjustValueList = new DocumentFormat.OpenXml.Drawing.AdjustValueList();
+                sp.Append(prstGeom);
+                sp.Append(new DocumentFormat.OpenXml.Drawing.NoFill());
+
+                DocumentFormat.OpenXml.Drawing.Spreadsheet.Picture picture = new DocumentFormat.OpenXml.Drawing.Spreadsheet.Picture();
+                picture.NonVisualPictureProperties = nvpp;
+                picture.BlipFill = blipFill;
+                picture.ShapeProperties = sp;
+
+                Position pos = new Position();
+                pos.X = 0;
+                pos.Y = 0;
+                Extent ext = new Extent();
+                ext.Cx = extents.Cx;
+                ext.Cy = extents.Cy;
+                AbsoluteAnchor anchor = new AbsoluteAnchor();
+                anchor.Position = pos;
+                anchor.Extent = ext;
+                anchor.Append(picture);
+                anchor.Append(new ClientData());
+                WorksheetDrawing wsd = new WorksheetDrawing();
+                wsd.Append(anchor);
+                Drawing drawing = new Drawing();
+                drawing.Id = dp.GetIdOfPart(imgp);
+
+                wsd.Save(dp);
+
+                ws.Append(sd);
+                ws.Append(drawing);
+                wsp.Worksheet = ws;
+                wsp.Worksheet.Save();
+                Sheets sheets = new Sheets();
+                Sheet sheet = new Sheet();
+                sheet.Name = "Sheet1";
+                sheet.SheetId = 1;
+                sheet.Id = wbp.GetIdOfPart(wsp);
+                sheets.Append(sheet);
+                wb.Append(fv);
+                wb.Append(sheets);
+
+                xl.WorkbookPart.Workbook = wb;
+                xl.WorkbookPart.Workbook.Save();
+                xl.Close();
+
+                
+
+
+                string strScript = "<script language=javascript type=text/javascript>window.open('" + strPath + "')</script>";
+                Page.RegisterStartupScript("page", strScript);
+                if (File.Exists(ximg))
+                {
+                    File.Delete(ximg);
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(e.ToString());
+            Console.ReadLine();
+        }
+    }
+    private void DynamicSetTitle(string rtype)
+    {
+        if (rtype == "Performance Summary Status")
+        {
+            Chart1.ChartAreas["ChartArea1"].AxisX.Title = "Categories";
+            Chart1.ChartAreas["ChartArea1"].AxisY2.Title = "Complaints (in %)";
+            Chart1.ChartAreas["ChartArea1"].AxisY.Title = "Complaints(in nos)";
+            Chart1.Titles.Add("Performance Summary");
+        }
+        else if (rtype == "Service Request(Location)")
+        {
+            Chart1.ChartAreas["ChartArea1"].AxisX.Title = "Location";
+            //Chart1.ChartAreas["ChartArea1"].AxisY2.Title = "Complaints (in %)";
+            Chart1.ChartAreas["ChartArea1"].AxisY.Title = "Complaints(in nos)";
+            //Chart1.ChartAreas["ChartArea1"].AxisY2.MajorGrid.Enabled = false;
+            Chart1.ChartAreas["ChartArea1"].AxisY2.Enabled = AxisEnabled.False; 
+            Chart1.Titles.Add("Service Request(Location)");
+        }
+        else if (rtype == "Store Wise Report")
+        {
+            Chart1.ChartAreas["ChartArea1"].AxisX.Title = "Store";
+            //Chart1.ChartAreas["ChartArea1"].AxisY2.Title = "Complaints (in %)";
+            Chart1.ChartAreas["ChartArea1"].AxisY.Title = "Complaints(in nos)";
+            //Chart1.ChartAreas["ChartArea1"].AxisY2.MajorGrid.Enabled = false;
+            Chart1.ChartAreas["ChartArea1"].AxisY2.Enabled = AxisEnabled.False;
+            Chart1.Titles.Add("Store Wise Report");
+        }
+        else if (rtype == "PriorityWiseReport")
+        {
+            Chart1.ChartAreas["ChartArea1"].AxisX.Title = "Priority";
+            //Chart1.ChartAreas["ChartArea1"].AxisY2.Title = "Complaints (in %)";
+            Chart1.ChartAreas["ChartArea1"].AxisY.Title = "Complaints(in nos)";
+            //Chart1.ChartAreas["ChartArea1"].AxisY2.MajorGrid.Enabled = false;
+            Chart1.ChartAreas["ChartArea1"].AxisY2.Enabled = AxisEnabled.False;
+            Chart1.Titles.Add("PriorityWiseReport");
+        }
+        else if (rtype == "Requester Wise Report")
+        {
+            Chart1.ChartAreas["ChartArea1"].AxisX.Title = "Requester Name";
+            //Chart1.ChartAreas["ChartArea1"].AxisY2.Title = "Complaints (in %)";
+            Chart1.ChartAreas["ChartArea1"].AxisY.Title = "Complaints(in nos)";
+            //Chart1.ChartAreas["ChartArea1"].AxisY2.MajorGrid.Enabled = false;
+            //Chart1.ChartAreas["ChartArea1"].AxisY2.Enabled = AxisEnabled.False;
+            Chart1.Titles.Add("Requester Wise Report");
+        }
+        else if (rtype == "Service Engg. Wise Report")
+        {
+            Chart1.ChartAreas["ChartArea1"].AxisX.Title = "ServiceEngg ";
+            //Chart1.ChartAreas["ChartArea1"].AxisY2.Title = "Complaints (in %)";
+            Chart1.ChartAreas["ChartArea1"].AxisY.Title = "Complaints(in nos)";
+            //Chart1.ChartAreas["ChartArea1"].AxisY2.MajorGrid.Enabled = false;
+            Chart1.ChartAreas["ChartArea1"].AxisY2.Enabled = AxisEnabled.False;
+            Chart1.Titles.Add("Service Engg. Wise Report");
+        }
+        Chart1.Titles[0].Font = new System.Drawing.Font("Thohma", 13, System.Drawing.FontStyle.Bold);
+        Chart1.Titles[0].Alignment = System.Drawing.ContentAlignment.TopCenter;
+        StringBuilder sbcond4 = ShowLabelValue();
+        if (sbcond4 != null)
+        {
+            Chart1.Titles.Add(sbcond4.ToString());
+            Chart1.Titles[1].Font = new System.Drawing.Font("Thohma", 10, System.Drawing.FontStyle.Bold);
+            Chart1.Titles[1].Alignment = System.Drawing.ContentAlignment.TopCenter;
+        }
+    }
+    private StringBuilder SelectionCritria()
+    {
+        bool bCond = false;
+        StringBuilder sbCond_s = new StringBuilder();
+        if (ddl_Status.SelectedIndex > 0)
+        {
+            if (bCond)
+            {
+                sbCond_s.Append(" WHERE ReqStatusName='" + ddl_Status.SelectedItem + "'");
+            }
+            else
+            {
+                sbCond_s.Append(" WHERE ReqStatusName='" + ddl_Status.SelectedItem + "'");
+                bCond = true;
+            }
+
+        }
+        if (ddl_Category.SelectedIndex > 0)
+        {
+            if (bCond)
+            {
+                sbCond_s.Append(" AND CatID='" + ddl_Category.SelectedValue + "'");
+            }
+            else
+            {
+                sbCond_s.Append(" WHERE CatID='" + ddl_Category.SelectedValue + "'");
+                bCond = true;
+            }
+        }
+        if (ddl_Priority.SelectedIndex > 0)
+        {
+            if (bCond)
+            {
+                sbCond_s.Append(" AND PrID='" + ddl_Priority.SelectedValue + "'");
+            }
+            else
+            {
+                sbCond_s.Append(" WHERE PrID='" + ddl_Priority.SelectedValue + "'");
+                bCond = true;
+            }
+        }
+        if (ddl_SvcEngg.SelectedIndex > 0)
+        {
+            if (bCond)
+            {
+                sbCond_s.Append(" AND AssignedToName='" + ddl_SvcEngg.SelectedValue.ToString() + "'");
+            }
+            else
+            {
+                sbCond_s.Append(" WHERE AssignedToName='" + ddl_SvcEngg.SelectedValue.ToString() + "'");
+                bCond = true;
+            }
+        }
+        if (ddl_Requester.SelectedIndex > 0)
+        {
+            if (bCond)
+            {
+                sbCond_s.Append(" AND RequesterName='" + ddl_Requester.SelectedValue.ToString() + "'");
+            }
+            else
+            {
+                sbCond_s.Append(" WHERE RequesterName='" + ddl_Requester.SelectedValue.ToString() + "'");
+                bCond = true;
+            }
+        }
+        if (ddl_Location.SelectedIndex > 0)
+        {
+            if (bCond)
+            {
+                sbCond_s.Append(" AND LocID='" + ddl_Location.SelectedValue + "'");
+            }
+            else
+            {
+                sbCond_s.Append(" WHERE LocID='" + ddl_Location.SelectedValue + "'");
+                bCond = true;
+            }
+        }
+        if (ddl_Store.SelectedIndex > 0)
+        {
+            if (bCond)
+            {
+                sbCond_s.Append(" AND StoreID='" + ddl_Store.SelectedValue + "'");
+            }
+            else
+            {
+                sbCond_s.Append(" WHERE StoreID='" + ddl_Store.SelectedValue + "'");
+                bCond = true;
+            }
+        }
+        if (txt_FromDate.Text != string.Empty)
+        {
+            if (bCond)
+            {
+                sbCond_s.Append(" AND CreatedON>='" + Cls_ValidateDate.Validate_DateConCat(txt_FromDate.Text.Trim()) + "'");
+            }
+            else
+            {
+                sbCond_s.Append(" WHERE CreatedON>='" + Cls_ValidateDate.Validate_DateConCat(txt_FromDate.Text.Trim()) + "'");
+                bCond = true;
+            }
+        }
+        if (txt_ToDate.Text != string.Empty)
+        {
+            if (bCond)
+            {
+                sbCond_s.Append(" AND CreatedON<='" + Cls_ValidateDate.Validate_DateConCat(txt_ToDate.Text.Trim()) + "'");
+            }
+            else
+            {
+                sbCond_s.Append(" WHERE CreatedON<='" + Cls_ValidateDate.Validate_DateConCat(txt_ToDate.Text.Trim()) + "'");
+                bCond = true;
+            }
+        }
+        return sbCond_s;
+    }    
+
+    #region pieMethod
+    private void CreatePie_Location()
+    {
+        Chart1.Legends.Clear();
+        Chart1.Series.Clear();
+        Chart1.ChartAreas.Clear();
+        DataTable dt = new DataTable();
+        DataTable dt2 = new DataTable();
+        //DataSet ds = new DataSet();
+        DataSet ds2 = new DataSet();
+        dt = cls_dumy.GetDataTableLocation(SelectionCritria());//.GetSvcReportcrptLocPieData(ddl_Status.SelectedItem.Text); // (ddl_Status.SelectedItem.Text);
+        List<string> ChartAreaList = new List<string>();
+        List<string> SeriesList = new List<string>();
+        for (int i = 0; i < dt.Rows.Count; i++)
+        {
+            ChartAreaList.Add(dt.Rows[i]["locname"].ToString());
+            SeriesList.Add(dt.Rows[i]["locname"].ToString());
+            //dt2 = cls_dumy.GetDataTableLocation(dt.Rows[i]["locname"].ToString());
+            //ds2 = cls_dumy.GetSvcReportcrptData1(ds.Tables[0].Rows[i]["catname"].ToString());
+            ds2 = cls_dumy.GetSvcReportcrptLocPieData(SelectionCritria(), dt.Rows[i]["locname"].ToString());
+            Chart1.ChartAreas.Add(ChartAreaList[i]);
+            Chart1.Series.Add(SeriesList[i]);
+            Chart1.Series[i].ChartType = SeriesChartType.Pie;
+
+            Chart1.Titles.Add(dt.Rows[i]["locname"].ToString());
+            Chart1.Titles[i].Docking = System.Web.UI.DataVisualization.Charting.Docking.Bottom;
+            Chart1.Titles[i].IsDockedInsideChartArea = false;
+            Chart1.Titles[i].DockedToChartArea = Chart1.ChartAreas[i].Name;
+
+            Chart1.Series[ChartAreaList[i]].Palette = ChartColorPalette.Light;
+            Chart1.Series[ChartAreaList[i]].ChartArea = ChartAreaList[i];
+
+            //Chart1.Series[ChartAreaList[i]].Points.DataBindXY(dt.DefaultView, "srid", dt.DefaultView, "srid");
+            Chart1.Series[ChartAreaList[i]].Points.DataBindXY(ds2.Tables[0].DefaultView, "srid", ds2.Tables[0].DefaultView, "srid");
+
+            Chart1.Width = new Unit(990, UnitType.Pixel);
+            Chart1.Height = new Unit(990, UnitType.Pixel);
+            Chart1.Series[i]["PieDrawingStyle"] = "default";
+            Chart1.Series[i]["Collected Color"] = Convert.ToString(System.Drawing.Color.Pink);
+            Chart1.Series[i].Label = "#VALY";
+            if (dt.Rows.Count == 1)
+            {
+                Chart1.ChartAreas[i].Position.Width = 40;
+                Chart1.ChartAreas[i].Position.Height = 30;
+                Chart1.ChartAreas[i].Position.X = 28;
+                Chart1.ChartAreas[i].Position.Y = 10;
+            }  
+
+            Chart1.ChartAreas[i].Area3DStyle.Enable3D = true;
+            Chart1.ChartAreas[i].Area3DStyle.PointDepth = Convert.ToInt32(txtHeightS.Text);
+
+            Chart1.ChartAreas[i].Area3DStyle.Enable3D = true;
+            Chart1.ChartAreas[i].AxisX.LabelStyle.IsEndLabelVisible = true;
+
+            Legend legend1 = new Legend("Legend" + i);
+            Chart1.Legends.Add(legend1);
+
+            Chart1.Series[i].IsVisibleInLegend = false; // It hide the autogenerated legend
+
+            LegendItem legendItem1 = new LegendItem();
+            for (int j = 0; j < ds2.Tables[0].Rows.Count; j++)
+            {
+                if (txtSeriese1.Text == "")
+                {
+                    txtSeriese1.Text = "3300FF";
+                    string ccode = "#" + txtSeriese1.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeriese1.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    txtSeriese1.ForeColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                }
+                if (txtSeriese2.Text == "")
+                {
+                    txtSeriese2.Text = "FFCC66";
+                    string ccode = "#" + txtSeriese2.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeriese2.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    txtSeriese2.ForeColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                }
+                if (txtSeries3.Text == "")
+                {
+                    txtSeries3.Text = "66CCCC";
+                    string ccode = "#" + txtSeries3.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeries3.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    txtSeries3.ForeColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                }
+                if (txtSeries4.Text == "")
+                {
+                    txtSeries4.Text = "CCCCCC";
+                    string ccode = "#" + txtSeries4.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeries4.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    txtSeries4.ForeColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                }
+                if (txtSeries5.Text == "")
+                {
+                    txtSeries5.Text = "666666";
+                    string ccode = "#" + txtSeries5.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeries5.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    txtSeries5.ForeColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                }
+
+
+                if (j == 0)
+                {
+                    string ccode = "#" + txtSeriese1.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeriese1.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    Chart1.Series[i].Points[j].Color = ColorTranslator.FromHtml(ccode);
+                }
+                if (j == 1)
+                {
+                    string ccode = "#" + txtSeriese2.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeriese2.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    Chart1.Series[i].Points[j].Color = ColorTranslator.FromHtml(ccode);
+                }
+                if (j == 2)
+                {
+                    string ccode = "#" + txtSeries3.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeries3.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    Chart1.Series[i].Points[j].Color = ColorTranslator.FromHtml(ccode);
+                }
+                if (j == 3)
+                {
+                    string ccode = "#" + txtSeries4.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeries4.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    Chart1.Series[i].Points[j].Color = ColorTranslator.FromHtml(ccode);
+                }
+                if (j == 4)
+                {
+                    string ccode = "#" + txtSeries5.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeries5.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    Chart1.Series[i].Points[j].Color = ColorTranslator.FromHtml(ccode);
+                }
+
+                legendItem1 = new LegendItem(ds2.Tables[0].Rows[j]["reqstatusname"].ToString(), Chart1.Series[i].Points[j].Color, "");
+                Chart1.Legends[i].CustomItems.Add(legendItem1);
+            }
+            Chart1.Legends[i].Docking = System.Web.UI.DataVisualization.Charting.Docking.Bottom;
+            Chart1.Legends[i].IsDockedInsideChartArea = false;
+            Chart1.Legends[i].DockedToChartArea = Chart1.ChartAreas[i].Name;
+            Chart1.Legends[i].Alignment = StringAlignment.Center;
+            if (dt.Rows.Count == 1)
+            {
+                Chart1.Legends[i].Position.Width = 40;
+                Chart1.Legends[i].Position.Height = 10;
+                Chart1.Legends[i].Position.X = 28;
+                Chart1.Legends[i].Position.Y = 40;
+            }
+
+        }
+
+        Chart1.Titles.Add("Service Request(Location)");
+        Chart1.Titles[dt.Rows.Count].Font = new System.Drawing.Font("Thohma", 13, System.Drawing.FontStyle.Bold);
+        Chart1.Titles[dt.Rows.Count].Alignment = System.Drawing.ContentAlignment.TopCenter;
+        StringBuilder sbcond4 = ShowLabelValue();
+        if (sbcond4 != null)
+        {
+            Chart1.Titles.Add(sbcond4.ToString());
+            Chart1.Titles[dt.Rows.Count + 1].Font = new System.Drawing.Font("Thohma", 10, System.Drawing.FontStyle.Bold);
+            Chart1.Titles[dt.Rows.Count + 1].Alignment = System.Drawing.ContentAlignment.TopCenter;
+        }
+    }
+    private void CreatePie_Priority()
+    {
+        Chart1.Legends.Clear();
+        Chart1.Series.Clear();
+        Chart1.ChartAreas.Clear();
+        DataTable dt = new DataTable();
+        DataTable dt2 = new DataTable();
+        //DataSet ds = new DataSet();
+        DataSet ds2 = new DataSet();
+        dt = cls_dumy.GetDataTablePriority(SelectionCritria());//.GetSvcReportcrptLocPieData(ddl_Status.SelectedItem.Text); // (ddl_Status.SelectedItem.Text);
+        List<string> ChartAreaList = new List<string>();
+        List<string> SeriesList = new List<string>();
+        for (int i = 0; i < dt.Rows.Count; i++)
+        {
+            ChartAreaList.Add(dt.Rows[i]["monthname"].ToString());
+            SeriesList.Add(dt.Rows[i]["monthname"].ToString());
+            //dt2 = cls_dumy.GetDataTableLocation(dt.Rows[i]["locname"].ToString());
+            //ds2 = cls_dumy.GetSvcReportcrptData1(ds.Tables[0].Rows[i]["catname"].ToString());
+            ds2 = cls_dumy.GetSvcReportcrptPriorityPieData(SelectionCritria(), dt.Rows[i]["monthname"].ToString());
+            Chart1.ChartAreas.Add(ChartAreaList[i]);
+            Chart1.Series.Add(SeriesList[i]);
+            Chart1.Series[i].ChartType = SeriesChartType.Pie;
+
+            Chart1.Titles.Add(dt.Rows[i]["monthname"].ToString());
+            Chart1.Titles[i].Docking = System.Web.UI.DataVisualization.Charting.Docking.Bottom;
+            Chart1.Titles[i].IsDockedInsideChartArea = false;
+            Chart1.Titles[i].DockedToChartArea = Chart1.ChartAreas[i].Name;
+
+            Chart1.Series[ChartAreaList[i]].Palette = ChartColorPalette.Light;
+            Chart1.Series[ChartAreaList[i]].ChartArea = ChartAreaList[i];
+
+            //Chart1.Series[ChartAreaList[i]].Points.DataBindXY(dt.DefaultView, "srid", dt.DefaultView, "srid");
+            Chart1.Series[ChartAreaList[i]].Points.DataBindXY(ds2.Tables[0].DefaultView, "srid", ds2.Tables[0].DefaultView, "srid");
+
+            Chart1.Width = new Unit(990, UnitType.Pixel);
+            Chart1.Height = new Unit(990, UnitType.Pixel);
+            Chart1.Series[i]["PieDrawingStyle"] = "default";
+            Chart1.Series[i]["Collected Color"] = Convert.ToString(System.Drawing.Color.Pink);
+            Chart1.Series[i].Label = "#VALY";
+            if (dt.Rows.Count == 1)
+            {
+                Chart1.ChartAreas[i].Position.Width = 40;
+                Chart1.ChartAreas[i].Position.Height = 30;
+                Chart1.ChartAreas[i].Position.X = 28;
+                Chart1.ChartAreas[i].Position.Y = 10;
+            }  
+            Chart1.ChartAreas[i].Area3DStyle.Enable3D = true;
+            Chart1.ChartAreas[i].Area3DStyle.PointDepth = Convert.ToInt32(txtHeightS.Text);
+
+            Chart1.ChartAreas[i].Area3DStyle.Enable3D = true;
+            Chart1.ChartAreas[i].AxisX.LabelStyle.IsEndLabelVisible = true;
+
+            Legend legend1 = new Legend("Legend" + i);
+            Chart1.Legends.Add(legend1);
+
+            Chart1.Series[i].IsVisibleInLegend = false; // It hide the autogenerated legend
+
+            LegendItem legendItem1 = new LegendItem();
+            for (int j = 0; j < ds2.Tables[0].Rows.Count; j++)
+            {
+                if (txtSeriese1.Text == "")
+                {
+                    txtSeriese1.Text = "3300FF";
+                    string ccode = "#" + txtSeriese1.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeriese1.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    txtSeriese1.ForeColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                }
+                if (txtSeriese2.Text == "")
+                {
+                    txtSeriese2.Text = "FFCC66";
+                    string ccode = "#" + txtSeriese2.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeriese2.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    txtSeriese2.ForeColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                }
+                if (txtSeries3.Text == "")
+                {
+                    txtSeries3.Text = "66CCCC";
+                    string ccode = "#" + txtSeries3.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeries3.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    txtSeries3.ForeColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                }
+                if (txtSeries4.Text == "")
+                {
+                    txtSeries4.Text = "CCCCCC";
+                    string ccode = "#" + txtSeries4.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeries4.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    txtSeries4.ForeColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                }
+                if (txtSeries5.Text == "")
+                {
+                    txtSeries5.Text = "666666";
+                    string ccode = "#" + txtSeries5.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeries5.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    txtSeries5.ForeColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                }
+
+
+                if (j == 0)
+                {
+                    string ccode = "#" + txtSeriese1.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeriese1.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    Chart1.Series[i].Points[j].Color = ColorTranslator.FromHtml(ccode);
+                }
+                if (j == 1)
+                {
+                    string ccode = "#" + txtSeriese2.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeriese2.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    Chart1.Series[i].Points[j].Color = ColorTranslator.FromHtml(ccode);
+                }
+                if (j == 2)
+                {
+                    string ccode = "#" + txtSeries3.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeries3.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    Chart1.Series[i].Points[j].Color = ColorTranslator.FromHtml(ccode);
+                }
+                if (j == 3)
+                {
+                    string ccode = "#" + txtSeries4.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeries4.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    Chart1.Series[i].Points[j].Color = ColorTranslator.FromHtml(ccode);
+                }
+                if (j == 4)
+                {
+                    string ccode = "#" + txtSeries5.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeries5.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    Chart1.Series[i].Points[j].Color = ColorTranslator.FromHtml(ccode);
+                }
+
+                legendItem1 = new LegendItem(ds2.Tables[0].Rows[j]["prname"].ToString(), Chart1.Series[i].Points[j].Color, "");
+                Chart1.Legends[i].CustomItems.Add(legendItem1);
+            }
+            Chart1.Legends[i].Docking = System.Web.UI.DataVisualization.Charting.Docking.Bottom;
+            Chart1.Legends[i].IsDockedInsideChartArea = false;
+            Chart1.Legends[i].DockedToChartArea = Chart1.ChartAreas[i].Name;
+            Chart1.Legends[i].Alignment = StringAlignment.Center;
+            if (dt.Rows.Count == 1)
+            {
+                Chart1.Legends[i].Position.Width = 40;
+                Chart1.Legends[i].Position.Height = 10;
+                Chart1.Legends[i].Position.X = 28;
+                Chart1.Legends[i].Position.Y = 40;
+            }
+
+        }
+
+        Chart1.Titles.Add("PriorityWiseReport");
+        Chart1.Titles[dt.Rows.Count].Font = new System.Drawing.Font("Thohma", 13, System.Drawing.FontStyle.Bold);
+        Chart1.Titles[dt.Rows.Count].Alignment = System.Drawing.ContentAlignment.TopCenter;
+        StringBuilder sbcond4 = ShowLabelValue();
+        if (sbcond4 != null)
+        {
+            Chart1.Titles.Add(sbcond4.ToString());
+            Chart1.Titles[dt.Rows.Count + 1].Font = new System.Drawing.Font("Thohma", 10, System.Drawing.FontStyle.Bold);
+            Chart1.Titles[dt.Rows.Count + 1].Alignment = System.Drawing.ContentAlignment.TopCenter;
+        }
+    }
+    private void CreatePie_Store()
+    {
+        Chart1.Legends.Clear();
+        Chart1.Series.Clear();
+        Chart1.ChartAreas.Clear();
+        DataTable dt = new DataTable();
+        DataTable dt2 = new DataTable();
+        //DataSet ds = new DataSet();
+        DataSet ds2 = new DataSet();
+        dt = cls_dumy.GetDataTableStore(SelectionCritria());//.GetSvcReportcrptLocPieData(ddl_Status.SelectedItem.Text); // (ddl_Status.SelectedItem.Text);
+        List<string> ChartAreaList = new List<string>();
+        List<string> SeriesList = new List<string>();
+        for (int i = 0; i < dt.Rows.Count; i++)
+        {
+            ChartAreaList.Add(dt.Rows[i]["storename"].ToString());
+            SeriesList.Add(dt.Rows[i]["storename"].ToString());
+            //dt2 = cls_dumy.GetDataTableLocation(dt.Rows[i]["locname"].ToString());
+            //ds2 = cls_dumy.GetSvcReportcrptData1(ds.Tables[0].Rows[i]["catname"].ToString());
+            ds2 = cls_dumy.GetSvcReportcrptStorePieData(SelectionCritria(), dt.Rows[i]["storename"].ToString());
+            Chart1.ChartAreas.Add(ChartAreaList[i]);
+            Chart1.Series.Add(SeriesList[i]);
+            Chart1.Series[i].ChartType = SeriesChartType.Pie;
+
+            Chart1.Titles.Add(dt.Rows[i]["storename"].ToString());
+            Chart1.Titles[i].Docking = System.Web.UI.DataVisualization.Charting.Docking.Bottom;
+            Chart1.Titles[i].IsDockedInsideChartArea = false;
+            Chart1.Titles[i].DockedToChartArea = Chart1.ChartAreas[i].Name;
+
+            Chart1.Series[ChartAreaList[i]].Palette = ChartColorPalette.Light;
+            Chart1.Series[ChartAreaList[i]].ChartArea = ChartAreaList[i];
+
+            //Chart1.Series[ChartAreaList[i]].Points.DataBindXY(dt.DefaultView, "srid", dt.DefaultView, "srid");
+            Chart1.Series[ChartAreaList[i]].Points.DataBindXY(ds2.Tables[0].DefaultView, "srid", ds2.Tables[0].DefaultView, "srid");
+
+            Chart1.Width = new Unit(990, UnitType.Pixel);
+            Chart1.Height = new Unit(990, UnitType.Pixel);
+            Chart1.Series[i]["PieDrawingStyle"] = "default";
+            Chart1.Series[i]["Collected Color"] = Convert.ToString(System.Drawing.Color.Pink);
+            Chart1.Series[i].Label = "#VALY";
+            //if (dt.Rows.Count == 1)
+            //{
+            //    Chart1.ChartAreas[i].Position.Width = 30;
+            //    Chart1.ChartAreas[i].Position.Height = 35;
+            //    Chart1.ChartAreas[i].Position.X = 28;
+            //    Chart1.ChartAreas[i].Position.Y = 10;
+            //}
+            if (dt.Rows.Count == 1)
+            {
+                Chart1.ChartAreas[i].Position.Width = 40;
+                Chart1.ChartAreas[i].Position.Height = 30;
+                Chart1.ChartAreas[i].Position.X = 28;
+                Chart1.ChartAreas[i].Position.Y = 10;
+            }  
+            Chart1.ChartAreas[i].Area3DStyle.Enable3D = true;
+            Chart1.ChartAreas[i].Area3DStyle.PointDepth = Convert.ToInt32(txtHeightS.Text);
+
+            Chart1.ChartAreas[i].Area3DStyle.Enable3D = true;
+            Chart1.ChartAreas[i].AxisX.LabelStyle.IsEndLabelVisible = true;
+
+            Legend legend1 = new Legend("Legend" + i);
+            Chart1.Legends.Add(legend1);
+
+            Chart1.Series[i].IsVisibleInLegend = false; // It hide the autogenerated legend
+
+            LegendItem legendItem1 = new LegendItem();
+            for (int j = 0; j < ds2.Tables[0].Rows.Count; j++)
+            {
+                if (txtSeriese1.Text == "")
+                {
+                    txtSeriese1.Text = "3300FF";
+                    string ccode = "#" + txtSeriese1.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeriese1.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    txtSeriese1.ForeColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                }
+                if (txtSeriese2.Text == "")
+                {
+                    txtSeriese2.Text = "FFCC66";
+                    string ccode = "#" + txtSeriese2.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeriese2.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    txtSeriese2.ForeColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                }
+                if (txtSeries3.Text == "")
+                {
+                    txtSeries3.Text = "66CCCC";
+                    string ccode = "#" + txtSeries3.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeries3.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    txtSeries3.ForeColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                }
+                if (txtSeries4.Text == "")
+                {
+                    txtSeries4.Text = "CCCCCC";
+                    string ccode = "#" + txtSeries4.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeries4.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    txtSeries4.ForeColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                }
+                if (txtSeries5.Text == "")
+                {
+                    txtSeries5.Text = "666666";
+                    string ccode = "#" + txtSeries5.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeries5.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    txtSeries5.ForeColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                }
+
+
+                if (j == 0)
+                {
+                    string ccode = "#" + txtSeriese1.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeriese1.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    Chart1.Series[i].Points[j].Color = ColorTranslator.FromHtml(ccode);
+                }
+                if (j == 1)
+                {
+                    string ccode = "#" + txtSeriese2.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeriese2.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    Chart1.Series[i].Points[j].Color = ColorTranslator.FromHtml(ccode);
+                }
+                if (j == 2)
+                {
+                    string ccode = "#" + txtSeries3.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeries3.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    Chart1.Series[i].Points[j].Color = ColorTranslator.FromHtml(ccode);
+                }
+                if (j == 3)
+                {
+                    string ccode = "#" + txtSeries4.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeries4.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    Chart1.Series[i].Points[j].Color = ColorTranslator.FromHtml(ccode);
+                }
+                if (j == 4)
+                {
+                    string ccode = "#" + txtSeries5.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeries5.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    Chart1.Series[i].Points[j].Color = ColorTranslator.FromHtml(ccode);
+                }
+
+                legendItem1 = new LegendItem(ds2.Tables[0].Rows[j]["reqstatusname"].ToString(), Chart1.Series[i].Points[j].Color, "");
+                Chart1.Legends[i].CustomItems.Add(legendItem1);
+            }
+            Chart1.Legends[i].Docking = System.Web.UI.DataVisualization.Charting.Docking.Bottom;
+            Chart1.Legends[i].IsDockedInsideChartArea = false;
+            Chart1.Legends[i].DockedToChartArea = Chart1.ChartAreas[i].Name;
+            Chart1.Legends[i].Alignment = StringAlignment.Center;
+            //if (dt.Rows.Count == 1)
+            //{
+            //    Chart1.Legends[i].Position.Width = 40;
+            //    Chart1.Legends[i].Position.Height = 10;
+            //    Chart1.Legends[i].Position.X = 28;
+            //    Chart1.Legends[i].Position.Y = 40;
+            //}
+            if (dt.Rows.Count == 1)
+            {
+                Chart1.Legends[i].Position.Width = 40;
+                Chart1.Legends[i].Position.Height = 10;
+                Chart1.Legends[i].Position.X = 28;
+                Chart1.Legends[i].Position.Y = 40;
+            }
+
+        }
+
+        Chart1.Titles.Add("Store Wise Report");
+        Chart1.Titles[dt.Rows.Count].Font = new System.Drawing.Font("Thohma", 13, System.Drawing.FontStyle.Bold);
+        Chart1.Titles[dt.Rows.Count].Alignment = System.Drawing.ContentAlignment.TopCenter;
+        StringBuilder sbcond4 = ShowLabelValue();
+        if (sbcond4 != null)
+        {
+            Chart1.Titles.Add(sbcond4.ToString());
+            Chart1.Titles[dt.Rows.Count + 1].Font = new System.Drawing.Font("Thohma", 10, System.Drawing.FontStyle.Bold);
+            Chart1.Titles[dt.Rows.Count + 1].Alignment = System.Drawing.ContentAlignment.TopCenter;
+        }
+    }
+    private void CreatePie()
+    {
+        Chart1.Legends.Clear();
+        Chart1.Series.Clear();
+        Chart1.ChartAreas.Clear();
+
+        DataSet ds = new DataSet();
+        DataSet ds2 = new DataSet();
+        DataTable dt = new DataTable();
+        //ds = cls_dumy.GetSvcReportcrptData(ddl_Status.SelectedItem.Text);
+        StringBuilder sbcond = SelectionCritria();
+
+        int tp = 1;
+
+        if (ddl_Category.SelectedIndex != 0)
+        { tp = 0; }
+        else
+        { tp = 1; }
+
+        if (sbcond.ToString() == string.Empty)
+        {
+            tp = 1;
+        }
+
+
+        //ds = cls_dumy.GetSvcReportcrptData(sbcond.ToString());
+        dt = cls_dumy.GetDataTable(sbcond, tp);
+        List<string> ChartAreaList = new List<string>();
+        List<string> SeriesList = new List<string>();
+        for (int i = 0; i < dt.Rows.Count; i++)
+        {
+            ChartAreaList.Add(dt.Rows[i]["catname"].ToString());
+            SeriesList.Add(dt.Rows[i]["catname"].ToString());
+            ds2 = cls_dumy.GetSvcRepPie(sbcond, dt.Rows[i]["catname"].ToString());//.GetSvcReportcrptData_Pie.GetSvcReportcrptData1(dt.Rows[i]["catname"].ToString());
+
+            Chart1.ChartAreas.Add(ChartAreaList[i]);
+            Chart1.Series.Add(SeriesList[i]);
+            Chart1.Series[i].ChartType = SeriesChartType.Pie;
+
+            Chart1.Titles.Add(dt.Rows[i]["catname"].ToString());
+            Chart1.Titles[i].Docking = System.Web.UI.DataVisualization.Charting.Docking.Bottom;
+            Chart1.Titles[i].IsDockedInsideChartArea = false;
+            Chart1.Titles[i].DockedToChartArea = Chart1.ChartAreas[i].Name;
+
+            Chart1.Series[ChartAreaList[i]].Palette = ChartColorPalette.Light;
+            Chart1.Series[ChartAreaList[i]].ChartArea = ChartAreaList[i];
+
+            Chart1.Series[ChartAreaList[i]].Points.DataBindXY(ds2.Tables[0].DefaultView, "srid", ds2.Tables[0].DefaultView, "srid");
+
+            Chart1.Width = new Unit(990, UnitType.Pixel);
+            Chart1.Height = new Unit(990, UnitType.Pixel);                     
+            Chart1.Series[i]["PieDrawingStyle"] = "default";
+            Chart1.Series[i]["Collected Color"] = Convert.ToString(System.Drawing.Color.Pink);
+            Chart1.Series[i].Label = "#VALY";
+            if (dt.Rows.Count == 1)
+            {
+                Chart1.ChartAreas[i].Position.Width = 40;
+                Chart1.ChartAreas[i].Position.Height = 30;
+                Chart1.ChartAreas[i].Position.X = 28;
+                Chart1.ChartAreas[i].Position.Y = 10;
+            }  
+            Chart1.ChartAreas[i].Area3DStyle.Enable3D = true;
+            Chart1.ChartAreas[i].Area3DStyle.PointDepth = Convert.ToInt32(txtHeightS.Text);
+
+            Chart1.ChartAreas[i].Area3DStyle.Enable3D = true;
+            Chart1.ChartAreas[i].AxisX.LabelStyle.IsEndLabelVisible = true;
+
+            Legend legend1 = new Legend("Legend" + i);
+            Chart1.Legends.Add(legend1);
+
+            Chart1.Series[i].IsVisibleInLegend = false; // It hide the autogenerated legend
+
+            LegendItem legendItem1 = new LegendItem();
+            for (int j = 0; j < ds2.Tables[0].Rows.Count; j++)
+            {
+                if (txtSeriese1.Text == "")
+                {
+                    txtSeriese1.Text = "3300FF";
+
+
+                    string ccode = "#" + txtSeriese1.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeriese1.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    txtSeriese1.ForeColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+
+                    //txtSeriese1.ForeColor = System.Drawing.ColorTranslator.FromHtml("#3300FF");
+                    //txtSeriese1.ForeColor = System.Drawing.Color.Green;
+                }
+                if (txtSeriese2.Text == "")
+                {
+                    txtSeriese2.Text = "FFCC66";
+
+                    string ccode = "#" + txtSeriese2.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeriese2.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    txtSeriese2.ForeColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+
+
+                    //txtSeriese2.ForeColor = System.Drawing.ColorTranslator.FromHtml("#FFCC66");
+                    //txtSeriese2.ForeColor = System.Drawing.Color.Red;
+                }
+                if (txtSeries3.Text == "")
+                {
+                    txtSeries3.Text = "66CCCC";
+
+                    string ccode = "#" + txtSeries3.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeries3.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    txtSeries3.ForeColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+
+                    //txtSeries3.ForeColor = System.Drawing.ColorTranslator.FromHtml("#66CCCC");
+                    //txtSeries3.ForeColor = System.Drawing.Color.Black;
+                }
+                if (txtSeries4.Text == "")
+                {
+                    txtSeries4.Text = "CCCCCC";
+
+                    string ccode = "#" + txtSeries4.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeries4.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    txtSeries4.ForeColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+
+
+                    //txtSeries4.ForeColor = System.Drawing.ColorTranslator.FromHtml("#CCCCCC");
+                    //txtSeries4.ForeColor = System.Drawing.Color.Yellow;
+                }
+                if (txtSeries5.Text == "")
+                {
+                    txtSeries5.Text = "666666";
+
+                    string ccode = "#" + txtSeries5.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeries5.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    txtSeries5.ForeColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+
+
+                    //txtSeries5.ForeColor = System.Drawing.ColorTranslator.FromHtml("#666666");
+                    //txtSeries5.ForeColor = System.Drawing.Color.Pink;
+                }
+                if (txtothers.Text == "")
+                {
+                    txtothers.Text = "FF99CC";
+
+                    string ccode = "#" + txtothers.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtothers.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    txtothers.ForeColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+
+
+                    //txtothers.ForeColor = System.Drawing.ColorTranslator.FromHtml("#FF99CC");
+                    //txtothers.ForeColor = System.Drawing.Color.Purple;
+                }
+                if (j == 0)
+                {
+                    string ccode = "#" + txtSeriese1.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeriese1.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    Chart1.Series[i].Points[j].Color = ColorTranslator.FromHtml(ccode);
+
+                    //--------------------prince-------------------------------------------
+                    txtSeriese1.ForeColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    //--------------------prince-------------------------------------------
+
+                }
+                if (j == 1)
+                {
+                    string ccode = "#" + txtSeriese2.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeriese2.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    Chart1.Series[i].Points[j].Color = ColorTranslator.FromHtml(ccode);
+                    //--------------------prince-------------------------------------------
+                    txtSeriese2.ForeColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    //--------------------prince-------------------------------------------
+                }
+                if (j == 2)
+                {
+                    string ccode = "#" + txtSeries3.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeries3.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    Chart1.Series[i].Points[j].Color = ColorTranslator.FromHtml(ccode);
+                    //--------------------prince-------------------------------------------
+                    txtSeries3.ForeColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    //--------------------prince-------------------------------------------
+                }
+                if (j == 3)
+                {
+                    string ccode = "#" + txtSeries4.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeries4.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    Chart1.Series[i].Points[j].Color = ColorTranslator.FromHtml(ccode);
+                    //--------------------prince-------------------------------------------
+                    txtSeries4.ForeColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    //--------------------prince-------------------------------------------
+                }
+                if (j == 4)
+                {
+                    string ccode = "#" + txtSeries5.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeries5.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    Chart1.Series[i].Points[j].Color = ColorTranslator.FromHtml(ccode);
+                    //--------------------prince-------------------------------------------
+                    txtSeries5.ForeColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    //--------------------prince-------------------------------------------
+                }
+                if (j == 5)
+                {
+                    string ccode = "#" + txtothers.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtothers.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    Chart1.Series[i].Points[j].Color = ColorTranslator.FromHtml(ccode);
+                    //--------------------prince-------------------------------------------
+                    txtothers.ForeColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    //--------------------prince-------------------------------------------
+                }
+                legendItem1 = new LegendItem(ds2.Tables[0].Rows[j]["reqstatusname"].ToString(), Chart1.Series[i].Points[j].Color, "");
+                Chart1.Legends[i].CustomItems.Add(legendItem1);
+            }
+            Chart1.Legends[i].Docking = System.Web.UI.DataVisualization.Charting.Docking.Bottom;
+            Chart1.Legends[i].IsDockedInsideChartArea = false;
+            Chart1.Legends[i].DockedToChartArea = Chart1.ChartAreas[i].Name;
+            Chart1.Legends[i].Alignment = StringAlignment.Center;
+            if (dt.Rows.Count == 1)
+            {
+                Chart1.Legends[i].Position.Width = 40;
+                Chart1.Legends[i].Position.Height = 10;
+                Chart1.Legends[i].Position.X = 28;
+                Chart1.Legends[i].Position.Y = 40;
+            }
+        }
+
+        Chart1.Titles.Add("Performance Summary");
+        Chart1.Titles[dt.Rows.Count].Font = new System.Drawing.Font("Thohma", 13, System.Drawing.FontStyle.Bold);
+        Chart1.Titles[dt.Rows.Count].Alignment = System.Drawing.ContentAlignment.TopCenter;
+        StringBuilder sbcond4 = ShowLabelValue();
+        if (sbcond4 != null)
+        {
+            Chart1.Titles.Add(sbcond4.ToString());
+            Chart1.Titles[dt.Rows.Count + 1].Font = new System.Drawing.Font("Thohma", 10, System.Drawing.FontStyle.Bold);
+            Chart1.Titles[dt.Rows.Count + 1].Alignment = System.Drawing.ContentAlignment.TopCenter;
+        }
+    }
+    private void CreatePie_Requester()
+    {
+        Chart1.Legends.Clear();
+        Chart1.Series.Clear();
+        Chart1.ChartAreas.Clear();
+        DataTable dt = new DataTable();
+        DataTable dt2 = new DataTable();
+        //DataSet ds = new DataSet();
+        DataSet ds2 = new DataSet();
+        // tp=1 for Other and tp=0 for not other
+        int tp = 0;
+
+
+        if (ddl_Requester.SelectedIndex != 0)
+        { tp = 0; }
+        else
+        { tp = 1; }
+        StringBuilder sbCond = SelectionCritria();
+        if (sbCond.ToString() == string.Empty)
+        {
+            //sbCond = sbCond.Append("WHERE ReqStatusName='CLOSED'");
+            tp = 1;
+        }
+
+        //ds = cls_dumy.GetSvcRequesterReport(sbCond, tp);
+        dt = cls_dumy.GetDataTableRequester(sbCond, tp);
+
+        //dt = cls_dumy.GetDataTableLocation(SelectionCritria());//.GetSvcReportcrptLocPieData(ddl_Status.SelectedItem.Text); // (ddl_Status.SelectedItem.Text);
+        List<string> ChartAreaList = new List<string>();
+        List<string> SeriesList = new List<string>();
+        //ChartAreaList.Add("a");
+        //SeriesList.Add("a");
+        //Chart1.Series[ChartAreaList[0]].ChartArea = ChartAreaList[0];
+        // Chart1.Series["a"].Points.DataBindXY(dt.DefaultView, "srid", dt.DefaultView, "srid");
+
+        for (int i = 0; i < 1; i++)
+        {
+            ChartAreaList.Add("a");
+            SeriesList.Add("a");
+
+            //dt2 = cls_dumy.GetDataTableLocation(dt.Rows[i]["locname"].ToString());
+            //ds2 = cls_dumy.GetSvcReportcrptData1(ds.Tables[0].Rows[i]["catname"].ToString());
+            //ds2 = cls_dumy.GetSvcReportcrptLocPieData(SelectionCritria(), dt.Rows[i]["locname"].ToString());
+            Chart1.ChartAreas.Add(ChartAreaList[i]);
+            Chart1.Series.Add(SeriesList[i]);
+            Chart1.Series[i].ChartType = SeriesChartType.Pie;
+
+            //Chart1.Titles.Add("a");
+            //Chart1.Titles[i].Docking = System.Web.UI.DataVisualization.Charting.Docking.Bottom;
+            //Chart1.Titles[i].IsDockedInsideChartArea = false;
+            //Chart1.Titles[i].DockedToChartArea = Chart1.ChartAreas[i].Name;
+
+            Chart1.Series[ChartAreaList[i]].Palette = ChartColorPalette.Light;
+            Chart1.Series[ChartAreaList[i]].ChartArea = ChartAreaList[i];
+
+            //Chart1.Series[ChartAreaList[i]].Points.DataBindXY(dt.DefaultView, "srid", dt.DefaultView, "srid");
+            //Chart1.Series[ChartAreaList[i]].Points.DataBindXY(ds2.Tables[0].DefaultView, "srid", ds2.Tables[0].DefaultView, "srid");
+            Chart1.Series[ChartAreaList[i]].Points.DataBindXY(dt.DefaultView, "srid", dt.DefaultView, "srid");
+
+            Chart1.Width = new Unit(990, UnitType.Pixel);
+            Chart1.Height = new Unit(990, UnitType.Pixel);
+            Chart1.Series[i]["PieDrawingStyle"] = "default";
+            Chart1.Series[i]["Collected Color"] = Convert.ToString(System.Drawing.Color.Pink);
+            Chart1.Series[i].Label = "#VALY";
+            if (dt.Rows.Count == 1)
+            {
+                Chart1.ChartAreas[i].Position.Width = 40;
+                Chart1.ChartAreas[i].Position.Height = 30;
+                Chart1.ChartAreas[i].Position.X = 28;
+                Chart1.ChartAreas[i].Position.Y = 10;
+            }  
+            Chart1.ChartAreas[i].Position.Width = 40;
+            Chart1.ChartAreas[i].Position.Height = 20;
+            Chart1.ChartAreas[i].Position.X = 28;
+            Chart1.ChartAreas[i].Position.Y = 10;
+            Chart1.ChartAreas[i].Area3DStyle.Enable3D = true;
+            Chart1.ChartAreas[i].Area3DStyle.PointDepth = Convert.ToInt32(txtHeightS.Text);
+
+            Chart1.ChartAreas[i].Area3DStyle.Enable3D = true;
+            Chart1.ChartAreas[i].AxisX.LabelStyle.IsEndLabelVisible = true;
+
+            Legend legend1 = new Legend("Legend" + i);
+            Chart1.Legends.Add(legend1);
+
+            Chart1.Series[i].IsVisibleInLegend = false; // It hide the autogenerated legend
+
+            LegendItem legendItem1 = new LegendItem();
+            for (int j = 0; j < dt.Rows.Count; j++)
+            {
+                if (txtSeriese1.Text == "")
+                {
+                    txtSeriese1.Text = "3300FF";
+                    string ccode = "#" + txtSeriese1.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeriese1.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    txtSeriese1.ForeColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                }
+                if (txtSeriese2.Text == "")
+                {
+                    txtSeriese2.Text = "FFCC66";
+                    string ccode = "#" + txtSeriese2.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeriese2.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    txtSeriese2.ForeColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                }
+                if (txtSeries3.Text == "")
+                {
+                    txtSeries3.Text = "66CCCC";
+                    string ccode = "#" + txtSeries3.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeries3.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    txtSeries3.ForeColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                }
+                if (txtSeries4.Text == "")
+                {
+                    txtSeries4.Text = "CCCCCC";
+                    string ccode = "#" + txtSeries4.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeries4.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    txtSeries4.ForeColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                }
+                if (txtSeries5.Text == "")
+                {
+                    txtSeries5.Text = "666666";
+                    string ccode = "#" + txtSeries5.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeries5.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    txtSeries5.ForeColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                }
+                if (txtothers.Text == "")
+                {
+                    txtothers.Text = "FFCCFF";
+                    string ccode = "#" + txtothers.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtothers.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    txtothers.ForeColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                }
+
+                if (j == 0)
+                {
+                    string ccode = "#" + txtSeriese1.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeriese1.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    Chart1.Series[i].Points[j].Color = ColorTranslator.FromHtml(ccode);
+                }
+                if (j == 1)
+                {
+                    string ccode = "#" + txtSeriese2.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeriese2.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    Chart1.Series[i].Points[j].Color = ColorTranslator.FromHtml(ccode);
+                }
+                if (j == 2)
+                {
+                    string ccode = "#" + txtSeries3.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeries3.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    Chart1.Series[i].Points[j].Color = ColorTranslator.FromHtml(ccode);
+                }
+                if (j == 3)
+                {
+                    string ccode = "#" + txtSeries4.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeries4.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    Chart1.Series[i].Points[j].Color = ColorTranslator.FromHtml(ccode);
+                }
+                if (j == 4)
+                {
+                    string ccode = "#" + txtSeries5.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeries5.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    Chart1.Series[i].Points[j].Color = ColorTranslator.FromHtml(ccode);
+                }
+                if (j == 5)
+                {
+                    string ccode = "#" + txtothers.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtothers.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    Chart1.Series[i].Points[j].Color = ColorTranslator.FromHtml(ccode);
+                }
+
+                legendItem1 = new LegendItem(dt.Rows[j]["RequesterName"].ToString(), Chart1.Series[i].Points[j].Color, "");
+                Chart1.Legends[i].CustomItems.Add(legendItem1);
+            }
+            Chart1.Legends[i].Docking = System.Web.UI.DataVisualization.Charting.Docking.Bottom;
+            Chart1.Legends[i].IsDockedInsideChartArea = false;
+            Chart1.Legends[i].DockedToChartArea = Chart1.ChartAreas[i].Name;
+            Chart1.Legends[i].Alignment = StringAlignment.Center;
+            if (dt.Rows.Count == 1)
+            {
+                Chart1.Legends[i].Position.Width = 40;
+                Chart1.Legends[i].Position.Height = 10;
+                Chart1.Legends[i].Position.X = 28;
+                Chart1.Legends[i].Position.Y = 40;
+            }
+            //Chart1.Titles
+        }
+
+        Chart1.Titles.Add("Requester Wise Report");
+        Chart1.Titles[0].Font = new System.Drawing.Font("Thohma", 13, System.Drawing.FontStyle.Bold);
+        Chart1.Titles[0].Alignment = System.Drawing.ContentAlignment.TopCenter;
+        StringBuilder sbcond4 = ShowLabelValue();
+        if (sbcond4 != null)
+        {
+            Chart1.Titles.Add(sbcond4.ToString());
+            Chart1.Titles[1].Font = new System.Drawing.Font("Thohma", 10, System.Drawing.FontStyle.Bold);
+            Chart1.Titles[1].Alignment = System.Drawing.ContentAlignment.TopCenter;
+        }
+        //Chart1.Titles[dt.Rows.Count].Font = new System.Drawing.Font("Thohma", 13, System.Drawing.FontStyle.Bold);
+        //Chart1.Titles[dt.Rows.Count].Alignment = System.Drawing.ContentAlignment.TopCenter;
+    }
+    private void CreatePie_Svcengg()
+    {
+        Chart1.Legends.Clear();
+        Chart1.Series.Clear();
+        Chart1.ChartAreas.Clear();
+        DataTable dt = new DataTable();
+        DataTable dt2 = new DataTable();
+        //DataSet ds = new DataSet();
+        DataSet ds2 = new DataSet();
+        dt = cls_dumy.GetDataTableSvcEngg(SelectionCritria());//.GetSvcReportcrptLocPieData(ddl_Status.SelectedItem.Text); // (ddl_Status.SelectedItem.Text);
+        List<string> ChartAreaList = new List<string>();
+        List<string> SeriesList = new List<string>();
+        for (int i = 0; i < dt.Rows.Count; i++)
+        {
+            ChartAreaList.Add(dt.Rows[i]["svcenggname"].ToString());
+            SeriesList.Add(dt.Rows[i]["svcenggname"].ToString());
+            //dt2 = cls_dumy.GetDataTableLocation(dt.Rows[i]["locname"].ToString());
+            //ds2 = cls_dumy.GetSvcReportcrptData1(ds.Tables[0].Rows[i]["catname"].ToString());
+            ds2 = cls_dumy.GetSvcReportcrptSvcEnggPieData(SelectionCritria(), dt.Rows[i]["svcenggname"].ToString());
+            Chart1.ChartAreas.Add(ChartAreaList[i]);
+            Chart1.Series.Add(SeriesList[i]);
+            Chart1.Series[i].ChartType = SeriesChartType.Pie;
+
+            Chart1.Titles.Add(dt.Rows[i]["svcenggname"].ToString());
+            Chart1.Titles[i].Docking = System.Web.UI.DataVisualization.Charting.Docking.Bottom;
+            Chart1.Titles[i].IsDockedInsideChartArea = false;
+            Chart1.Titles[i].DockedToChartArea = Chart1.ChartAreas[i].Name;
+
+            Chart1.Series[ChartAreaList[i]].Palette = ChartColorPalette.Light;
+            Chart1.Series[ChartAreaList[i]].ChartArea = ChartAreaList[i];
+
+            //Chart1.Series[ChartAreaList[i]].Points.DataBindXY(dt.DefaultView, "srid", dt.DefaultView, "srid");
+            Chart1.Series[ChartAreaList[i]].Points.DataBindXY(ds2.Tables[0].DefaultView, "srid", ds2.Tables[0].DefaultView, "srid");
+
+            Chart1.Width = new Unit(990, UnitType.Pixel);
+            Chart1.Height = new Unit(990, UnitType.Pixel);
+            Chart1.Series[i]["PieDrawingStyle"] = "default";
+            Chart1.Series[i]["Collected Color"] = Convert.ToString(System.Drawing.Color.Pink);
+            Chart1.Series[i].Label = "#VALY";
+            if (dt.Rows.Count == 1)
+            {
+                Chart1.ChartAreas[i].Position.Width = 40;
+                Chart1.ChartAreas[i].Position.Height = 30;
+                Chart1.ChartAreas[i].Position.X = 28;
+                Chart1.ChartAreas[i].Position.Y = 10;
+            }  
+            Chart1.ChartAreas[i].Area3DStyle.Enable3D = true;
+            Chart1.ChartAreas[i].Area3DStyle.PointDepth = Convert.ToInt32(txtHeightS.Text);
+
+            Chart1.ChartAreas[i].Area3DStyle.Enable3D = true;
+            Chart1.ChartAreas[i].AxisX.LabelStyle.IsEndLabelVisible = true;
+
+            Legend legend1 = new Legend("Legend" + i);
+            Chart1.Legends.Add(legend1);
+
+            Chart1.Series[i].IsVisibleInLegend = false; // It hide the autogenerated legend
+
+            LegendItem legendItem1 = new LegendItem();
+            for (int j = 0; j < ds2.Tables[0].Rows.Count; j++)
+            {
+                if (txtSeriese1.Text == "")
+                {
+                    txtSeriese1.Text = "3300FF";
+                }
+                if (txtSeriese2.Text == "")
+                {
+                    txtSeriese2.Text = "FFCC66";
+                }
+                if (txtSeries3.Text == "")
+                {
+                    txtSeries3.Text = "66CCCC";
+                }
+                if (txtSeries4.Text == "")
+                {
+                    txtSeries4.Text = "CCCCCC";
+                }
+                if (txtSeries5.Text == "")
+                {
+                    txtSeries5.Text = "666666";
+                }
+
+
+                if (j == 0)
+                {
+                    string ccode = "#" + txtSeriese1.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeriese1.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    Chart1.Series[i].Points[j].Color = ColorTranslator.FromHtml(ccode);
+                }
+                if (j == 1)
+                {
+                    string ccode = "#" + txtSeriese2.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeriese2.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    Chart1.Series[i].Points[j].Color = ColorTranslator.FromHtml(ccode);
+                }
+                if (j == 2)
+                {
+                    string ccode = "#" + txtSeries3.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeries3.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    Chart1.Series[i].Points[j].Color = ColorTranslator.FromHtml(ccode);
+                }
+                if (j == 3)
+                {
+                    string ccode = "#" + txtSeries4.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeries4.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    Chart1.Series[i].Points[j].Color = ColorTranslator.FromHtml(ccode);
+                }
+                if (j == 4)
+                {
+                    string ccode = "#" + txtSeries5.Text.Replace("&nbsp;", "").Replace("&amp;", "&");
+                    txtSeries5.BackColor = System.Drawing.ColorTranslator.FromHtml(ccode);
+                    Chart1.Series[i].Points[j].Color = ColorTranslator.FromHtml(ccode);
+                }
+
+                legendItem1 = new LegendItem(ds2.Tables[0].Rows[j]["reqstatusname"].ToString(), Chart1.Series[i].Points[j].Color, "");
+                Chart1.Legends[i].CustomItems.Add(legendItem1);
+            }
+            Chart1.Legends[i].Docking = System.Web.UI.DataVisualization.Charting.Docking.Bottom;
+            Chart1.Legends[i].IsDockedInsideChartArea = false;
+            Chart1.Legends[i].DockedToChartArea = Chart1.ChartAreas[i].Name;
+            Chart1.Legends[i].Alignment = StringAlignment.Center;
+            if (dt.Rows.Count == 1)
+            {
+                Chart1.Legends[i].Position.Width = 40;
+                Chart1.Legends[i].Position.Height = 10;
+                Chart1.Legends[i].Position.X = 28;
+                Chart1.Legends[i].Position.Y = 40;
+            }
+
+        }
+
+        Chart1.Titles.Add("Service Engg. Wise Report");
+        Chart1.Titles[dt.Rows.Count].Font = new System.Drawing.Font("Thohma", 13, System.Drawing.FontStyle.Bold);
+        Chart1.Titles[dt.Rows.Count].Alignment = System.Drawing.ContentAlignment.TopCenter;
+        StringBuilder sbcond4 = ShowLabelValue();
+        if (sbcond4 != null)
+        {
+            Chart1.Titles.Add(sbcond4.ToString());
+            Chart1.Titles[1].Font = new System.Drawing.Font("Thohma", 10, System.Drawing.FontStyle.Bold);
+            Chart1.Titles[1].Alignment = System.Drawing.ContentAlignment.TopCenter;
+        }
+    }
+    #endregion 
+}

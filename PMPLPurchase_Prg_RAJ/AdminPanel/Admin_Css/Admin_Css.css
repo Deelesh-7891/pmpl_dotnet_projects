@@ -1,0 +1,301 @@
+﻿*
+{
+	padding:0px;
+	margin:0px;
+}
+
+body
+{
+    margin: 0px;
+    padding: 0px;
+    background-color:Silver;
+    font-size:12px;
+    font-family: "Trebuchet MS",Verdana, Arial, sans-serif;
+}
+.header
+{ 
+    background: url(../images/bg.jpg) no-repeat top;
+    width:1004px;
+float:left;
+
+}
+.it-helpdesk
+{ width:250px;
+float:left;
+font-family:"Trebuchet MS",Verdana, Geneva, sans-serif;
+font-size:20px;
+color:#000;
+font-weight:bold;
+text-align:center;
+margin-top:30px;
+}
+.it-content
+{ width:250px;
+margin:auto;
+
+}
+
+.client-logo
+{ width:93px;
+float:left;
+margin-left:10px;
+}
+.logo
+{ width:150px;
+float:right;
+padding:5px;
+margin-top:15px;
+margin-right:10px;
+}
+.Border_Div
+{
+	border:solid 1px #000000;
+	border-collapse:collapse;
+}
+.text-font
+{
+	font-family:Arial, Helvetica, sans-serif;
+	font-size:12px;
+	font-weight:normal;
+	color:Black;
+	text-decoration:none;
+	text-align:left;
+	padding-left:6px;
+}
+.menu
+{
+	border:solid 1px #000000;
+	border-collapse:collapse;
+	height:20px;
+}
+a
+{
+	font-family:Arial, Helvetica, sans-serif;
+	font-size:12px;
+	font-weight:normal;
+	color:Black;
+	text-decoration:none;
+}
+a.hover
+{
+	font-family:Arial, Helvetica, sans-serif;
+	font-size:12px;
+	font-weight:normal;
+	color:Black;
+	text-decoration:none;
+}
+a.visited
+{
+	font-family:Arial, Helvetica, sans-serif;
+	font-size:12px;
+	font-weight:normal;
+	color:Black;
+	text-decoration:none;	
+}
+
+body
+{
+	padding:0px;
+	margin:0px;
+	background-color:Silver;
+}
+
+#container
+{
+	margin:0px;
+	padding:0px;
+	width:1004px;
+	background-color:White;	
+}
+#Upper-line
+{
+	padding:0px;
+	margin:0px;
+	width:100%;
+	height:5px;
+	background-color:#0093dd;
+}
+#Lower-line
+{
+	padding:0px;
+	margin:0px;
+	width:1004px;
+	height:5px;
+	background-color:#0093dd;
+}
+#Logo
+{
+	width:100%;
+	height:85px;
+	background-image:url(../Admin_images/Header.jpg);
+	background-repeat:no-repeat;
+	float:left;
+}
+#Logo-Right
+{
+	margin:0;
+	padding:8px 10px 0px 0px;
+	height:85px;
+	width:200px;
+	float:right;	
+}
+
+#Allright
+{
+	width:1004px;
+	height:25px;
+	font-family:Arial, Helvetica, sans-serif;
+	font-size:10px;
+	font-weight:normal;
+	color:Black;
+	text-decoration:none;
+	vertical-align:middle;
+	padding-top:10px;
+	background:#ffffff;
+	border-top:solid 1px #000000;
+	border-collapse:collapse;
+}
+a.lnkSubmit:active 
+{
+	margin:0px 0px 0px 0px;
+	padding-top:5px;
+	background:url(../../images/btn.gif) left center no-repeat;
+	font: 11px "Arial" "bold";
+	color: #FFFFFF;
+	text-decoration: none;
+	font-weight: normal;
+	letter-spacing: 0px;
+	height:18px;
+	width:80px;
+	text-align:center;
+	font-weight:bold;
+}
+a.lnkSubmit:link
+{
+	padding-top:5px;
+	background:url(../../images/btn.gif) left center no-repeat;
+	color: #FFFFFF;
+	text-decoration: none;
+	font-weight: normal;
+	letter-spacing: 0px;
+	width:80px;
+	text-align:center;	
+	font-weight:bold;
+	font-style: normal;
+	font-variant: normal;
+	font-size: 11px;
+	line-height: normal;
+	font-family: Arial, bold;
+	height: 19px;
+    margin-left: 0px;
+    margin-right: 0px;
+    margin-top: 0px;
+}
+a.lnkSubmit:visited 
+{
+	margin:0px 0px 0px 0px;
+	padding-top:5px;
+	background:url(../../images/btn.gif) left center no-repeat;
+	font: 11px "Arial" "bold";
+	color: #FFFFFF;
+	text-decoration: none;
+	font-weight: normal;
+	letter-spacing: 0px;
+	height:18px;
+	width:80px;
+	text-align:center;	
+	font-weight:bold;
+}
+a.lnkSubmit:hover 
+{
+	margin:0px 0px 0px 0px;
+	padding-top:5px;
+	background:url(../../images/btn.gif) left center no-repeat;
+	font: 11px "Arial" "bold";
+	color: #ff0000;
+	text-decoration: none;
+	font-weight: normal;
+	letter-spacing: 0px;
+	height:18px;
+	width:80px;
+	text-align:center;	
+}
+.Literal-text
+{
+	font-family:Arial, Helvetica, sans-serif;
+	font-size:12px;
+	font-weight:bold;
+	color:#000066;
+	text-decoration:none;	
+}
+.td-bg
+{
+	background-color:#000066;
+	font-family:Arial, Helvetica, sans-serif;
+	font-size:12px;
+	font-weight:bold;
+	color:#ffffff;
+	height:20px;
+}
+.td-header
+{
+	background-color:#ccccff;
+	font-family:Arial, Helvetica, sans-serif;
+	font-size:12px;
+	font-weight:bold;
+	color:#000000;
+	height:20px;
+}
+.New-Button
+{
+	margin:0px;
+	padding:4px 0px 0px 0px;
+	background-color:#000066;
+	font-family:Arial, Helvetica, sans-serif;
+	font-size:12px;
+	font-weight:bold;
+	color:#ffffff;
+	text-decoration:none;
+	vertical-align:middle;
+}
+
+
+
+.cpHeader
+{
+    color: white;
+    background-color: #719DDB;
+    font: bold 11px auto "Trebuchet MS", Verdana;
+    font-size: 12px;
+    cursor: pointer;
+    width:190px;
+    height:18px;
+    padding: 4px;
+}
+.cpBody
+{
+    background-color: #DCE4F9;
+    font: normal 11px auto Verdana, Arial;
+    border: 1px gray;
+    width:190px;
+    padding: 4px;
+    padding-top: 7px;
+}
+.pnlHeader
+{
+    background-color: #DCE4F9;
+    font-family:Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    font-weight:bold;
+    cursor: pointer;
+    height:18px;
+    padding: 4px;
+}
+.pnlBody
+{
+    background-color: #E8E8E8;
+    font: normal 11px auto Verdana, Arial;
+    border: 1px gray;
+    padding: 4px;
+    padding-top: 7px;
+}

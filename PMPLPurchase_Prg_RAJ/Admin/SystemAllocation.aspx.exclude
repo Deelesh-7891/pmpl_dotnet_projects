@@ -1,0 +1,172 @@
+<%@ Page Language="C#" MasterPageFile="~/Admin/AdminPage.master" AutoEventWireup="true" CodeFile="SystemAllocation.aspx.cs" Inherits="Admin_SystemAllocation" Title="Untitled Page" %>
+
+<asp:Content ID="Content1" ContentPlaceHolderID="head" Runat="Server">
+</asp:Content>
+<%--<asp:Content ID="Content2" ContentPlaceHolderID="cphAdminLeft" Runat="Server">
+</asp:Content>--%>
+<asp:Content ID="Content3" ContentPlaceHolderID="cphAdmin" Runat="Server">
+    <asp:UpdatePanel ID="Updatepanel1" runat="server">
+<ContentTemplate>
+<div>
+    <fieldset id="fldSetAddUpdate" runat="server" >
+                <legend class="Literal-text" id="ld" runat="server">
+                    <asp:Literal ID="ltl_Head" 
+                        Text="Assign System" runat="server"/></legend>
+                <table style="width: 100%;" class="text-font" bgcolor="#E8E8E8">
+                    <tr>
+                        <td align="right" class="td-bg" width="18%">
+                            Customer Info&nbsp;&nbsp;
+                        </td>
+                        <td align="left" width="35%">
+                            &nbsp;</td>
+                        <td align="right" width="18%">
+                            &nbsp;</td>
+                        <td align="left" width="29%">
+                            &nbsp;</td>
+                    </tr>
+                    <tr>
+                        <td align="right">
+                            &nbsp;</td>
+                        <td align="left">
+                            &nbsp;</td>
+                        <td align="right">
+                            &nbsp;</td>
+                        <td align="left">
+                            &nbsp;</td>
+                    </tr>
+                    <tr>
+                        <td align="right">
+                            Location:
+                        </td>
+                        <td align="left">
+                            <asp:DropDownList ID="ddl_Location" runat="server" 
+                                AutoPostBack="True" 
+                                onselectedindexchanged="ddl_Location_SelectedIndexChanged">
+                            </asp:DropDownList>
+                        </td>
+                        <td align="right">
+                            Department:</td>
+                        <td align="left">
+                            <asp:DropDownList ID="ddl_Department" runat="server" 
+                                AutoPostBack="True" 
+                                onselectedindexchanged="ddl_Department_SelectedIndexChanged">
+                            </asp:DropDownList>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="right">
+                            System:&nbsp;
+                        </td>
+                        <td align="left">
+                            <asp:DropDownList ID="ddl_System" runat="server">
+                            </asp:DropDownList>
+                        </td>
+                        <td align="right">
+                            Employee:</td>
+                        <td align="left">
+                            <asp:DropDownList ID="ddl_Employee" runat="server">
+                            </asp:DropDownList>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            &nbsp;</td>
+                        <td align="left">
+                            &nbsp;</td>
+                        <td align="right">
+                            </td>
+                        <td>
+                            &nbsp;</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            &nbsp;</td>
+                        <td align="left">
+                            &nbsp;</td>
+                        <td align="right">
+                            &nbsp;</td>
+                        <td>
+                            &nbsp;</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            &nbsp;</td>
+                        <td align="left">
+                            <asp:LinkButton ID="lbtn_Add" runat="server" BorderStyle="None" 
+                                CssClass="lnkSubmit" onclick="lbtn_Add_Click">Add</asp:LinkButton>
+                            &nbsp;&nbsp;<asp:LinkButton ID="lbtn_Update" runat="server" BorderStyle="None" 
+                                CssClass="lnkSubmit" onclick="lbtn_Update_Click">Update</asp:LinkButton>&nbsp;&nbsp;<asp:LinkButton ID="lbtn_Cancel" runat="server" BorderStyle="None" 
+                                CausesValidation="False" CssClass="lnkSubmit" onclick="lbtn_Cancel_Click">Cancel</asp:LinkButton></td>
+                        <td>
+                            &nbsp;</td>
+                        <td>
+                            &nbsp;</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            &nbsp;
+                        </td>
+                        <td>
+                            &nbsp;</td>
+                        <td>
+                            &nbsp;
+                        </td>
+                        <td>
+                            &nbsp;
+                        </td>
+                    </tr>
+                </table>
+            </fieldset>
+</div>
+<div>
+    <table style="width:100%;" class="text-font">
+        <tr>
+                <td align="center">
+                    <asp:Label ID="lbl_Msg" runat="server" EnableViewState="False"></asp:Label>
+                </td>
+        </tr>
+        <tr>
+            <td>
+                <asp:LinkButton ID="lbtn_Allocation" runat="server" CausesValidation="False" 
+                    CssClass="New-Button" Height="20px" onclick="lbtn_Allocation_Click" 
+                    Width="80px">&nbsp;&nbsp;&nbsp;&nbsp;Allocation</asp:LinkButton>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                &nbsp;</td>
+        </tr>
+        <tr>
+            <td>
+                <asp:GridView ID="gv_AllSys" runat="server" AutoGenerateColumns="False" 
+                    Width="100%" onselectedindexchanged="gv_AllSys_SelectedIndexChanged" 
+                    onpageindexchanging="gv_AllSys_PageIndexChanging" DataKeyNames="SysAllID"
+                    onrowcreated="gv_AllSys_RowCreated" onrowdatabound="gv_AllSys_RowDataBound" 
+                    onsorting="gv_AllSys_Sorting" onrowdeleting="gv_AllSys_RowDeleting" 
+                    AllowPaging="True" AllowSorting="True" PageSize="25">
+                    <Columns>
+                        <asp:BoundField DataField="SysAllID" HeaderText="SysAllID" />
+                        <asp:BoundField DataField="UserID" HeaderText="UserID" />
+                        <asp:BoundField DataField="SystemID" HeaderText="SystemID" />
+                        <asp:BoundField DataField="LocID" HeaderText="LocID" />
+                        <asp:BoundField DataField="LocName" HeaderText="Location" />
+                        <asp:BoundField DataField="DeptID" HeaderText="DeptID" />
+                        <asp:BoundField DataField="DeptName" HeaderText="Department"  SortExpression="DeptName"/>
+                        <asp:BoundField DataField="Status" HeaderText="Status" />
+                        <asp:BoundField DataField="EmpCode" HeaderText="Employee" SortExpression="EmpCode"/>
+                        <asp:ButtonField CommandName="Select" Text="Edit" />
+                        <asp:ButtonField CommandName="Delete" Text="Delete" />
+                    </Columns>
+                </asp:GridView>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                &nbsp;</td>
+        </tr>
+    </table>
+</div>
+</ContentTemplate>
+</asp:UpdatePanel>
+</asp:Content>
+

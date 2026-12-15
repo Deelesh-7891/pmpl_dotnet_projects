@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DashboardDataset" targetNamespace="http://tempuri.org/DashboardDataset.xsd" xmlns:mstns="http://tempuri.org/DashboardDataset.xsd" xmlns="http://tempuri.org/DashboardDataset.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DashboardDataset" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="DashboardDataset" msprop:Generator_DataSetName="DashboardDataset">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="SvcReqDetails" msdata:CaseSensitive="False" msprop:Generator_UserTableName="SvcReqDetails" msprop:Generator_RowDeletedName="SvcReqDetailsRowDeleted" msprop:Generator_RowChangedName="SvcReqDetailsRowChanged" msprop:Generator_RowClassName="SvcReqDetailsRow" msprop:Generator_RowChangingName="SvcReqDetailsRowChanging" msprop:Generator_RowEvArgName="SvcReqDetailsRowChangeEvent" msprop:Generator_RowEvHandlerName="SvcReqDetailsRowChangeEventHandler" msprop:Generator_TableClassName="SvcReqDetailsDataTable" msprop:Generator_TableVarName="tableSvcReqDetails" msprop:Generator_RowDeletingName="SvcReqDetailsRowDeleting" msprop:Generator_TablePropName="SvcReqDetails">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="SRID" msprop:Generator_UserColumnName="SRID" msprop:Generator_ColumnPropNameInRow="SRID" msprop:Generator_ColumnVarNameInTable="columnSRID" msprop:Generator_ColumnPropNameInTable="SRIDColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="ReqStatusName" msprop:Generator_UserColumnName="ReqStatusName" msprop:Generator_ColumnPropNameInRow="ReqStatusName" msprop:Generator_ColumnVarNameInTable="columnReqStatusName" msprop:Generator_ColumnPropNameInTable="ReqStatusNameColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="PrName" msprop:Generator_UserColumnName="PrName" msprop:Generator_ColumnPropNameInRow="PrName" msprop:Generator_ColumnVarNameInTable="columnPrName" msprop:Generator_ColumnPropNameInTable="PrNameColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="CatName" msprop:Generator_UserColumnName="CatName" msprop:Generator_ColumnPropNameInRow="CatName" msprop:Generator_ColumnVarNameInTable="columnCatName" msprop:Generator_ColumnPropNameInTable="CatNameColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="SystemType" msprop:Generator_UserColumnName="SystemType" msprop:Generator_ColumnPropNameInRow="SystemType" msprop:Generator_ColumnVarNameInTable="columnSystemType" msprop:Generator_ColumnPropNameInTable="SystemTypeColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="AssignedToName" msprop:Generator_UserColumnName="AssignedToName" msprop:Generator_ColumnPropNameInRow="AssignedToName" msprop:Generator_ColumnVarNameInTable="columnAssignedToName" msprop:Generator_ColumnPropNameInTable="AssignedToNameColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="SubCatName" msprop:Generator_UserColumnName="SubCatName" msprop:Generator_ColumnPropNameInRow="SubCatName" msprop:Generator_ColumnVarNameInTable="columnSubCatName" msprop:Generator_ColumnPropNameInTable="SubCatNameColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="SystemName" msprop:Generator_UserColumnName="SystemName" msprop:Generator_ColumnPropNameInRow="SystemName" msprop:Generator_ColumnVarNameInTable="columnSystemName" msprop:Generator_ColumnPropNameInTable="SystemNameColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="LocName" msprop:Generator_UserColumnName="LocName" msprop:Generator_ColumnVarNameInTable="columnLocName" msprop:Generator_ColumnPropNameInRow="LocName" msprop:Generator_ColumnPropNameInTable="LocNameColumn" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

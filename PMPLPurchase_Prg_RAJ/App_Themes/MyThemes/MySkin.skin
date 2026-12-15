@@ -1,0 +1,134 @@
+﻿<%--
+Default skin template. The following skins are provided as examples only.
+
+1. Named control skin. The SkinId should be uniquely defined because
+   duplicate SkinId's per control type are not allowed in the same theme.
+
+<asp:GridView runat="server" SkinId="gridviewSkin" BackColor="White" >
+   <AlternatingRowStyle BackColor="Blue" />
+</asp:GridView>
+
+2. Default skin. The SkinId is not defined. Only one default 
+   control skin per control type is allowed in the same theme.
+
+<asp:Image runat="server" ImageUrl="~/images/image1.jpg" />
+--%>
+
+
+<asp:TextBox runat="server"
+  Font-Name="Arial"
+  Font-Size="11px"
+  BorderColor="#000000"
+  BorderStyle="Solid"
+  BorderWidth="1px"
+  align="left"
+  height="18px"
+/>
+<asp:TextBox SkinId="TxtEdit" runat="server"
+  Font-Name="Arial"
+  Font-Size="11px"
+  BorderColor="#000000"
+  BorderStyle="Solid"
+  BorderWidth="1px"
+  align="left"
+  height="250px"
+/>
+<asp:TextBox SkinId="MultiLineText" runat="server"
+  Font-Name="Arial"
+  Font-Size="11px"
+  BorderColor="#000000"
+  BorderStyle="Solid"
+  BorderWidth="1px"
+  align="left"
+/>
+<asp:TextBox SkinId="TxtMulti" runat="server"
+  Font-Name="Arial"
+  Font-Size="11px"
+  BorderColor="#000000"
+  BorderStyle="Solid"
+  BorderWidth="1px"
+  align="left"
+  height="35px"
+  width="150px"
+  
+/>
+<asp:TextBox SkinId="TxtMulti_Rem" runat="server"
+  Font-Name="Arial"
+  Font-Size="11px"
+  BorderColor="#000000"
+  BorderStyle="Solid"
+  BorderWidth="1px"
+  align="left"
+  height="100px"
+  width="500px"
+  
+/>
+<asp:DropDownList runat="server"
+  
+  Font-Name="Arial"
+  Font-Size="11px"
+  BorderColor="#000000"
+  BorderStyle="Solid"
+  BorderWidth="1px"
+  align="left">
+</asp:DropDownList>  
+  
+<asp:GridView runat="server" Font-Name="Arial" Font-Size="11px" BorderColor="#000000" BorderStyle="Solid"
+  BorderWidth="1px" padding-Left="5px">
+  <FooterStyle BackColor="#5D7B9D" ForeColor="White" />
+  <RowStyle BackColor="#F7F6F3" ForeColor="#333333" Height="20px" HorizontalAlign="Left" />
+  <PagerStyle BackColor="#284775" Font-Bold="True" ForeColor="White" HorizontalAlign="Center" />
+  <SelectedRowStyle BackColor="#E2DED6" ForeColor="#333333" />
+  <HeaderStyle BackColor="#5D7B9D" ForeColor="White" HorizontalAlign="Left" Height="20px" />
+  <EditRowStyle ForeColor="#999999" />
+  <AlternatingRowStyle BackColor="White" ForeColor="#284775" Height="20px" />
+</asp:GridView>
+
+<asp:GridView SkinId="NewGrid" runat="server" Font-Name="Arial" Font-Size="11px" BorderColor="#FFFFFF" BorderStyle="Solid"
+  BorderWidth="1px" padding-Left="5px">
+  <FooterStyle BackColor="#CEE3F6" ForeColor="White" />
+  <RowStyle BackColor="#EFFBEF" ForeColor="#333333" Height="20px" HorizontalAlign="Left" />
+  <PagerStyle BackColor="#CEE3F6" Font-Bold="True" ForeColor="#000000" HorizontalAlign="Center" />
+  <EditRowStyle ForeColor="#999999" />
+  <HeaderStyle BackColor="#CEE3F6" ForeColor="#000000" HorizontalAlign="Left" Height="20px" />
+  <SelectedRowStyle BackColor="#F2F2F2" ForeColor="#333333" />
+  <AlternatingRowStyle BackColor="White" ForeColor="#284775" Height="20px" />
+</asp:GridView>
+
+<asp:Label runat="server"
+  Font-Name="Arial" 
+  Font-Size="11px"
+  Font-Bold="True">
+</asp:Label>
+<asp:Label SkinId="RedLableSkin" runat="server"
+  ForeColor="#ff0000" 
+  Font-Name="Arial" 
+  Font-Size="11px"
+  Font-Bold="True">
+</asp:Label>
+<asp:Label SkinId="GreenLableSkin" runat="server"
+  ForeColor="#008000" 
+  Font-Name="Arial" 
+  Font-Size="11px"
+  Font-Bold="True">
+</asp:Label>
+<asp:Label runat="server" SkinId="BlackLableSkin"
+  ForeColor="#000000" 
+  Font-Name="Arial" 
+  Font-Size="11px"
+  Font-Bold="True">
+</asp:Label>
+
+<asp:Label runat="server" SkinId="BlueLableSkin"
+  ForeColor="#719DDB" 
+  Font-Name="Arial" 
+  Font-Size="11px"
+  Font-Bold="True">
+</asp:Label>
+
+<asp:Label runat="server" SkinId="GridLableSkin"
+  ForeColor="#000000" 
+  Font-Name="Arial" 
+  Font-Size="11px"
+  Font-Bold="False">
+</asp:Label>

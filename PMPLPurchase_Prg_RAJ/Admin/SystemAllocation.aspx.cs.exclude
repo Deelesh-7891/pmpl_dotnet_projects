@@ -1,0 +1,334 @@
+﻿using System;
+using System.Collections;
+using System.Configuration;
+using System.Data;
+using System.Linq;
+using System.Web;
+using System.Web.Security;
+using System.Web.UI;
+using System.Web.UI.HtmlControls;
+using System.Web.UI.WebControls;
+using System.Web.UI.WebControls.WebParts;
+using System.Xml.Linq;
+using System.Collections.Generic;
+
+public partial class Admin_SystemAllocation : System.Web.UI.Page
+{
+    MyProfile myProfile;
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        if (Session["My_Profile"] == null)
+        {
+            Response.Redirect("~/Login.aspx");
+        }
+        myProfile = (MyProfile)Session["My_Profile"];
+        if (myProfile == null)
+        {
+            Response.Redirect("~/Login.aspx");
+        }
+        if (myProfile.RoleID != Constants.roleAdmin)
+        {
+            Response.Redirect("~/Login.aspx");
+        }
+        if (!Page.IsPostBack)
+        {
+            this.SetUserAuthentication();
+            fldSetAddUpdate.Visible = false;
+            ViewState["SortField"] = "SystemID";
+            ViewState["SortDir"] = "ASC";
+            clsDropDownList.FillDDL(ddl_Location, Constants.tblLocation, "LocID", "LocName");
+            clsDropDownList.FillDDL(ddl_Department, Constants.tblDepartment, "DeptID", "DeptName");
+            ddl_Employee.Items.Insert(0, new ListItem("---- Select ----", "0"));
+            ddl_System.Items.Insert(0, new ListItem("---- Select ----", "0"));
+            this.bindGridView();
+        }
+    }
+    #region Method Definition
+    private void SetUserAuthentication()
+    {
+        DataSet ds = new DataSet();
+        ds = UserDB.GetUserPermissionDetails(myProfile.RoleID, Constants.MnAssetManagement, Constants.MiSystemAllocation);
+        if (ds != null && ds.Tables[0].Rows.Count > 0)
+        {
+            if (ds.Tables[0].Rows[0][0].ToString() != string.Empty)
+                ViewState["bViewOnly"] = ds.Tables[0].Rows[0][0].ToString();
+            if (ds.Tables[0].Rows[0][1].ToString() != string.Empty)
+                ViewState["bFullControl"] = ds.Tables[0].Rows[0][1].ToString();
+            if (Convert.ToBoolean(ViewState["bViewOnly"].ToString()))
+            {
+                lbtn_Allocation.Visible = false;
+            }
+            else if (Convert.ToBoolean(ViewState["bFullControl"].ToString()))
+            {
+                lbtn_Allocation.Visible = true;
+            }
+            else
+            {
+                Response.Write("This page is not allowed to view.");
+                Response.End();
+            }
+        }
+        else
+        {
+            Response.Write("This page is not allowed to view.");
+            Response.End();
+        }
+    }
+    private void bindGridView()
+    {
+        string sortExpression = ViewState["SortField"].ToString();
+        if (ViewState["SortDir"].ToString() == "DESC")
+            sortExpression += " DESC";
+        List<SystemAllocation> systemlist = new List<SystemAllocation>();
+        SystemAllocationComponent objsystem = new SystemAllocationComponent();
+        systemlist = objsystem.GetAllocatedSystem();
+        systemlist.Sort(new SystemAllocationComparer(sortExpression));
+        gv_AllSys.DataSource = systemlist;
+        gv_AllSys.DataBind();
+        if (gv_AllSys.Rows.Count == 0)
+        {
+            lbl_Msg.Text = "No Record Found!";
+            gv_AllSys.Visible = false;
+        }
+        else
+        {
+            gv_AllSys.Visible = true;
+        }
+    }
+    private void clearData()
+    {
+        Utility.SetDDLValue(ddl_Location, "0");
+        Utility.SetDDLValue(ddl_Department, "0");
+        ddl_Location_SelectedIndexChanged(new object(), new EventArgs());
+        ddl_Department_SelectedIndexChanged(new object(), new EventArgs());
+        //Utility.SetDDLValue(ddl_System, "0");
+        //Utility.SetDDLValue(ddl_Employee, "0");
+        lbtn_Add.Enabled = true;
+        lbtn_Update.Enabled = false;
+        lbl_Msg.Text = string.Empty;
+        if (ViewState["SysAllID"] != null)
+        {
+            lbl_Msg.Text = "Update Transaction Canceled";
+            ViewState["SysAllID"] = null;
+        }        
+    }
+    private void addupdateAllocation(int sysid)
+    {
+        SystemAllocation objsystem = new SystemAllocation();
+        objsystem.SysAllID = sysid;
+        objsystem.LocID = Convert.ToInt32(ddl_Location.SelectedValue);
+        objsystem.SystemID = ddl_System.SelectedValue.ToString();
+        objsystem.DeptID = Convert.ToInt32(ddl_Department.SelectedValue);
+        objsystem.UserID = Convert.ToInt32(ddl_Employee.SelectedValue);
+        objsystem.TransBy = myProfile.UserID;
+        if (ViewState["SysAllID"] != null)
+        {
+            objsystem.TransMode = 'U';
+        }
+        else
+        {
+            objsystem.TransMode = 'I';
+        }
+        int result = SystemAllocationDB.AddUpdateSystemAllocation(objsystem);
+        if (result == 1)
+        {
+            this.bindGridView();
+            this.clearData();
+            lbl_Msg.ForeColor = System.Drawing.Color.Green;
+            if (sysid == 0)
+                
+                lbl_Msg.Text = "System Allocation added successfully.";
+            else
+                lbl_Msg.Text = "System Allocation updated successfully.";
+                fldSetAddUpdate.Visible = false;
+        }
+        else if (result == 2)
+        {
+            lbl_Msg.ForeColor = System.Drawing.Color.Red;
+            lbl_Msg.Text = " System Already Allocated!";
+        }
+        else
+        {
+            lbl_Msg.ForeColor = System.Drawing.Color.Red;
+            lbl_Msg.Text = "System Allocation not added/updated!";
+        }
+    }
+    private void changeStatus(int sysallid, string systemid, int status)
+    {
+        SystemAllocation objsys = new SystemAllocation();
+        objsys.SysAllID = sysallid;
+        objsys.SystemID = systemid;
+        objsys.Status = status;
+        objsys.TransBy = myProfile.UserID;
+
+        int result = SystemAllocationDB.Status_AssignSystem(objsys);
+
+        this.bindGridView();
+        if (result == 1)
+        {
+            lbl_Msg.ForeColor = System.Drawing.Color.Green;
+            if (status == 1)
+                lbl_Msg.Text = "System Activated successfully";
+            else if (status == 0)
+                lbl_Msg.Text = "System Deactivated successfully";
+        }
+        else
+        {
+            lbl_Msg.ForeColor = System.Drawing.Color.Red;
+            lbl_Msg.Text = "System not activated/deactivated";
+        }
+        //else if (result == 2)
+        //{
+        //    lbl_Msg.Text = "System can not be activated, first activate ItemGroup.";
+        //}
+       
+    }
+    #endregion
+    protected void ddl_Location_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        if (ddl_Location.SelectedIndex > 0)
+        {
+            string Sqlsys = "Select SystemID as ID,SystemID as NAME from SysCreateHeader where IsUsed=0 and SystemStatus=1 and LocID=" + ddl_Location.SelectedValue;
+            clsDropDownList.FillDDL(ddl_System, Sqlsys);
+        }
+        else
+        {
+            ddl_System.Items.Clear();
+            ddl_Employee.Items.Clear();
+            //ddl_Department.Items.Clear();
+            ddl_System.Items.Insert(0, new ListItem("---- Select ----", "0"));
+            //ddl_Department.Items.Insert(0, new ListItem("---- Select ----", "0"));
+            ddl_Employee.Items.Insert(0, new ListItem("---- Select ----", "0"));
+        }
+    }
+    protected void ddl_Department_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        if (ddl_Location.SelectedIndex > 0 && ddl_Department.SelectedIndex > 0)
+        {
+            string Sqlemp = " Select UserID as ID, EmpCode+'('+ (empname + ' ' +  (CASE WHEN person1MN is not null then person1MN else ' ' end) + ' ' + (CASE WHEN person1LN is not null then person1LN else ' ' end))+')' as NAME from UserMaster where LocID=" + ddl_Location.SelectedValue + " and DeptID=" + ddl_Department.SelectedValue;
+            clsDropDownList.FillDDL(ddl_Employee, Sqlemp);
+        }
+        else
+        {
+            ddl_Employee.Items.Clear();
+            ddl_Employee.Items.Insert(0, new ListItem("---- Select ----", "0"));            
+        }
+    }
+    protected void lbtn_Add_Click(object sender, EventArgs e)
+    {
+        Page.Validate();
+        if (!Page.IsValid)
+        {
+            return;
+        }
+        lbl_Msg.Text = string.Empty;
+        // Add new System Allocation
+        this.addupdateAllocation(0);
+    }
+    protected void lbtn_Update_Click(object sender, EventArgs e)
+    {
+        Page.Validate();
+        if (!Page.IsValid)
+        {
+            return;
+        }
+        lbl_Msg.Text = string.Empty;
+        if (ViewState["SysAllID"] != null)
+        {
+            // Update System Allocation
+            int sysid = Convert.ToInt32(ViewState["SysAllID"].ToString());
+            this.addupdateAllocation(sysid);
+        }
+    }
+    protected void gv_AllSys_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        fldSetAddUpdate.Visible = true;
+        ViewState["SysAllID"] = gv_AllSys.SelectedRow.Cells[0].Text.Replace("&nbsp;", " ").Replace("&amp;", "&");
+        Utility.SetDDLValue(ddl_Location, gv_AllSys.SelectedRow.Cells[3].Text.Trim());
+        Utility.SetDDLValue(ddl_Department, gv_AllSys.SelectedRow.Cells[5].Text.Trim());
+        ddl_Location_SelectedIndexChanged(new object(), new EventArgs());
+        ddl_Department_SelectedIndexChanged(new object(), new EventArgs());
+        Utility.SetDDLValue(ddl_System, gv_AllSys.SelectedRow.Cells[2].Text.Trim());
+        Utility.SetDDLValue(ddl_Employee, gv_AllSys.SelectedRow.Cells[1].Text.Trim());
+        lbtn_Add.Enabled = false;
+        lbtn_Update.Enabled = true;
+    }
+    protected void lbtn_Allocation_Click(object sender, EventArgs e)
+    {
+        lbl_Msg.Text = string.Empty;
+        fldSetAddUpdate.Visible = true;
+        this.clearData();
+    }
+    protected void gv_AllSys_RowCreated(object sender, GridViewRowEventArgs e)
+    {
+        if (e.Row.RowType == DataControlRowType.DataRow)
+        {
+            e.Row.Cells[10].Attributes.Add("OnClick", "javascript:return confirm('Are you sure! To delete this record?');");
+            //e.Row.Cells[8].Attributes.Add("OnClick", "javascript:return confirm('Are you sure! To activate this record?');");
+        }
+        if (e.Row.RowType != DataControlRowType.Pager && e.Row.RowType != DataControlRowType.Footer)
+        {
+            e.Row.Cells[0].Visible = false;
+            e.Row.Cells[1].Visible = false;
+            e.Row.Cells[3].Visible = false;
+            e.Row.Cells[5].Visible = false;
+            e.Row.Cells[7].Visible = false;
+        }
+    }
+    protected void gv_AllSys_RowDataBound(object sender, GridViewRowEventArgs e)
+    {
+        if (e.Row.RowType != DataControlRowType.Pager && e.Row.RowType != DataControlRowType.Footer)
+        {
+            if (Convert.ToBoolean(ViewState["bViewOnly"].ToString()))
+            {
+                e.Row.Cells[9].Visible = false;
+                e.Row.Cells[10].Visible = false;
+            }
+        }
+    }
+    protected void gv_AllSys_PageIndexChanging(object sender, GridViewPageEventArgs e)
+    {
+        gv_AllSys.PageIndex = e.NewPageIndex;
+        this.bindGridView();
+    }
+    protected void gv_AllSys_Sorting(object sender, GridViewSortEventArgs e)
+    {
+        if (e.SortExpression == ViewState["SortField"].ToString())
+        {
+            switch (ViewState["SortDir"].ToString())
+            {
+                case "ASC":
+                    ViewState["SortDir"] = "DESC";
+                    break;
+                case "DESC":
+                    ViewState["SortDir"] = "ASC";
+                    break;
+            }
+        }
+        else
+        {
+            ViewState["SortField"] = e.SortExpression;
+            ViewState["SortDir"] = "ASC";
+        }
+        this.bindGridView();
+    }
+    protected void lbtn_Cancel_Click(object sender, EventArgs e)
+    {
+        this.clearData();
+    }
+    protected void gv_AllSys_RowDeleting(object sender, GridViewDeleteEventArgs e)
+    {
+        this.clearData();
+        fldSetAddUpdate.Visible = false;
+        //
+        int sysallid = Convert.ToInt32(gv_AllSys.DataKeys[e.RowIndex].Value);
+        string systemid = gv_AllSys.Rows[e.RowIndex].Cells[2].Text.Trim();
+        int status = Convert.ToInt32(gv_AllSys.Rows[e.RowIndex].Cells[7].Text.Trim());
+        if (status == 0)
+            status = 1;
+        else if (status == 1)
+            status = 0;
+        //
+        this.changeStatus(sysallid, systemid, status);
+    }
+}

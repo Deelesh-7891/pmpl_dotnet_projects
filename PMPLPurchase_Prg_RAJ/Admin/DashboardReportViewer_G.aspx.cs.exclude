@@ -1,0 +1,390 @@
+﻿using System;
+using System.Collections;
+using System.Configuration;
+using System.Data;
+using System.Linq;
+using System.Web;
+using System.Web.Security;
+using System.Web.UI;
+using System.Web.UI.HtmlControls;
+using System.Web.UI.WebControls;
+using System.Web.UI.WebControls.WebParts;
+using System.Xml.Linq;
+using CrystalDecisions.CrystalReports.Engine;
+using System.Text;
+using System.Web.UI.DataVisualization.Charting;
+using iTextSharp.text.pdf;
+using iTextSharp.text;
+using System.IO;
+using System.Drawing;
+using DocumentFormat.OpenXml;
+using DocumentFormat.OpenXml.Packaging;
+using DocumentFormat.OpenXml.Spreadsheet;
+using DocumentFormat.OpenXml.Drawing.Spreadsheet;
+
+public partial class Admin_DashboardReportViewer : System.Web.UI.Page
+{
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        try
+        {
+            MyProfile myProfile;
+            myProfile = (MyProfile)Session["My_Profile"];
+            //if (!IsPostBack)
+            //{
+            ViewState["UID"] = myProfile.UserID;
+            if (Convert.ToString(Request.QueryString["rpt"]) == "p")
+            {
+                DisplayDBIcon(true, Convert.ToInt32(Request.QueryString["ic"]));
+            }
+            else
+            {
+                DisplayDBIcon(false, Convert.ToInt32(Request.QueryString["ic"]));
+            }
+            //}
+        }
+        catch (Exception ex)
+        {
+
+        }
+    }
+    private void DisplayDBIcon(Boolean IsPie, int r)
+    {
+        try
+        {
+            string[] strQry, strXField, strYField, strTitle;
+            strQry = new string[4];
+            strXField = new string[4];
+            strYField = new string[4];
+            strTitle = new string[4];
+
+            //Four queries stored in string array to run defined loop
+            //strQry[0] = "Select Top 5 AssignedToName,Count (AssignedToName) As AssignedToNameCount From vwSVCRequest Group By AssignedToName";
+            //strQry[1] = "Select Top 5 LocationMaster.LocName, Count(vwSVCRequest.SRID) As SRID From LocationMaster Left JOIN vwSVCRequest ON LocationMaster.LocID = vwSVCRequest.LocID Group By LocationMaster.LocName, vwSVCRequest.LocID Order by SRID DESC";
+            //strQry[2] = "Select Top 5 CatName, Count (SRID) As SRID From vwSVCRequest Group By CatName";
+            //strQry[3] = "Select Top 5 StatusMaster.StatusName, Count(ReqStatusName) As ReqStatusNameCount From StatusMaster LEFT JOIN vwSVCRequest ON StatusMaster.StatusID = vwSVCRequest.ReqStatusID Group By StatusMaster.StatusName, StatusMaster.StatusID";
+
+            strQry[0] = "Select Top 10 AssignedToName,Count(AssignedToName) As AssignedToNameCount From vwSVCRequest Group By AssignedToName";
+            strQry[1] = "Select Top 10 LocationMaster.LocName, Count(vwSVCRequest.SRID) As SRID From LocationMaster Left JOIN vwSVCRequest ON LocationMaster.LocID = vwSVCRequest.LocID Group By LocationMaster.LocName, vwSVCRequest.LocID Order by SRID DESC";
+            strQry[2] = "Select Top 10 CatName, Count(SRID) As SRID From vwSVCRequest Group By CatName";
+            strQry[3] = "Select Top 10 StatusMaster.StatusName, Count(ReqStatusName) As ReqStatusNameCount From StatusMaster LEFT JOIN vwSVCRequest ON StatusMaster.StatusID = vwSVCRequest.ReqStatusID Group By StatusMaster.StatusName, StatusMaster.StatusID";
+
+            //Settings of fields for X-axis
+            strXField[0] = "AssignedToName";
+            strXField[1] = "LocName";
+            strXField[2] = "CatName";
+            strXField[3] = "StatusName";
+
+            //Settings of fields for Y-axis
+            strYField[0] = "AssignedToNameCount";
+            strYField[1] = "SRID";
+            strYField[2] = "SRID";
+            strYField[3] = "ReqStatusNameCount";
+
+            strTitle[0] = "All Assign Complaints";
+            strTitle[1] = "Plant Wise Complaints";
+            strTitle[2] = "Category Wise Complaints";
+            strTitle[3] = "Complaints Status";
+
+            //Chart chartID = new Chart();
+            Legend legend1 = new Legend();
+            ChComn.Legends.Clear();
+            //for (int i = 0; i < strQry.Length; i++)
+            //{
+            DataTable dt = new DataTable();
+            dt = SvcRequestDB.GetSvcReportData_Home(strQry[r]).Tables[0];
+            //ContentPlaceHolder C = (ContentPlaceHolder)this.Page.Master.FindControl("cphAdmin");
+            //ChComn = (Chart)C.FindControl(strControlID[r]);
+
+            // Set series members names for the X and Y values
+            ChComn.Series[0].XValueMember = strXField[r];
+            ChComn.Series[0].YValueMembers = strYField[r];
+
+            // Data bind to the selected data source
+            ChComn.DataSource = dt;
+            ChComn.DataBind();
+
+            //Common Code used in both Graph
+            ChComn.Series[0].Label = "#VALY";
+
+            ChComn.Series[0].Font = new System.Drawing.Font("Default", 8, System.Drawing.FontStyle.Regular);
+            ChComn.Series[0].ToolTip = "#VALX {#VALY}";
+            ChComn.ChartAreas[0].Area3DStyle.Enable3D = true;
+            ChComn.Series[0].Palette = ChartColorPalette.SeaGreen;
+
+            //lblTitle.Text = strTitle[r];
+            //lblDate.Text = System.DateTime.Today.ToString("dd MMM yyyy");
+            ChComn.Titles.Add(strTitle[r]);
+            ChComn.Titles.Add(System.DateTime.Today.ToString("dd MMM yyyy"));
+            ChComn.Titles[0].Font = new System.Drawing.Font("Default", 10, System.Drawing.FontStyle.Bold);
+            ChComn.Titles[1].Font = new System.Drawing.Font("Default", 7, System.Drawing.FontStyle.Bold);
+            if (IsPie)
+            {
+                ChComn.Series[0].ChartType = SeriesChartType.Pie;
+                ChComn.Series[0].IsValueShownAsLabel = true;
+                ChComn.Series[0].Label = "#PERCENT";
+                ChComn.ChartAreas[0].Area3DStyle.PointDepth = 60;
+                ChComn.ChartAreas[0].Area3DStyle.Rotation = 170;
+                legend1 = new Legend("Legend" + r);
+                ChComn.Legends.Add(legend1);
+                ChComn.Legends[0].IsDockedInsideChartArea = true;
+                //ChComn.Series[0].LegendText = "#VALX {#VALY}";
+                ChComn.Series[0].LegendText = "#VALX {#PERCENT}";
+
+                ChComn.Legends[0].Docking = Docking.Bottom;
+                ChComn.Legends[0].Alignment = System.Drawing.StringAlignment.Center;
+                //chartID.Legends[0].Font.Size = FontSize.Small;
+                legend1.Font = new System.Drawing.Font("Default", 8, System.Drawing.FontStyle.Regular);
+                ChComn.Legends[0].LegendStyle = LegendStyle.Table;
+                ChComn.Legends[0].TableStyle = LegendTableStyle.Auto;
+            }
+            else
+            {
+                ChComn.Series[0].ChartType = SeriesChartType.Column;
+                ChComn.ChartAreas[0].Area3DStyle.PointDepth = 7;
+                ChComn.ChartAreas[0].Area3DStyle.WallWidth = 0;
+                ChComn.ChartAreas[0].BackColor = System.Drawing.Color.WhiteSmoke;
+                ChComn.Series[0].BackSecondaryColor = System.Drawing.Color.Yellow;
+                //ChComn.ChartAreas[0].AxisY.Enabled = AxisEnabled.False;
+                ChComn.ChartAreas[0].AxisX.LineColor = System.Drawing.Color.Gray;
+                ChComn.ChartAreas[0].AxisX.MajorGrid.Enabled = false;
+                ChComn.ChartAreas[0].AxisY.MajorGrid.Enabled = false;
+                //ChComn.Width = new Unit(400, UnitType.Pixel);
+                //ChComn.Height = new Unit(300, UnitType.Pixel);
+                ChComn.ChartAreas[0].AxisX.LabelStyle.Font = new System.Drawing.Font("Default", 8, System.Drawing.FontStyle.Regular);
+                ChComn.ChartAreas[0].AxisX.TextOrientation = TextOrientation.Horizontal;
+
+                ChComn.Series[0].LabelBackColor = System.Drawing.Color.YellowGreen;
+
+                for (int j = 0; j < ChComn.Series[0].Points.Count; j++)
+                {
+                    ChComn.Series[0].Points[j].Font = new System.Drawing.Font("Default", 8, System.Drawing.FontStyle.Regular);
+                }
+            }
+            //}
+            ChComn.Height = 700;
+            ChComn.Width = 900;
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+    }
+    protected void lbtn_Print_Click(object sender, EventArgs e)
+    {
+        if (ddl_Export.SelectedIndex == 0)
+        {
+            lblMsg.Text = "Select Export Type";
+            return;
+        }
+        ChComn.Height = 700;
+        ChComn.Width = 700;
+
+        if (ddl_Export.SelectedItem.Text == "PDF")
+        {
+            string currrdate = System.DateTime.Now.ToString();
+            currrdate = currrdate.Replace("/", "");
+            currrdate = currrdate.Replace(":", "");
+
+            var doc = new Document();
+            doc = new Document(new iTextSharp.text.Rectangle(PageSize.A3), 80f, 0f, 180f, 0f);
+            //if (ddl_Export.SelectedItem.Text == "PDF")
+            //{
+            //    doc = new Document(new iTextSharp.text.Rectangle(PageSize.A3), 80f, 0f, 180f, 0f);
+            //}
+            //else
+            //{
+            //    doc = new Document(new iTextSharp.text.Rectangle(PageSize.A3), 80f, 0f, 180f, 0f);
+            //}
+
+            var pdf = Server.MapPath(@"PDF");
+
+            var fpath = pdf + "\\" + ViewState["UID"].ToString() + "_" + currrdate + ".pdf";
+
+            PdfWriter.GetInstance(doc, new FileStream(fpath, FileMode.Create));
+            doc.Open();
+            var image = iTextSharp.text.Image.GetInstance(Chart());
+            //image = image. + iTextSharp.text.DocWriter.GetISOBytes("123"); ;
+            image.ScalePercent(100f);
+
+            doc.Add(image);
+            doc.Close();
+
+            string strPath = "./PDF/" + ViewState["UID"].ToString() + "_" + currrdate + ".pdf";
+            string strScript = "<script language=javascript type=text/javascript>window.open('" + strPath + "')</script>";
+            Page.RegisterStartupScript("page", strScript);
+
+        }
+        else if (ddl_Export.SelectedItem.Text == "Excel")
+        {
+
+            //CommonBindChart();
+
+            using (var chartimage = new MemoryStream())
+            {
+                string currrdate = System.DateTime.Now.ToString();
+                currrdate = currrdate.Replace("/", "");
+                currrdate = currrdate.Replace(":", "");
+
+                //string fpath1 = Server.MapPath(@"~/Admin/DashBoardReport/UPLD");
+                //string sFile1 = Server.MapPath(@"~/Admin/DashBoardReport/EXL");
+                string fpath1 = Server.MapPath(@"~/Admin/UPLD");
+                string sFile1 = Server.MapPath(@"~/Admin/EXL");
+                string fpath = fpath1 + "\\" + ViewState["UID"].ToString() + "_" + currrdate + ".png";
+                ChComn.SaveImage(fpath, ChartImageFormat.Png);
+                string ximg = chartimage.ToString();
+
+                string xpath = Server.MapPath(chartimage.ToString());
+                string sFile = sFile1 + "\\" + ViewState["UID"].ToString() + "_" + currrdate + ".xls";//@"E:\\18-10-11\ITHelpDesk\ExcelOpenXmlWithImage.xlsx";
+                if (File.Exists(sFile))
+                {
+                    File.Delete(sFile);
+                }
+                string strPath = "EXL" + "/" + ViewState["UID"].ToString() + "_" + currrdate + ".xls";
+
+                BuildWorkbook(sFile, fpath, strPath);
+            }
+        }
+        else
+        {
+        }
+    }
+
+    private Byte[] Chart()
+    {
+        //CommonBindChart();
+        using (var chartimage = new MemoryStream())
+        {
+            ChComn.SaveImage(chartimage, ChartImageFormat.Png);
+            //ExportToExcel(chartimage.GetBuffer());
+            return chartimage.GetBuffer();
+        }
+    }
+
+    private void BuildWorkbook(string filename, string ximg, string strPath)
+    {
+        try
+        {
+            using (SpreadsheetDocument xl = SpreadsheetDocument.Create(filename, SpreadsheetDocumentType.Workbook))
+            {
+                WorkbookPart wbp = xl.AddWorkbookPart();
+                WorksheetPart wsp = wbp.AddNewPart<WorksheetPart>();
+                Workbook wb = new Workbook();
+                FileVersion fv = new FileVersion();
+                fv.ApplicationName = "Microsoft Office Excel";
+                Worksheet ws = new Worksheet();
+                SheetData sd = new SheetData();
+
+                string sImagePath = ximg;//@"E:\\Demo\Test\SupplierChart.png";
+                DrawingsPart dp = wsp.AddNewPart<DrawingsPart>();
+                ImagePart imgp = dp.AddImagePart(ImagePartType.Png, wsp.GetIdOfPart(dp));
+                using (FileStream fs = new FileStream(sImagePath, FileMode.Open))
+                {
+                    imgp.FeedData(fs);
+                }
+
+                NonVisualDrawingProperties nvdp = new NonVisualDrawingProperties();
+                nvdp.Id = 1025;
+                nvdp.Name = "Picture 1";
+                nvdp.Description = "polymathlogo";
+                DocumentFormat.OpenXml.Drawing.PictureLocks picLocks = new DocumentFormat.OpenXml.Drawing.PictureLocks();
+                picLocks.NoChangeAspect = true;
+                picLocks.NoChangeArrowheads = true;
+                NonVisualPictureDrawingProperties nvpdp = new NonVisualPictureDrawingProperties();
+                nvpdp.PictureLocks = picLocks;
+                NonVisualPictureProperties nvpp = new NonVisualPictureProperties();
+                nvpp.NonVisualDrawingProperties = nvdp;
+                nvpp.NonVisualPictureDrawingProperties = nvpdp;
+
+                DocumentFormat.OpenXml.Drawing.Stretch stretch = new DocumentFormat.OpenXml.Drawing.Stretch();
+                stretch.FillRectangle = new DocumentFormat.OpenXml.Drawing.FillRectangle();
+
+                BlipFill blipFill = new BlipFill();
+                DocumentFormat.OpenXml.Drawing.Blip blip = new DocumentFormat.OpenXml.Drawing.Blip();
+                blip.Embed = dp.GetIdOfPart(imgp);
+                blip.CompressionState = DocumentFormat.OpenXml.Drawing.BlipCompressionValues.Print;
+                blipFill.Blip = blip;
+                blipFill.SourceRectangle = new DocumentFormat.OpenXml.Drawing.SourceRectangle();
+                blipFill.Append(stretch);
+
+                DocumentFormat.OpenXml.Drawing.Transform2D t2d = new DocumentFormat.OpenXml.Drawing.Transform2D();
+                DocumentFormat.OpenXml.Drawing.Offset offset = new DocumentFormat.OpenXml.Drawing.Offset();
+                offset.X = 0;
+                offset.Y = 0;
+                t2d.Offset = offset;
+                Bitmap bm = new Bitmap(sImagePath);
+                //http://en.wikipedia.org/wiki/English_Metric_Unit#DrawingML
+                //http://stackoverflow.com/questions/1341930/pixel-to-centimeter
+                //http://stackoverflow.com/questions/139655/how-to-convert-pixels-to-points-px-to-pt-in-net-c
+                DocumentFormat.OpenXml.Drawing.Extents extents = new DocumentFormat.OpenXml.Drawing.Extents();
+                extents.Cx = (long)bm.Width * (long)((float)914400 / bm.HorizontalResolution);
+                extents.Cy = (long)bm.Height * (long)((float)914400 / bm.VerticalResolution);
+                bm.Dispose();
+                t2d.Extents = extents;
+                ShapeProperties sp = new ShapeProperties();
+                sp.BlackWhiteMode = DocumentFormat.OpenXml.Drawing.BlackWhiteModeValues.Auto;
+                sp.Transform2D = t2d;
+                DocumentFormat.OpenXml.Drawing.PresetGeometry prstGeom = new DocumentFormat.OpenXml.Drawing.PresetGeometry();
+                prstGeom.Preset = DocumentFormat.OpenXml.Drawing.ShapeTypeValues.Rectangle;
+                prstGeom.AdjustValueList = new DocumentFormat.OpenXml.Drawing.AdjustValueList();
+                sp.Append(prstGeom);
+                sp.Append(new DocumentFormat.OpenXml.Drawing.NoFill());
+
+                DocumentFormat.OpenXml.Drawing.Spreadsheet.Picture picture = new DocumentFormat.OpenXml.Drawing.Spreadsheet.Picture();
+                picture.NonVisualPictureProperties = nvpp;
+                picture.BlipFill = blipFill;
+                picture.ShapeProperties = sp;
+
+                Position pos = new Position();
+                pos.X = 0;
+                pos.Y = 0;
+                Extent ext = new Extent();
+                ext.Cx = extents.Cx;
+                ext.Cy = extents.Cy;
+                AbsoluteAnchor anchor = new AbsoluteAnchor();
+                anchor.Position = pos;
+                anchor.Extent = ext;
+                anchor.Append(picture);
+                anchor.Append(new ClientData());
+                WorksheetDrawing wsd = new WorksheetDrawing();
+                wsd.Append(anchor);
+                Drawing drawing = new Drawing();
+                drawing.Id = dp.GetIdOfPart(imgp);
+
+                wsd.Save(dp);
+
+                ws.Append(sd);
+                ws.Append(drawing);
+                wsp.Worksheet = ws;
+                wsp.Worksheet.Save();
+                Sheets sheets = new Sheets();
+                Sheet sheet = new Sheet();
+                sheet.Name = "Sheet1";
+                sheet.SheetId = 1;
+                sheet.Id = wbp.GetIdOfPart(wsp);
+                sheets.Append(sheet);
+                wb.Append(fv);
+                wb.Append(sheets);
+
+                xl.WorkbookPart.Workbook = wb;
+                xl.WorkbookPart.Workbook.Save();
+                xl.Close();
+
+
+
+
+                string strScript = "<script language=javascript type=text/javascript>window.open('" + strPath + "')</script>";
+                Page.RegisterStartupScript("page", strScript);
+                if (File.Exists(ximg))
+                {
+                    File.Delete(ximg);
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(e.ToString());
+            Console.ReadLine();
+        }
+    }
+}

@@ -1,0 +1,161 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="AdminPage.master.cs" Inherits="Admin_AdminPage" %>
+
+<%@ Register src="~/Admin/urAdmin.ascx" tagname="hlp" tagprefix="uc1" %>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1" runat="server">
+    <title>HelpDesk</title>
+    <link href="Admin_Css/Admin_Css.css" rel="Stylesheet" type="text/css" />
+    <link href="CSS/helper.css" media="screen" rel="stylesheet" type="text/css" />
+    <link href="CSS/dropdown.css" media="screen" rel="stylesheet" type="text/css" />
+    <link href="CSS/default.advanced.css" media="screen" rel="stylesheet" type="text/css" />
+    <asp:ContentPlaceHolder id="head" runat="server">
+    
+        <script src="<%=ResolveUrl("../jScripts/jquery-1.4.2.js")%>" type="text/javascript"></script>
+        <%--<script type="text/javascript">
+            $(document).ready(function() {
+                $('#<%= pHeader.ClientID %>').click(function() {
+                    $('#<%= pBody.ClientID %>').slideToggle('normal');
+                });
+                $('#<%= pTopHeader.ClientID %>').click(function() {
+                    $('#<%= pTopBody.ClientID %>').slideToggle('normal');
+                });
+                $('#<%= lbtn_Go.ClientID %>').click(function() {
+                    if ($('#<%= txt_Keyword.ClientID %>').val() == "")
+                        alert('Please enter keyword to search');
+                })
+            });
+        </script>--%>
+    </asp:ContentPlaceHolder>
+
+    </head>
+<body>
+    <form id="form1" runat="server">
+    <asp:ScriptManager ID="ScriptManager1" runat="server">
+    <Scripts><asp:ScriptReference Path="~/js/Init.js" /></Scripts>
+    </asp:ScriptManager>    
+    <center>
+     <div id="container">
+      <div id="Upper-line"></div>
+        <div id="Logo">
+        <div id="Logo-Right">
+          <%--  <asp:Image ID="Image1" runat="server" 
+                ImageUrl="~/Admin/Admin_images/Logo-PPAP.png" />--%>
+            </div>
+        </div>   
+      
+      <table width="100%" style="float:left;background-color:White;">
+            <tr>
+                <td>
+                     <div id="divHeader" runat="server">                           
+                           <asp:PlaceHolder ID="headerMenu" runat="server"></asp:PlaceHolder>                           
+                           </div>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <table style="width:100%;">
+                        <tr>
+                            <td align="left">
+                                &nbsp;</td>
+                            <td>
+                                &nbsp;</td>
+                            <td align="right">
+                                <asp:Label ID="lbl_User" runat="server" Text="Welcome!" CssClass="text-font" 
+                                    SkinID="BlueLableSkin"></asp:Label>
+                                    &nbsp;<asp:LinkButton ID="lbtn_Logout" runat="server" 
+                                    CausesValidation="False" onclick="lbtn_Logout_Click" ForeColor="Red">[Logout]</asp:LinkButton>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <table style="width: 100%;">
+                        <tr>
+                            <td valign="top" colspan="2">
+                                <%--<table style="width:100%;">
+                                    <tr>
+                                        <td align="left" valign="top">
+                                            <div>
+                                                <asp:Panel ID="pTopHeader" runat="server" CssClass="cpHeader">
+                                                    <asp:Label ID="lbl_TopText" runat="server" >Action Menu</asp:Label>
+                                                </asp:Panel>
+                                     
+                                                <asp:Panel ID="pTopBody" runat="server" CssClass="cpBody">
+                                                    <asp:ContentPlaceHolder id="cphAdminLeft" runat="server">
+                                                    </asp:ContentPlaceHolder>
+                                                </asp:Panel>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td align="left" valign="top">
+                                            <div>
+                                                <asp:Panel ID="pHeader" runat="server" CssClass="cpHeader">
+                                                    <asp:Label ID="lblText" runat="server" >Search</asp:Label>
+                                                </asp:Panel>
+                                     
+                                                <asp:Panel ID="pBody" runat="server" CssClass="cpBody">
+                                                    <table style="width: 100%;">
+                                                        <tr>
+                                                            <td valign="middle">Search in:</td>
+                                                            <td align="right" valign="middle"><asp:DropDownList ID="ddl_SearchIn" runat="server">
+                                                                <asp:ListItem Selected="True">Requests</asp:ListItem>
+                                                                <asp:ListItem>Solutions</asp:ListItem>
+                                                                <asp:ListItem>Requester</asp:ListItem>
+                                                                </asp:DropDownList></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td valign="bottom" width="5px"></td>
+                                                            <td>
+                                                                &nbsp;</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td colspan="2" valign="bottom">
+                                                                Enter keyword</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td colspan="2" nowrap="nowrap" valign="middle"><asp:TextBox ID="txt_Keyword" 
+                                                                    runat="server" Width="150px"></asp:TextBox>
+                                                                <asp:LinkButton ID="lbtn_Go" runat="server" CssClass="lnkSubmit" Width="30px" 
+                                                                    onclick="lbtn_Go_Click" CausesValidation="False">Go</asp:LinkButton></td>
+                                                        </tr>
+                                                    </table>
+                                                </asp:Panel>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            &nbsp;</td>
+                                    </tr>
+                                </table>--%>
+                                <asp:UpdatePanel ID="upAdmin" runat="server">
+                                <ContentTemplate>
+                                    <asp:ContentPlaceHolder id="cphAdmin" runat="server">
+                                    </asp:ContentPlaceHolder>
+                                </ContentTemplate>
+                                </asp:UpdatePanel>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+        
+     </div>   
+     <div id="Allright" ><table width="100%" ><tr><td align="left">  Copyright &copy; 2012. All right reserved.</td><td align="right">HelpDesk Software Build by Accent Consulting   </td></tr></table> </div>
+   <%--<div id="Allright">Copyright &copy; 2011 Accent Consulting. All right reserved. Best 
+       view 1024 X 768 resolution.</div>--%>
+   <div id="Lower-line"></div> 
+  </center>
+    </form>
+</body>
+</html>
